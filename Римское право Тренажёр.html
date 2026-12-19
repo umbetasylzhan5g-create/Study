@@ -1,0 +1,1084 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Римское право Тренажёр</title>
+<style>
+    .bk-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+    .bk-modal.hidden{display:none}
+    .bk-box{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+    .bk-box textarea{width:100%;height:120px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:12px monospace}
+    .bk-box .row{display:flex;gap:8px;flex-wrap:wrap}
+    </style><style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #161d2e;
+      --muted: #5f6c85;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --border: #dde3f0;
+      --shadow: 0 10px 30px rgba(22, 29, 46, 0.08);
+      --radius: 16px;
+    }
+    body.dark {
+      --bg: #0f1420;
+      --surface: #182032;
+      --surface-2: #212c44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --border: #2a3754;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 5px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .btn-success:hover {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .btn-warning:hover {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    /* Flashcards */
+    .flashcard-scene {
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.known {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge.hard {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 8px;
+      line-height: 1.45;
+    }
+    .card-back .card-content {
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .card-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-arrows, .mark-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid transparent;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+    .option-letter {
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 22px;
+    }
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      background: var(--surface-2);
+    }
+
+    /* All List */
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .list-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .list-a {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .list-a.blurred {
+      filter: blur(6px);
+      cursor: pointer;
+      user-select: none;
+    }
+    .list-a.blurred:hover {
+      filter: blur(0);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .card-content { font-size: 1.08rem; }
+      .card-back .card-content { font-size: 1.15rem; }
+      .card-nav { justify-content: center; }
+    }
+  </style>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Римское право — Подготовка к тесту</h1>
+        <p>Тестовое задание • 281 вопрос, у каждого 5 вариантов</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Сменить тему">🌓 Тема</button>
+        <button class="icon-btn" id="saveBtn" title="Сохранить прогресс">💾 Сохранить</button>
+        <button class="icon-btn" id="backupBtn" title="Резервная копия">📋 Копия</button>
+        <button class="icon-btn" id="resetProgress" title="Сбросить прогресс">↺ Сброс</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-val" id="statTotal">281</div>
+        <div class="stat-lbl">Всего вопросов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--success)" id="statKnown">0</div>
+        <div class="stat-lbl">Изучено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--warning)" id="statHard">0</div>
+        <div class="stat-lbl">На повторение</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--primary)" id="statPercent">0%</div>
+        <div class="stat-lbl">Прогресс</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="cards">🗂 Карточки</button>
+      <button class="tab-btn" data-tab="quiz">📝 Тест</button>
+      <button class="tab-btn" data-tab="list">📚 Все 281</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section id="tab-cards">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="cardRange">
+            <option value="all">Все вопросы (1–281)</option>
+            <option value="1-100">Блок 1 (1–100)</option>
+            <option value="101-200">Блок 2 (101–200)</option>
+            <option value="201-281">Блок 3 (201–281)</option>
+            <option value="unlearned">Только неизученные</option>
+            <option value="hard">Только сложные (повторить)</option>
+          </select>
+          <button class="btn" id="shuffleCards">🔀 Перемешать</button>
+          <button class="btn" id="swapSides" title="Поменять вопрос и ответ местами">⇄ Вопрос/Ответ</button>
+        </div>
+        <div class="control-group">
+          <input type="number" id="jumpInput" min="1" max="281" placeholder="№" style="width: 72px;" />
+          <button class="btn" id="jumpBtn">Перейти</button>
+        </div>
+      </div>
+
+      <div class="flashcard-scene">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span id="cardCounter">Карточка 1 из 281 • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadge">Новая</span>
+            </div>
+            <div class="card-content" id="cardFrontText">Загрузка...</div>
+            <div class="card-hint">Нажмите на карточку или Пробел, чтобы перевернуть</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-top">
+              <span id="cardCounterBack">Ответ • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadgeBack">Новая</span>
+            </div>
+            <div class="card-content" id="cardBackText">Загрузка...</div>
+            <div class="card-hint">Отметьте результат ниже или перейдите дальше (← / →)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-nav">
+        <div class="nav-arrows">
+          <button class="btn" id="prevCard">← Назад</button>
+          <button class="btn" id="nextCard">Вперёд →</button>
+        </div>
+        <div class="mark-actions">
+          <button class="btn btn-warning" id="markHard">↻ Повторить</button>
+          <button class="btn btn-success" id="markKnown">✓ Знаю</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="quizRange">
+            <option value="all">Все уровни (1–281)</option>
+            <option value="1-100">Блок 1 (1–100)</option>
+            <option value="101-200">Блок 2 (101–200)</option>
+            <option value="201-281">Блок 3 (201–281)</option>
+            <option value="hard">Ошибки и сложные</option>
+          </select>
+          <select id="quizCount">
+            <option value="15">15 вопросов</option>
+            <option value="30" selected>30 вопросов</option>
+            <option value="50">50 вопросов</option>
+            <option value="100">100 вопросов</option>
+            <option value="all">Все из блока</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="startQuizBtn">Начать новый тест</button>
+      </div>
+
+      <div id="quizActiveArea" class="quiz-box">
+        <div class="quiz-meta">
+          <span id="quizProgressText">Вопрос 1 из 30</span>
+          <span id="quizScoreText">Верно: 0 | Ошибок: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-question" id="quizQuestionText">Загрузка вопроса...</div>
+        <div class="options-list" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <label style="font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="autoNextToggle" checked /> Автопереход при верном ответе
+          </label>
+          <button class="btn btn-primary hidden" id="nextQuizBtn">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <div id="quizResultArea" class="quiz-box hidden">
+        <h2 style="margin-bottom: 8px;">Тест завершён!</h2>
+        <p id="quizSummaryText" style="font-size: 1.05rem; margin-bottom: 16px;"></p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button class="btn btn-primary" id="restartQuizBtn">Пройти ещё раз</button>
+          <button class="btn btn-warning hidden" id="retryMistakesBtn">Повторить только ошибки</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALL QUESTIONS -->
+    <section id="tab-list" class="hidden">
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="Поиск по слову, термину или номеру..." style="flex: 1; min-width: 220px;" />
+        <button class="btn" id="toggleBlurBtn">👁 Скрыть ответы (самопроверка)</button>
+      </div>
+      <div id="listCountInfo" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">Показано: 281</div>
+      <div id="questionsListContainer"></div>
+    </section>
+  </div>
+
+  <div class="bk-modal hidden" id="bkModal"><div class="bk-box">
+    <b>💾 Резервная копия прогресса</b>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Скопируйте код и сохраните в заметках. Чтобы восстановить — вставьте код сюда и нажмите «Восстановить».</p>
+    <textarea id="bkText"></textarea>
+    <div class="row"><button class="icon-btn" id="bkCopy">Копировать</button><button class="icon-btn" id="bkRestore">Восстановить</button><button class="icon-btn" id="bkClose">Закрыть</button></div>
+    <div id="bkMsg" style="font-size:.85rem;margin-top:8px;color:var(--muted)"></div></div></div>
+  
+
+<script>
+    const STORE_PREFIX = 'rp_progress_v1';
+    const _mem = {};
+    function _idb(mode, fn) {
+      return new Promise((res) => {
+        try {
+          const r = indexedDB.open('trainer_store_rp', 1);
+          r.onupgradeneeded = () => r.result.createObjectStore('kv');
+          r.onerror = () => res(null);
+          r.onsuccess = () => {
+            try {
+              const tx = r.result.transaction('kv', mode);
+              const req = fn(tx.objectStore('kv'));
+              tx.oncomplete = () => res(req && req.result !== undefined ? req.result : null);
+              tx.onerror = () => res(null);
+            } catch (e) { res(null); }
+          };
+        } catch (e) { res(null); }
+      });
+    }
+    const store = {
+      get(k) {
+        try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+        try { const w = JSON.parse(window.name || '{}'); if (w[k] !== undefined) return w[k]; } catch (e) {}
+        return _mem[k] === undefined ? null : _mem[k];
+      },
+      set(k, v) {
+        _mem[k] = v;
+        try { window['local'+'Storage'].setItem(k, v); } catch (e) {}
+        try { const w = JSON.parse(window.name || '{}'); w[k] = v; window.name = JSON.stringify(w); } catch (e) { try { window.name = JSON.stringify({[k]: v}); } catch (e2) {} }
+        _idb('readwrite', st => st.put(v, k));
+        if (k === STORE_PREFIX) { try { const h = '#p-' + encodeP().slice(3); if (history.replaceState) history.replaceState(null, '', h); else location.hash = h; } catch (e) { try { location.hash = '#p-' + encodeP().slice(3); } catch (e2) {} } }
+        if (k === STORE_PREFIX && window.__cloud) { try { window.__cloud.set({ json: v }).catch(() => {}); } catch (e) {} }
+      }
+    };
+    const QUESTIONS = [{"id": 1, "q": "Брак sine manu mariti –это такой брак, при котором:", "a": "Жена оставалась под властью отца", "opts": ["Жена оставалась под властью отца", "Жена полностью поступала под власть мужу", "Дозволено законом сожительство мужчины с женщиной", "Незаконный брак", "Женщина имела право выбора"]}, {"id": 2, "q": "Брак cum manu mariti – это брак, при котором:", "a": "Жена полностью поступала под власть мужу", "opts": ["Жена полностью поступала под власть мужу", "Жена оставалась под властью отца", "Жена была самостоятельной.", "Дозволено законом сожительство мужчины с женщиной.", "Муж был полностью зависим от жены"]}, {"id": 3, "q": "Брачный союз прекращался:", "a": "Всем перечисленным", "opts": ["Всем перечисленным", "Смертью одного из супругов.", "Утратой свободы одного из супругов", "Разводом", "Отсутствием детей у женщины"]}, {"id": 4, "q": "Брачный возраст для девушек в Риме наступал в:", "a": "12 лет", "opts": ["12 лет", "14 лет", "20 лет", "18 лет", "16 лет"]}, {"id": 5, "q": "Брачный возраст для юношей в Риме наступал в:", "a": "14 лет", "opts": ["14 лет", "12 лет", "16 лет", "18 лет", "21 год"]}, {"id": 6, "q": "Какое родство в римском праве основывалось на кровном происхождении лиц?", "a": "когнатское родство", "opts": ["когнатское родство", "агнатское родство", "свойственное родство", "брачное родство", "семейное родство"]}, {"id": 7, "q": "На каком правовом основании определялось агнатское родство в Древнем Риме?", "a": "на подчинении власти общего домовладыки", "opts": ["на подчинении власти общего домовладыки", "на происхождении от общей матери", "на наличии кровного родства", "на заключении законного брака", "на совместном владении имуществом"]}, {"id": 8, "q": "Какие два вида законного брака существовали в римском праве?", "a": "брак cum manu и брак sine manu", "opts": ["брак cum manu и брак sine manu", "брак cum liberis и брак sine liberis", "брак cum testamento и брак sine testamento", "брак cum potestate и брак sine potestate", "брак cum imperio и брак sine imperio"]}, {"id": 9, "q": "В каком случае родство признаётся родством по боковой линии?", "a": "лица происходят от общего предка, но не друг от друга", "opts": ["лица происходят от общего предка, но не друг от друга", "одно лицо происходит непосредственно от другого лица", "лица состоят между собой в законном браке", "одно лицо принято в семью путём усыновления", "лица находятся под властью одного домовладыки"]}, {"id": 10, "q": "Из нижеперечисленных являются родственниками по прямой линии…", "a": "Происходящие один от другого", "opts": ["Происходящие один от другого", "Происходящие от общего предка", "Родственники по боковой линии", "Нет правильного ответа", "Родственники по женской линии"]}, {"id": 11, "q": "Что в римском праве понималось под исковой давностью?", "a": "установленный срок для судебной защиты нарушенного права", "opts": ["установленный срок для судебной защиты нарушенного права", "установленный срок для добровольного исполнения обязательства", "установленный срок для издания преторского распоряжения", "установленный срок для погашения денежной задолженности", "установленный срок для исполнения судебного решения"]}, {"id": 12, "q": "Рескрипты – это:", "a": "Распоряжения по отдельным делам", "opts": ["Распоряжения по отдельным делам", "Решение императора по спорным делам", "Инструкции, делавшиеся императорами чиновникам", "Распоряжение декуриона", "Законы, принятые преторами"]}, {"id": 13, "q": "Срок исковой давности начинался с:", "a": "С момента возникновения искового притязания", "opts": ["С момента возникновения искового притязания", "Когда лицо должно было узнать о нарушении своих прав", "С момента, когда лицо узнавало о нарушении своего права", "С момента распоряжения децемвира", "С момента принятия судом решения"]}, {"id": 14, "q": "Экстраординарный процесс осуществлялся:", "a": "Магистратом без передачи дела присяжному судье", "opts": ["Магистратом без передачи дела присяжному судье", "Магистратом с соблюдением ритуальных обрядов", "Магистратом в порядке двух процессуальных стадий", "Присяжным судьёй после исследования представленных доказательств", "Магистратом в порядке четырёх процессуальных стадий"]}, {"id": 15, "q": "Как переводится термин «эксцепция»?", "a": "изъятие или исключение", "opts": ["изъятие или исключение", "отрицание искового требования", "предъявление искового требования", "вынесение судебного решения", "отклонение искового заявления"]}, {"id": 16, "q": "Аctio stricti iuris в Риме именовались иски…", "a": "Иск строгого права", "opts": ["Иск строгого права", "Иск, построенный на принципе добросовестности", "Защита правоотношения личного характера", "Вещный иск", "наследственный иск"]}, {"id": 17, "q": "Если течение срока исковой давности прервано, то:", "a": "Истекшее время принимается в расчет", "opts": ["Истекшее время принимается в расчет", "Течение срока исковой давности продолжается", "Течение срока исковой давности возобновляется", "Истекшее время пересчитывается", "Истекшее время в расчет не принимается"]}, {"id": 18, "q": "Правоспособность в области частного права в Риме состояла:", "a": "Из трех основных элементов", "opts": ["Из трех основных элементов", "Из одного элемента", "Из двух элементов", "Из шести элементов", "Из пяти элементов"]}, {"id": 19, "q": "В правоспособность в области частного права в Риме включалось:", "a": "Состояние свободы", "opts": ["Состояние свободы", "Состояние гражданства", "Семейное положение", "Должность", "Родственное положение"]}, {"id": 20, "q": "Латины — это:", "a": "Жители Лациума", "opts": ["Жители Лациума", "Лица, отпущенные на волю", "Арендаторы земель", "Объекты права", "Рабы"]}, {"id": 21, "q": "Перегрины в области частного права — это:", "a": "Жители иностранных государств", "opts": ["Жители иностранных государств", "Жители территорий за пределами Лациума", "Арендаторы земель", "Лицо, отпущенное на волю", "странники"]}, {"id": 22, "q": "Какой правовой статус обычно получал вольноотпущенник в Древнем Риме?", "a": "статус бывшего господина с установленными ограничениями", "opts": ["статус бывшего господина с установленными ограничениями", "статус римского гражданина без установленных ограничений", "статус свободного латина без установленных ограничений", "статус свободного перегрина с установленными ограничениями", "статус римского патриция с установленными привилегиями"]}, {"id": 23, "q": "Какая категория свободного населения по правовому положению была наиболее близка к римским гражданам?", "a": "латины, исполнявшие обязанности декурионов", "opts": ["латины, исполнявшие обязанности декурионов", "латины, проживавшие на территории Италии", "перегрины, исполнявшие обязанности магистратов", "перегрины, проживавшие в римских провинциях", "вольноотпущенники, проживавшие за пределами Рима"]}, {"id": 24, "q": "Декурион — это:", "a": "Член муниципального сената", "opts": ["Член муниципального сената", "Латинский Союз", "Лица, признанные общественным мнением бесчестными по своему поведению", "Права латина", "Член римского суда"]}, {"id": 25, "q": "Брак, заключенный между рабом и рабыней, назывался:", "a": "Contubernium", "opts": ["Contubernium", "Союз", "Договор", "Ius gentium", "Agree"]}, {"id": 26, "q": "В Риме называли колонами…", "a": "Арендаторов земель", "opts": ["Арендаторов земель", "Мелких фермеров", "Землевладельцев", "Вольноотпущенников", "Рабов"]}, {"id": 27, "q": "Манумиссия – это:", "a": "Отпущение на свободу", "opts": ["Отпущение на свободу", "Утрата римского гражданства", "Свободнорожденный", "Собственник", "Права латинов"]}, {"id": 28, "q": "Утрата римского гражданства означала, что человек:", "a": "Становился рабом", "opts": ["Становился рабом", "Становился либертином", "Никакого значения не имела", "Становился перегрином", "Становился вольноотпущенником"]}, {"id": 29, "q": "Ius conubii в Риме означало:", "a": "Право вступать в законный брак", "opts": ["Право вступать в законный брак", "Ограничение в области наследственного права", "Осуждение за уголовное преступление", "Дееспособность", "Право получить развод в браке"]}, {"id": 30, "q": "Статус чужеземцев в эпоху древнего римского права определялся как:", "a": "Бесправные", "opts": ["Бесправные", "Правоспособные", "Колоны", "Латины", "Рабы"]}, {"id": 31, "q": "Сapitis deminutio maxima на и больше происходило в случае:", "a": "Изменения в состоянии свободы", "opts": ["Изменения в состоянии свободы", "Изменения состояния гражданства", "Изменения семейного состояния", "Получения равенства в правоспособности", "Изменения в хозяйственном статусе"]}, {"id": 32, "q": "Capitis deminutio minima на и меньше происходил в случае:", "a": "Изменения семейного состояния", "opts": ["Изменения семейного состояния", "Изменения состояния гражданства", "Изменения в состоянии свободы", "Равенства в правоспособности", "Изменения в политическом положении"]}, {"id": 33, "q": "В результате утраты status libertatis (состояние свободы):", "a": "Утрачивается и семейный статус, и статус гражданства.", "opts": ["Утрачивается и семейный статус, и статус гражданства.", "Утрачивается только статус гражданства.", "Утрачивается только семейный статус.", "Статус свободы и семейный статус остаются незыблемыми.", "Утрачивается право вступать в сделки"]}, {"id": 34, "q": "Писаное право – это:", "a": "Закон, закреплённое властью в письменной форме", "opts": ["Закон, закреплённое властью в письменной форме", "Закон, изданный сенатом в установленной форме", "Обычаи, сложившиеся в практике римских магистратов", "Распоряжения, принятые магистратами в устной форме", "Традиции, сохраняемые обществом без письменного закрепления"]}, {"id": 35, "q": "Неписаное право – это:", "a": "Нормы, складывающиеся в практике", "opts": ["Нормы, складывающиеся в практике", "Бытовые обычаи", "Форма образования Римского права", "Обычаи, сложившиеся в практике магистратов", "Нормы, кодифицированные сенатом"]}, {"id": 36, "q": "«Дигестами» в Древнем Риме называли…", "a": "Сборник извлечений из произведений классических римских юристов", "opts": ["Сборник извлечений из произведений классических римских юристов", "Учебный курс по основам древнего римского гражданского права", "Сборник новых законов римских императоров, юристов и магистратов", "Полный свод установленных норм древнего римского цивильного права", "Сборник отдельных замечаний, пояснений и толкований римских юристов"]}, {"id": 37, "q": "Из каких частей состояла кодификация Юстиниана?", "a": "Дигесты, кодексы, институции", "opts": ["Дигесты, кодексы, институции", "Обычаи, эдикты, институции", "Законы, декреты, институции", "Кодексы, эдикты, постановления", "Договоры, обычаи, распоряжения"]}, {"id": 38, "q": "Первая часть кодификаций Юстиниана называлась…", "a": "Институции", "opts": ["Институции", "Дигесты", "Кодексы", "Новеллы", "Договоры"]}, {"id": 39, "q": "Новеллы – это:", "a": "Ряд «новых» законов", "opts": ["Ряд «новых» законов", "Свод гражданского права", "Сочинения классиков", "Распоряжение принцепса", "Указания претора"]}, {"id": 40, "q": "К какой группе контрактов в римском праве относились заём, ссуда, хранение и залог?", "a": "к реальным контрактам", "opts": ["к реальным контрактам", "к консенсуальным контрактам", "к вербальным контрактам", "к литеральным контрактам", "к безымянным контрактам"]}, {"id": 41, "q": "Какие договоры в римском праве относились к консенсуальным контрактам?", "a": "договор найма и купли продажи", "opts": ["договор найма и купли продажи", "договор займа и договор ссуды", "договор хранения и договор залога", "договор мены и оценочный договор", "договор дарения и договор поклажи"]}, {"id": 42, "q": "Купля-продажа — это:", "a": "Договор, посредством которого одна сторона, обязуется предоставить другой стороне вещь, а другая сторона обязуется оплатить определенную денежную сумму", "opts": ["Договор, посредством которого одна сторона, обязуется предоставить другой стороне вещь, а другая сторона обязуется оплатить определенную денежную сумму", "Договор, когда одна сторона обязуется предоставить другой стороне определенную вещь для временного пользования, а другая сторона выплачивает при этом определенную сумму и по окончанию пользования возвращает вещь", "Когда одно лицо поручало, а другое принимало на себя исполнение поручения", "Договор, по которому одна сторона передает другой стороне индивидуально определенную вещь, во временное безвозмездное пользование", "Договор, по которому одно лицо брало на себя обязательство осуществить поставку определенной вещи другому лицу за определенный срок"]}, {"id": 43, "q": "Какие вещи могли выступать предметом договора купли-продажи в римском праве?", "a": "вещи, не изъятые из гражданского оборота", "opts": ["вещи, не изъятые из гражданского оборота", "вещи, принадлежавшие исключительно покупателю", "вещи, предназначенные исключительно для земледелия", "вещи, изъятые из гражданского оборота", "вещи, принадлежавшие исключительно государству"]}, {"id": 44, "q": "Хирографы – это:", "a": "Письменные обязательства", "opts": ["Письменные обязательства", "Договоры поставки", "Консенсуальные договоры", "Реальные договоры", "Договоры мены"]}, {"id": 45, "q": "Наем вещей – это:", "a": "Договор, когда одна сторона обязуется предоставить другой стороне определенную вещь для временного пользования, а другая сторона выплачивает при этом определенную сумму и по окончанию пользования возвращает вещь.", "opts": ["Договор, когда одна сторона обязуется предоставить другой стороне определенную вещь для временного пользования, а другая сторона выплачивает при этом определенную сумму и по окончанию пользования возвращает вещь.", "Когда одно лицо поручало, а другое принимало на себя его исполнение", "Договор, посредством которого одна сторона, обязуется предоставить другой стороне вещь на праве собственности, а другая сторона обязуется оплатить определенную денежную сумму", "Договор, по которому одна сторона передает другой стороне индивидуально определенную вещь во временное безвозмездное пользование.", "Договор, по которому одно лицо брало на себя обязательство осуществить поставку определенной вещи другому лицу"]}, {"id": 46, "q": "Определите иск из договора найма:", "a": "Самостоятельный иск", "opts": ["Самостоятельный иск", "Вещный иск", "Личный иск", "Штрафной иск", "Преторский иск"]}, {"id": 47, "q": "Определите, чем является сulpa lata:", "a": "Грубая неосторожность", "opts": ["Грубая неосторожность", "Легкая небрежность", "Грубая небрежность", "Легкая неосторожность", "Преднамеренный деликт"]}, {"id": 48, "q": "Определите, что обозначает culpa levis:", "a": "Легкая небрежность", "opts": ["Легкая небрежность", "Грубая небрежность", "Легкая неосторожность", "Грубая неосторожность", "Преднамеренный деликт"]}, {"id": 49, "q": "Солидарные обязательства – это:", "a": "Удовлетворение, полученное кредитором от одного из должников, погашало обязательство", "opts": ["Удовлетворение, полученное кредитором от одного из должников, погашало обязательство", "Когда предъявление иска кредитором к одному из должников погашало обязательство", "Ответственность при вступлении должников в договор по обязательствам, указанным в договоре", "Ответственность, наступавшая по деликтам, в случае нарушения законодательства одним из участников", "Ответственность, предусмотренная за нарушение обязательств"]}, {"id": 50, "q": "Корреальные обязательства – это:", "a": "Когда предъявление иска кредитором к одному из должников погашало обязательство", "opts": ["Когда предъявление иска кредитором к одному из должников погашало обязательство", "Когда удовлетворение, полученное кредитором от одного из должников, погашало обязательство", "Ответственность при вступлении должников в договор", "Ответственность, наступавшая по деликтам", "Когда невозможно было предъявить иск"]}, {"id": 51, "q": "Римский термин «контракт» является синонимом русского слова:", "a": "Договор", "opts": ["Договор", "Поручение", "Займ", "Условие", "Обмен"]}, {"id": 52, "q": "Совершению брака предшествовало:", "a": "Обручение", "opts": ["Обручение", "Договор", "Расписка", "Согласие", "Выкуп"]}, {"id": 53, "q": "Обручение совершалось в форме двух стипуляций …", "a": "Отец невесты обязывался передать ее жениху, жених обязывался принять невесту в качестве жены", "opts": ["Отец невесты обязывался передать ее жениху, жених обязывался принять невесту в качестве жены", "Отец невесты обязывался передать ее жениху, не принимая на себя никаких обязанностей", "Отец невесты обязывался передать ее жениху, не принимавшему на себя никаких обязанностей, и имевшему затем право прекратить брак односторонним волеизъявлением", "Принятие женихом выкупа от родственников невесты, и свершением первой брачной ночи", "с принятием общего брачного договора и устной договоренности о возможности иметь второй брак женихом"]}, {"id": 54, "q": "Римское семейное право различало виды браков:", "a": "Два (cum manu, sine manu)", "opts": ["Два (cum manu, sine manu)", "Один (cum manu)", "Один (sine manu)", "Когнатский и агнатский", "Агнатский"]}, {"id": 55, "q": "Утрата одного из трех состояний правоспособности влекла за собой:", "a": "Утрату правоспособности", "opts": ["Утрату правоспособности", "Утрату свободы", "Утрату гражданства", "Гражданскую смерть", "Утрату собственности"]}, {"id": 56, "q": "Каким образным выражением обозначали раба в Древнем Риме?", "a": "говорящее орудие", "opts": ["говорящее орудие", "свободный гражданин", "зависимый земледелец", "наёмный работник", "домашний воспитанник"]}, {"id": 57, "q": "Полная правоспособность человека в области частноправовых отношений в римском праве складывалась из… (status):", "a": "Из трех элементов", "opts": ["Из трех элементов", "Из восьми элементов", "Из пяти элементов", "Из двух элементов", "Из десяти элементов"]}, {"id": 58, "q": "С момента рождения человека:", "a": "Правоспособность признавалась", "opts": ["Правоспособность признавалась", "Правоспособность не признавалась", "Правоспособность признавалась, если рождался мальчик", "Правоспособность признавалась, если рождалась девочка", "Правоспособность признавалась, если было распоряжение претора"]}, {"id": 59, "q": "В Конституции Гонория и Феодосия был установлен срок исковой давности…", "a": "30 лет", "opts": ["30 лет", "20 лет", "10 лет", "50 лет", "15 лет"]}, {"id": 60, "q": "Укажите на разновидность личных сервитутов:", "a": "Узуфрукт, habitatio, usus", "opts": ["Узуфрукт, habitatio, usus", "Узуфрукт, сенатусконсульт", "Узуфрукт, эмфитевзис", "Узуфрукт, суперфиций", "узурфрукт, ius cogens"]}, {"id": 61, "q": "Сервитут – это:", "a": "Право пользования чужой вещью", "opts": ["Право пользования чужой вещью", "Собственник господствующего участка", "Служащий участок", "Право вещного строения на чужой земле", "Право личной собственности"]}, {"id": 62, "q": "Латинское - habitatio обозначает:", "a": "Право пожизненно обитать в чужом доме или его части", "opts": ["Право пожизненно обитать в чужом доме или его части", "Пожизненное право на пользование чужими рабами или животными", "Право временно обитать в чужом доме или его части", "Это форма пользования чужой вещью более ограниченного объема", "Право требовать возмещения убытков"]}, {"id": 63, "q": "Из перечисленных ниже сервитутов сельским являлся…", "a": "Эмфитевзис", "opts": ["Эмфитевзис", "Суперфиций", "Узуфрукт", "Предиальный сервитут", "Opinio iuris"]}, {"id": 64, "q": "Какое правомочие предоставлял земельный сервитут iter в римском праве?", "a": "право прохода пешком через чужой участок", "opts": ["право прохода пешком через чужой участок", "право прогона скота через чужой участок", "право проезда повозки через чужой участок", "право проведения воды через чужой участок", "право переноса грузов через чужой участок"]}, {"id": 65, "q": "Сервитутное право via в Риме обозначало:", "a": "Право перевозить тяжести", "opts": ["Право перевозить тяжести", "Право прогона скота", "Право проведения воды", "Право прохода пешком, на носилках", "Право пользования участком"]}, {"id": 66, "q": "Институции – это:", "a": "Учебники права", "opts": ["Учебники права", "Цитаты", "Торговое право", "Гражданское право", "Уголовное право"]}, {"id": 67, "q": "Какое право в римском частном праве обозначалось понятием «суперфиций»?", "a": "право возведения строения на чужом участке", "opts": ["право возведения строения на чужом участке", "право прохода через чужой земельный участок", "право прогона скота через чужой земельный участок", "право проведения воды через чужой земельный участок", "право выпаса скота на чужом земельном участке"]}, {"id": 68, "q": "Какое вещное право предоставляло лицу возможность длительно, наследственно и отчуждаемо пользоваться чужой землёй для сельскохозяйственных целей?", "a": "эмфитевзис", "opts": ["эмфитевзис", "суперфиций", "узуфрукт", "сервитут", "залоговое право"]}, {"id": 69, "q": "Какое ограниченное вещное право позволяло римскому гражданину пользоваться чужой вещью и извлекать из неё плоды, сохраняя её первоначальное назначение?", "a": "узуфрукт", "opts": ["узуфрукт", "суперфиций", "эмфитевзис", "сервитут", "залоговое право"]}, {"id": 70, "q": "Оплачивал государственные подати и налоги с земельного участка отданного под суперфиций:", "a": "Суперфициарий", "opts": ["Суперфициарий", "Государство", "Узуфрукт", "Депозитарий", "Эмфитевзис"]}, {"id": 71, "q": "Что в римском праве понималось под спецификацией?", "a": "переработка одной вещи в другую", "opts": ["переработка одной вещи в другую", "присоединение одной вещи к другой", "смешение нескольких однородных вещей", "приобретение брошенной владельцем вещи", "передача вещи другому собственнику"]}, {"id": 72, "q": "Право собственности утрачивается:", "a": "Если вещь погибает физически, или юридически", "opts": ["Если вещь погибает физически, или юридически", "Если собственник передает вещь во временное пользование", "Если собственнику предъявлен иск", "Если вещь оказывается объектом иска", "Если собственник отказывается предъявлять иск"]}, {"id": 73, "q": "Термин communio означает…", "a": "Принадлежность одной вещи не одному собственнику, а нескольким сообща", "opts": ["Принадлежность одной вещи не одному собственнику, а нескольким сообща", "Принадлежность нескольких вещей только одному собственнику на праве собственности", "Раздел одной общей вещи между несколькими самостоятельными собственниками", "Принадлежность отдельных частей вещи разным самостоятельным собственникам", "Совместную обработку земельного участка несколькими самостоятельными владельцами"]}, {"id": 74, "q": "Предметом иска являлась:", "a": "Вещь со всеми плодами и приращениями", "opts": ["Вещь со всеми плодами и приращениями", "Вещь со всеми долгами и обязательствами", "Вещь со всеми повреждениями и недостатками", "Вещь со всеми договорами и соглашениями", "Вещь со всеми затратами и убытками"]}, {"id": 75, "q": "Выделите основное средство защиты права собственности:", "a": "Виндикационный иск", "opts": ["Виндикационный иск", "Вещный иск", "Личный иск", "Штрафной иск", "Негаторный иск"]}, {"id": 76, "q": "Негаторный иск представлял собой…", "a": "Иск собственника вещи, когда он, не утрачивая владения своей вещью, встречал какие-то помехи или стеснения", "opts": ["Иск собственника вещи, когда он, не утрачивая владения своей вещью, встречал какие-то помехи или стеснения", "Защита бонитарного собственника и лица, добросовестно приобретшего вещь от не собственника", "Иск о воспрещении на совершение каких-либо сделок", "Иск, направленный лично против нарушителя в соответствии с особым характером его действий", "Иск о взыскании штрафа с правонарушителя"]}, {"id": 77, "q": "Под правом владения (possessio) в Риме понималось…", "a": "Реальное господство лица над вещью", "opts": ["Реальное господство лица над вещью", "Пользование, извлечение плодов", "Освоение земли родами (непосредственное и властное отношение к земле", "Возможность лица владеть сразу совокупностью раздельных вещей", "Право пользоваться водоснабжением"]}, {"id": 78, "q": "Обозначать собственность в римском праве было принято термином…", "a": "Proprietas (право собственности на вещь)", "opts": ["Proprietas (право собственности на вещь)", "Dominium («господство», право на вещь)", "Nudum ias (голое право)", "Plena in re potestas (власть над вещью)", "Opiniuo iuris (обязательные нормы)"]}, {"id": 79, "q": "Эмфитевзис – это:", "a": "Право пользования земельным участком", "opts": ["Право пользования земельным участком", "Наследственная, долгосрочная аренда земли", "Аренда земель, принадлежащих государству", "Аренда земель, принадлежащих публичным корпорациям", "Право пользования системой водоснабжения"]}, {"id": 80, "q": "Сервитутное право защищалось в римском праве иском…", "a": "Абсолютным", "opts": ["Абсолютным", "Собственническим", "Вендикационным", "Штрафным", "Негаторным"]}, {"id": 81, "q": "Залоговое право прекращалось в результате:", "a": "Гибели предмета залога", "opts": ["Гибели предмета залога", "Если вещь передавалась в аренду", "Если вещь передавалась по наследству", "Если на владельца подавался иск", "Если предмет залога покупался кем-то"]}, {"id": 82, "q": "Лишение какого состояния считалось средним ограничением статуса, приводящим к лишению права вступить в законный римский брак и заключать различного рода сделки?", "a": "Лишение состояния гражданства", "opts": ["Лишение состояния гражданства", "Лишение семейного статуса", "Лишение права занимать высокие государственные должности", "Лишение состояния свободы", "лишение права служить в армии"]}, {"id": 83, "q": "Римские юристы говорили: «…кто молчит, не считается, безусловно, согласившимся, но вместе с тем он не отрицает». Какая бытовая поговорка противопоставляется этой?", "a": "«Молчание знак согласия»", "opts": ["«Молчание знак согласия»", "«Лучше промолчать, чем глупость сказать»", "«Молчит, будто в рот воды набрал»", "«Молчание – золото»", "«Слово - серебро, молчание - золото»"]}, {"id": 84, "q": "На кого распространяло свое действие ius gentium (право народов)?", "a": "на перегринов, а также на их взаимоотношения с римскими гражданами", "opts": ["на перегринов, а также на их взаимоотношения с римскими гражданами", "на перегринов, а также на их взаимоотношения с государственными органами", "на римских граждан, а также на их взаимоотношения с государственными органами", "на государственные органы, а также на их взаимоотношения с римскими гражданами и перегринами", "на взаимоотношения римских граждан с рабами"]}, {"id": 85, "q": "Виды угрозы в римском частном праве:", "a": "Противозаконная, реальная", "opts": ["Противозаконная, реальная", "Противозаконная, психическая", "Насилия, реальная", "Принудительная, противозаконная", "Расторжения договора"]}, {"id": 86, "q": "Римская договорная система различала…", "a": "Два вида договора: контракты и пакты", "opts": ["Два вида договора: контракты и пакты", "Три вида договоров: контракты, пакты, расписка", "Один вид договора - контракт", "Один вид договора – пакт", "Один вид договора - аренда"]}, {"id": 87, "q": "Какая форма займа получила широкое распространение в конце республиканского периода Древнего Рима?", "a": "mutuum", "opts": ["mutuum", "nexum", "stipulatio", "contractus litteris", "emphyteusis"]}, {"id": 88, "q": "Выделите четыре вида контрактов:", "a": "Реальные, вербальные, литеральные, консенсуальные", "opts": ["Реальные, вербальные, литеральные, консенсуальные", "Формальные, вербальные, литеральные, реальные", "Вербальные, литеральные, реальные, обязательные", "Обязательные, формальные, консенсуальные, вербальные", "Реальные, консенсуальные, обязательные, неформальные"]}, {"id": 89, "q": "Вторым условием действительности договора является:", "a": "Законность", "opts": ["Законность", "Полная неопределенность содержания", "Определенность содержания", "Согласная воля сторон", "Отсутствие обязательств"]}, {"id": 90, "q": "Что такое реституция?", "a": "Восстановление в первоначальное положение", "opts": ["Восстановление в первоначальное положение", "Изъятие имущества из чужого владения", "Изъятие вещи из незаконного чужого владения", "Устранение помех при пользовании вещью", "ввод во владение"]}, {"id": 91, "q": "Пакты – это:", "a": "Неформальные соглашения различного содержания", "opts": ["Неформальные соглашения различного содержания", "Относительные договоры, снабженные исковой защитой", "Один из основных способов возникновения обязательства", "Торговое право", "Соглашения по поводу использования"]}, {"id": 92, "q": "Рескрипты – это:", "a": "Распоряжения по отдельным делам", "opts": ["Распоряжения по отдельным делам", "Решение императора по спорным делам", "Инструкции императора", "Обращение к чиновникам", "Решения по судебным делам"]}, {"id": 93, "q": "Не имели права на завещательную способность в Древнем Риме…", "a": "Душевнобольные", "opts": ["Душевнобольные", "Крестьяне", "Декурионы", "Сенаторы", "Незамужние женщины"]}, {"id": 94, "q": "Наследованием называется:", "a": "Переход имущества умершего лица к другому лицу", "opts": ["Переход имущества умершего лица к другому лицу", "Переход имущества по закону", "Переход имущества по завещанию", "Переход имущества незаконным путем", "Переход имущества через третьи лица"]}, {"id": 95, "q": "Testamentum это:", "a": "Завещание", "opts": ["Завещание", "Договор", "Закон", "Имущество", "Указание"]}, {"id": 96, "q": "«Лежачее наследство» — это…", "a": "Время, в течение которого наследственное имущество не принадлежит никакому определенному лицу", "opts": ["Время, в течение которого наследственное имущество не принадлежит никакому определенному лицу", "Недвижимое наследство, переходящее из поколения к поколению", "Завещательный отказ от получения имущества вследствие объявления законных наследников", "Наследство без наследников, которое по современному праву именуются верительное имущество", "Наследство, которое не может быть передано никому ни при каких обстоятельствах"]}, {"id": 97, "q": "Кем выносятся интердикты (запрещения) о немедленном прекращении каких-либо действий, нарушающих общественный порядок и интересы граждан?", "a": "Претором", "opts": ["Претором", "Судьей", "Народным собранием", "Решением сената", "магистратом"]}, {"id": 98, "q": "Эквесторы это:", "a": "Богатые римляне, владевших большим богатством, чьи предки не были носителями почестей в римской державе", "opts": ["Богатые римляне, владевших большим богатством, чьи предки не были носителями почестей в римской державе", "Бедняки различного сорта", "Потомки видных патрицианско-плебейских семейств, предки которых занимали важнейшие государственные магистратуры", "Основные производители в римском государстве", "Жрецы, занимающиеся написанием юридической литературы по судебным процессам"]}, {"id": 99, "q": "Почему агнатское родство сменилось когнатским?", "a": "Семейная собственность сменилась индивидуальной частной собственностью", "opts": ["Семейная собственность сменилась индивидуальной частной собственностью", "Индивидуальная частная собственность сменилась семейной собственностью", "Патриархальная семья укрепилась под властью paterfamilias", "Подвластный совершеннолетний сын получил право на пекулий", "Власть домовладыки была безграничной"]}, {"id": 100, "q": "Какие виды гражданского процесса известны римскому праву?", "a": "Легисакционный, формулярный и экстраординарный", "opts": ["Легисакционный, формулярный и экстраординарный", "Легисакционный, формулярный, магистратский публичный", "Легисакционный, экстраординарный, магистратский публичный", "Формулярный, экстраординарный, муниципальный", "экстраординарный, магистратский публичный, легисакционный"]}, {"id": 101, "q": "Как называлось постоянное сожительство мужчины и женщины без заключения законного римского брака?", "a": "конкубинат", "opts": ["конкубинат", "контуберниум", "матримониум", "коэмпция", "конфарреация"]}, {"id": 102, "q": "Движимыми вещами считались:", "a": "Вещи, которые могли изменять положение в пространстве без уменьшения своей ценности", "opts": ["Вещи, которые могли изменять положение в пространстве без уменьшения своей ценности", "Вещи, которые не могли изменять свое положение в пространстве без повреждения своей сущности", "Вещи, которые были переданы в аренду, и в связи с чем, сменили свое местонахождение", "Вещи, которые оказались предметом иска при заключении договорного соглашения", "Вещи, которые были взяты в аренду"]}, {"id": 103, "q": "Термином «Dominium» в Римском праве обозначалось", "a": "Право собственности", "opts": ["Право собственности", "Завещание", "Вид договора", "Вид обязательства", "Вид пакта"]}, {"id": 104, "q": "Цивильные способы приобретения собственности делились на:", "a": "Публичные и частные", "opts": ["Публичные и частные", "Первичные и вторичные", "Правомерные и неправомерные", "Вторичные и частные", "Первичные и правомерные"]}, {"id": 105, "q": "Публичный способ приобретения права собственности это:", "a": "Способ, при котором требовалось разрешение государственного органа", "opts": ["Способ, при котором требовалось разрешение государственного органа", "Способ, при котором собственность создавалась по воле частного лица", "Способ, при котором требовалось разрешение претора", "Способ, при котором требовалось разрешение родственников", "Собственность, создаваемая по воле нобилей"]}, {"id": 106, "q": "По предмету приобретения способы приобретения собственности делились на:", "a": "Универсальные и сингулярные", "opts": ["Универсальные и сингулярные", "Публичные и частные", "Производные и оригинальные", "Первичные и вторичные", "Вторичные и публичные"]}, {"id": 107, "q": "Универсальный способ приобретения права собственности это:", "a": "Способ, при котором устанавливалась собственность на все имущество лица", "opts": ["Способ, при котором устанавливалась собственность на все имущество лица", "Способ, при котором право собственности устанавливалось на отдельный предмет", "Способ, при котором собственность создавалась по воле определенного лица", "Способ, при котором требовалось разрешение государственного органа", "Способ, при котором требовалось разрешение претора"]}, {"id": 108, "q": "Какое правовое последствие повлекло принятие Конституции Каракаллы 212 года?", "a": "предоставление римского гражданства свободным жителям всей империи", "opts": ["предоставление римского гражданства свободным жителям всей империи", "предоставление личной свободы всем рабам всей империи", "предоставление земельных участков свободным жителям всей империи", "предоставление политической власти правителям провинций всей империи", "предоставление судебных привилегий магистратам провинций всей империи"]}, {"id": 109, "q": "Договор передачи вещи одним лицом в бесплатное пользование другого лица, обязано возвратить ее по первому требованию передавшего назывался:", "a": "суперфицием", "opts": ["суперфицием", "эдиктом", "прекарием", "пактом", "узусом"]}, {"id": 110, "q": "Манципация это:", "a": "Способ приобретения собственности по предписаниям цивильного права", "opts": ["Способ приобретения собственности по предписаниям цивильного права", "Ответственность за нарушение закона по предписаниям цивильного права", "Основание прекращения права собственности", "Разрешение на аренду по предписаниям цивильного права", "Разрешение на продажу собственности"]}, {"id": 111, "q": "Манципант это:", "a": "Отчуждатель имущества", "opts": ["Отчуждатель имущества", "Приобретатель имущества", "Нарушитель закона", "Осужденный", "Арендатор имущества"]}, {"id": 112, "q": "Манципатор это:", "a": "Приобретатель вещи", "opts": ["Приобретатель вещи", "Отчуждатель вещи", "Нарушитель закона", "Осужденный", "Арендодатель имущества"]}, {"id": 113, "q": "Приобретательная давность это:", "a": "приобретение права квиритской собственности фактическим владельцем чужой вещи", "opts": ["приобретение права квиритской собственности фактическим владельцем чужой вещи", "срок подачи судебного иска лицом, право которого ранее было нарушено", "захват чужого имущества по нормам цивильного права с возможностью истребования обратно", "срок аренды имущества, установленный заключённым договором согласно нормам цивильного права", "срок предъявления судебного требования о защите нарушенного права заинтересованного лица"]}, {"id": 114, "q": "Оккупация это:", "a": "Способ приобретения права собственности, на вещи, не имевшие хозяина", "opts": ["Способ приобретения права собственности, на вещи, не имевшие хозяина", "Незаконный захват чужой собственности", "Вид договора в римском праве", "Один из способов защиты права собственности по предписаниям цивильного права", "Способ продажи права собственности по предписаниям цивильного права"]}, {"id": 115, "q": "Виды городских земельных сервитутов:", "a": "Право на опору, право пространства, сервитут на вид", "opts": ["Право на опору, право пространства, сервитут на вид", "Дорожный сервитут, водный сервитут", "Узуфрукт, квазиузуфрукт", "Ager privates, Ager occupatorius", "Право на опору, узурфрукт, водный сервитут"]}, {"id": 116, "q": "Пигнус это:", "a": "Вид договора о залоге, устанавливаемый путем передачи движимой и недвижимой вещи со стороны должника кредитору", "opts": ["Вид договора о залоге, устанавливаемый путем передачи движимой и недвижимой вещи со стороны должника кредитору", "Вид залога без передачи владения кредитору", "Соглашение между кредитором и должником, по которому должник передавал предмет залога в собственность кредитору", "Вид наследования по предписаниям цивильного права", "Вид договора о купле-продаже"]}, {"id": 117, "q": "Виды цессии в римском праве:", "a": "Активная и пассивная", "opts": ["Активная и пассивная", "Первичная и вторичная", "Первоначальная и производная", "Активная и первоначальная", "Активная и производная"]}, {"id": 118, "q": "Активная цессия это:", "a": "Передача требования", "opts": ["Передача требования", "Принятие на себя чужих долгов", "Отказ от принятия долга", "Отказ от передачи требования", "Принятие на себя права собственности"]}, {"id": 119, "q": "К существенным элементам договора относились:", "a": "Право-дееспособность субъектов, волеизъявление сторон, предмет договора, форма договора", "opts": ["Право-дееспособность субъектов, волеизъявление сторон, предмет договора, форма договора", "Право-дееспособность субъектов, предмет договора, форма договора, сроки", "Право-дееспособность субъектов, форма договора, предмет договора", "Право-дееспособность субъектов, форма договора, предмет договора, условия договора", "Право-недееспособность субъектов и предмета договора и волеизъявление сторон"]}, {"id": 120, "q": "Понятием res corporales можно обозначить:", "a": "Земельный участок", "opts": ["Земельный участок", "Права на чужую вещь", "Долги", "Право наследования", "прекарий"]}, {"id": 121, "q": "Стипуляция это:", "a": "Вербальный договор, устанавливаемый ритуальным обращением кредитора и ритуальным соглашением должника", "opts": ["Вербальный договор, устанавливаемый ритуальным обращением кредитора и ритуальным соглашением должника", "Невербальный договор, устанавливаемый ритуальным обращением кредитора и ритуальным соглашением должника", "Консенсуальный договор, устанавливаемый конкретным обращением кредитора и оптимальным соглашением должника", "Реальный договор, устанавливаемый ритуальным обращением кредитора и ритуальным соглашением должника", "Договор мены, устанавливаемый ритуальным обращением кредитора и ритуальным соглашением должника"]}, {"id": 122, "q": "В римском праве термином «Deliktum» обозначалось:", "a": "Противоправное действие, влекущее за собой наказание.", "opts": ["Противоправное действие, влекущее за собой наказание.", "Право собственности на незаконное завладение имуществом", "Вид договора, устанавливающий определенные последствия", "Завещание, заверенное магистратом или сенатором", "Право на аренду без обязательств"]}, {"id": 123, "q": "Какое количество вдов легатов существовало в римском праве?", "a": "4", "opts": ["4", "5", "6", "7", "2"]}, {"id": 124, "q": "Фидеикомисс это:", "a": "Неформальная просьба, с которой наследодатель обращался к наследнику с просьбой исполнить третьему лицу за счет получаемого наследства", "opts": ["Неформальная просьба, с которой наследодатель обращался к наследнику с просьбой исполнить третьему лицу за счет получаемого наследства", "По законодательству Юстиниана родство, определявшееся по линии и степени, где лица, происходящие от общего предка, называются родственниками по боковой линии", "По законодательству Августа, запрещение мужу отчуждать принесенные в приданное земельные участки, если нет прямого согласия жены", "В завещании назначение наследника, иногда сопровождавшегося возложением на наследника выполнения каких-либо действий", "В договорном праве, принятие на себя продавцом обязательства предоставить покупателю обладание продаваемыми вещами"]}, {"id": 125, "q": "Легат в римском праве это:", "a": "Воля наследодателя, которой он поручал наследнику выдать третьему лицу какую-либо вещь или точно утвержденную сумму", "opts": ["Воля наследодателя, которой он поручал наследнику выдать третьему лицу какую-либо вещь или точно утвержденную сумму", "Неформальная просьба, с которой наследодатель обращался к наследнику и просил его что-либо дать или исполнить третьему лицу за счет получаемого наследства", "Сторона в договоре купли-продажи, выступающая независимо, как третья сторона", "невозможность что-либо взыскать с подвластного и юридическая безответственность домовладыки по сделкам подвластного", "Признание законными детей данных родителей, рожденных ими вне законного брака"]}, {"id": 126, "q": "Формула это:", "a": "Запись, передаваемая магистратом истцу", "opts": ["Запись, передаваемая магистратом истцу", "Форма договора купли-продажи", "Источник римского права", "Вид иска по римскому праву", "Вид обязательства в частном праве"]}, {"id": 127, "q": "Какие элементы составляли основные части исковой формулы в римском процессе?", "a": "назначение судьи, интенция, демонстрация, кондемнация", "opts": ["назначение судьи, интенция, демонстрация, кондемнация", "назначение судьи, эксцепция, репликация, прескрипция", "назначение претора, интенция, репликация, прескрипция", "назначение магистрата, эксцепция, демонстрация, репликация", "назначение декуриона, прескрипция, кондемнация, репликация"]}, {"id": 128, "q": "Как назывался римский магистрат, контролировавший рынки и рассматривавший торговые споры?", "a": "курульный эдил", "opts": ["курульный эдил", "городской претор", "народный трибун", "римский цензор", "верховный понтифик"]}, {"id": 129, "q": "Status civitatis это:", "a": "Состояние гражданства", "opts": ["Состояние гражданства", "Состояние свободы", "Семейное положение", "Ограничение правоспособности", "Статус в обществе"]}, {"id": 130, "q": "Pater familias это:", "a": "Домовладыка", "opts": ["Домовладыка", "Форма брака", "Приданное", "Обручение", "Вид наследства"]}, {"id": 131, "q": "По установлениям раннего римского права рабство было:", "a": "Пожизненным", "opts": ["Пожизненным", "На определенный срок", "На 30 лет", "на 50 лет", "временным"]}, {"id": 132, "q": "Operae officials означало:", "a": "Обязанность вольноотпущенника, по просьбе патрона, помогать ему при выполнении обычных работ в семье", "opts": ["Обязанность вольноотпущенника, по просьбе патрона, помогать ему при выполнении обычных работ в семье", "Обязанность вольноотпущенника производить продукцию для патрона, работая в сельскохозяйственном имении", "Патрон имел право на имущество вольноотпущенника", "Обязанность раба обрабатывать участок владельца или в ремесленной мастерской либо занимаясь какой-либо иной хозяйственной деятельности", "Обязанность вольноотпущенника нести денежный оброк"]}, {"id": 133, "q": "Patria potestas это:", "a": "Отцовская власть", "opts": ["Отцовская власть", "Форма брака", "Усыновление чужого ребенка", "Вступление в брак", "Форма обязательства"]}, {"id": 134, "q": "Адопция — это:", "a": "Усыновление чужого ребенка", "opts": ["Усыновление чужого ребенка", "Форма законного брака", "Отцовская власть", "Расторжение брака", "Форма обязательства по договору"]}, {"id": 135, "q": "В римском праве было установлено, что усыновитель должен быть старше усыновленного на:", "a": "18 лет", "opts": ["18 лет", "16 лет", "17 лет", "19 лет", "20 лет"]}, {"id": 136, "q": "Римский брак определялся как:", "a": "Моногамный", "opts": ["Моногамный", "Полигамный", "Клубный", "Договорной", "Контрактный"]}, {"id": 137, "q": "Деляция наследства это:", "a": "Открытие наследства", "opts": ["Открытие наследства", "Раздел наследства", "Отказ от наследства", "Принятие наследства", "Отказ производить раздел наследства"]}, {"id": 138, "q": "Основные виды гражданских процессов:", "a": "Формулярный, экстраординарный, легисакционный", "opts": ["Формулярный, экстраординарный, легисакционный", "Легисакционный, формулярный, простой", "Экстраординарный, смешанный, легисакционный", "Формулярный, легисакционный, смешанный", "Смешанный, простой, формулярный"]}, {"id": 139, "q": "В Древнем Риме право собственности определялось как", "a": "полное господство собственника над вещью", "opts": ["полное господство собственника над вещью", "любое фактическое обладание вещью", "обладание вещью, имеющее юридическое основание", "отношение людей, классов по поводу вещей", "владение вещью, не имеющее юридическое основание"]}, {"id": 140, "q": "Римские граждане, захваченные врагом:", "a": "Теряли гражданство и становились рабами", "opts": ["Теряли гражданство и становились рабами", "Оставляли за собой свое правовое положение", "Становились перегринами", "Приобретали новый имущественный статус", "Могли приобрести новое гражданство"]}, {"id": 141, "q": "Римское право в прежние времена называлось…", "a": "Писаным разумом", "opts": ["Писаным разумом", "Фундаментом практики", "Торговым правом", "Классическим правом", "Имущественным правом"]}, {"id": 142, "q": "Цивильное право — это", "a": "Право только для римских граждан", "opts": ["Право только для римских граждан", "Вещественное право для всех граждан", "Обязательственное право", "Публичное право римских граждан", "Семейное право"]}, {"id": 143, "q": "Преторское право берет свое начало в…", "a": "IV в. до н.э.", "opts": ["IV в. до н.э.", "V в. до н.э.", "II в. до н.э.", "IV в. н.э.", "V в. н.э."]}, {"id": 144, "q": "Отличительной чертой Законов XII Таблиц был…", "a": "Строгий формализм", "opts": ["Строгий формализм", "Символизм", "Дифференцированность", "Отсутствие связи с религией", "Архаичностью"]}, {"id": 145, "q": "Самозаклад должника в римском праве назывался…", "a": "нексум", "opts": ["нексум", "манципация", "агнум", "традиция", "асс"]}, {"id": 146, "q": "Римская семья носила характер…", "a": "Патриархальный", "opts": ["Патриархальный", "Демократический", "Свободный", "Полигамный", "Равноправный"]}, {"id": 147, "q": "Владение движимыми вещами защищается с помощью", "a": "вещного иска", "opts": ["вещного иска", "интердикта uti possidetis", "интердикта utrubi", "кондикции", "иска с фикцией"]}, {"id": 148, "q": "Кондемнация – это…", "a": "Одна из стадий формулярного процесса", "opts": ["Одна из стадий формулярного процесса", "Одна из стадий легисакционного процесса", "Вид обязательства", "Вид собственности", "Возражение ответчика в суде"]}, {"id": 149, "q": "Право иметь строение на чужом участке с правом бессрочного пользования земельным участком называется:", "a": "суперфицием", "opts": ["суперфицием", "эмфитевзисом", "наймом земли", "прекарием", "сервитутом"]}, {"id": 150, "q": "Начало формированию системы права народов было положено в…", "a": "242 г. до н.э.", "opts": ["242 г. до н.э.", "342 г. до н.э.", "142 г. до н.э.", "442 г. до н.э.", "542 г. до н.э."]}, {"id": 151, "q": "В основе классического римского права лежало учение…", "a": "О естественном праве", "opts": ["О естественном праве", "О торговом праве", "О государственном праве", "О преторском праве", "О квиритском праве"]}, {"id": 152, "q": "Принцип рассматривать дела на основе морали был положен в основу:", "a": "Преторского права", "opts": ["Преторского права", "Цивильного права", "Законов ХII Таблиц", "Обязательственного права", "Вещественного права"]}, {"id": 153, "q": "Отсчет срока исковой давности начинался с момента:", "a": "С момента возникновения искового притязания", "opts": ["С момента возникновения искового притязания", "Когда лицо должно было узнать о нарушении своих прав", "С момента, когда лицо узнавало о нарушении своего права", "С момента отказа от искового заявления", "Назначения наказания судом"]}, {"id": 154, "q": "Вершиной обобщения накопленных знаний и одновременно концом римского классического права является:", "a": "Кодификация Юстиниана", "opts": ["Кодификация Юстиниана", "Законы ХII Таблиц", "Квиритское право", "Цивильное право", "Законы Гая"]}, {"id": 155, "q": "Какой характер носил римский суд в период Империи?", "a": "строго сословный характер", "opts": ["строго сословный характер", "исключительно выборный характер", "полностью коллегиальный характер", "преимущественно народный характер", "исключительно присяжный характер"]}, {"id": 156, "q": "В Риме именовались аctio stricti iuris иски…", "a": "Иск строгого права", "opts": ["Иск строгого права", "Иск, построенный на принципе добросовестности", "Защиты правоотношения личного характера", "Вещный иск", "Обязательственный иск"]}, {"id": 157, "q": "Commentarii pontificum – это…", "a": "Обычаи, сложившиеся в практике жрецов", "opts": ["Обычаи, сложившиеся в практике жрецов", "Обычаи предков", "Обычная практика", "Обычаи, сложившиеся в практике магистратов", "Обычаи, сложившиеся в практике преторов"]}, {"id": 158, "q": "Термином leges в римском праве назывались:", "a": "Законы", "opts": ["Законы", "Собственность", "Решения суда", "Клятва в суде", "Обычаи"]}, {"id": 159, "q": "Укажите один из элементов, из которых состояла правоспособность в области частного права в Риме.", "a": "Состояние свободы", "opts": ["Состояние свободы", "Состояние гражданства", "Семейное положение", "Количество детей", "Имущественное положение"]}, {"id": 160, "q": "Решения плебейских собраний назывались", "a": "Плебисциты", "opts": ["Плебисциты", "Таблицы", "Дегесты", "Сенатусконсульты", "Рескрипты"]}, {"id": 161, "q": "Преторы в Древнем Риме ведали:", "a": "Гражданской юрисдикцией по спорам", "opts": ["Гражданской юрисдикцией по спорам", "Разрешением противоречий в законах", "Распределением земель", "Императорской канцелярией", "Семейными делами"]}, {"id": 162, "q": "Целью виндикационного иска являлось", "a": "возвращение вещи собственнику", "opts": ["возвращение вещи собственнику", "передача вещи третьему лицу", "устранение помех для свободного владения вещью", "установления господства над вещью", "передача вещи в общее пользование"]}, {"id": 163, "q": "Легисакционный процесс рассмотрения судебных споров был отменен в:", "a": "17 г. до н.э.", "opts": ["17 г. до н.э.", "18 г. до н.э.", "19 г. до н.э.", "17 г. н.э.", "18 г. н.э."]}, {"id": 164, "q": "Декурион — это:", "a": "Член муниципального сената", "opts": ["Член муниципального сената", "Латинский Союз", "Лица, признанные бесчестными", "Права латина", "Римский трибун"]}, {"id": 165, "q": "Влияние «права народов» в Древнем Риме было особенно велико в области…", "a": "Оборота недвижимости и договорного права", "opts": ["Оборота недвижимости и договорного права", "Семейных отношений и брачного права", "Государственного управления и публичного права", "Владения имуществом и вещного права", "Наследования имущества и завещательного права"]}, {"id": 166, "q": "В Риме арендаторов земель называли:", "a": "Колонами", "opts": ["Колонами", "Мелкими фермерами", "Землевладельцами", "Вольноотпущенниками", "Воинами"]}, {"id": 167, "q": "Понятием agree в римском праве обозначались:", "a": "Советы относительно предъявления исков", "opts": ["Советы относительно предъявления исков", "Советы по приобретению гражданства", "Советы по семейному праву", "Советы по наследственному праву", "Советы по исполнению должностей"]}, {"id": 168, "q": "Утрачивая римское гражданство человек:", "a": "Становился рабом", "opts": ["Становился рабом", "Становился либертином", "Никакого значения не имела", "Становился перегрином", "Становился латином"]}, {"id": 169, "q": "В древнейшую эпоху функции юристов в Риме выполняли:", "a": "Жрецы", "opts": ["Жрецы", "Декурионы", "Децемвиры", "Сенаторы", "Преторы"]}, {"id": 170, "q": "Каково было правовое положение чужеземцев по нормам древнего римского цивильного права?", "a": "они считались бесправными", "opts": ["они считались бесправными", "они признавались правоспособными", "они относились к колонам", "они приравнивались к латинам", "они признавались патрициями"]}, {"id": 171, "q": "Согласно римскому праву в наем можно было сдать", "a": "непотребляемые вещи", "opts": ["непотребляемые вещи", "потребляемые вещи", "денежные суммы", "винную продукцию", "вещи, изъятые из оборота"]}, {"id": 172, "q": "Что в Древнем Риме понималось под термином «цивильное право» (ius civile)?", "a": "право, распространявшееся на римских граждан-квиритов", "opts": ["право, распространявшееся на римских граждан-квиритов", "право, созданное преторами для защиты частных интересов", "право, регулирующее отношения римлян с перегринами", "право, применявшееся исключительно к римским рабам", "право, регулирующее отношения между различными народами"]}, {"id": 173, "q": "Чьи интересы охраняло частное право?", "a": "интересы отдельных лиц", "opts": ["интересы отдельных лиц", "интересы перегринов и латинов", "интересы народов, населяющих отдельные провинции Римского государства", "общие интересы Римского государства", "интересы иностранцев"]}, {"id": 174, "q": "Писаное право – это:", "a": "Закон, исходящий от органов власти", "opts": ["Закон, исходящий от органов власти", "Закон, издающийся сенатом", "Обычаи, сложившиеся в практике магистратов", "Распоряжения", "Указы императора"]}, {"id": 175, "q": "Ius dispositum в римском праве называли", "a": "Дозволительное право", "opts": ["Дозволительное право", "Принудительное право", "Право общее", "Обычаи, сложившиеся в практике магистратов", "Право специальное"]}, {"id": 176, "q": "Гражданскому праву (в современном смысле) в Риме более или менее соответствует", "a": "«ius privatum», частное право", "opts": ["«ius privatum», частное право", "«ius gentium», право народов", "«ius civile», гражданское право", "«ius naturale», естественное право", "«ius gentium», право народов и «ius civile», гражданское право"]}, {"id": 177, "q": "По Ульпиану к области публичного права принадлежат нормы права, ограждающие интересы", "a": "государства", "opts": ["государства", "римских граждан", "отдельных лиц", "иностранцев", "домовладык"]}, {"id": 178, "q": "Возрождение римского права в Западной Европе в качестве самостоятельной области правовой культуры связано с именем", "a": "Ирнерия", "opts": ["Ирнерия", "Юстиниана", "Гая", "Бальдо", "Теодориха"]}, {"id": 179, "q": "Новеллы – это:", "a": "Ряд «новых» законов", "opts": ["Ряд «новых» законов", "Свод гражданского права", "Сочинения классиков", "Распоряжение принцепса", "Свод уголовного права"]}, {"id": 180, "q": "«Mores» в римском праве называли…", "a": "Обычай", "opts": ["Обычай", "Договор", "Поручение", "Обязательства", "Закон"]}, {"id": 181, "q": "Часть римского права, которое достаточно единообразно складывается у всех наций под влиянием единообразных задач при регулировании естественных (установленных -естественным разумом-) отношений.", "a": "«ius naturale», естественное право", "opts": ["«ius naturale», естественное право", "«ius gentium», право народов", "«ius privatum», частное право", "«ius civile», гражданское право", "«ius publicum», публичное право"]}, {"id": 182, "q": "Солидарное обязательство — это:", "a": "долевое обязательство", "opts": ["долевое обязательство", "обязательство с умножением ответственности", "корреальное обязательство", "обязательство сонаследников", "обязательство супругов"]}, {"id": 183, "q": "В римском праве кража рассматривалась как delictum privatum", "a": "уголовное преступление", "opts": ["уголовное преступление", "частное правонарушение", "административное правонарушение", "публичное правонарушение", "гражданско-правовое"]}, {"id": 184, "q": "Распоряжение магистратов назывались…", "a": "Эдикты", "opts": ["Эдикты", "Договор", "Универсалии", "Институции", "Указы"]}, {"id": 185, "q": "Источником содержания норм римского права является", "a": "законы XII таблиц", "opts": ["законы XII таблиц", "собственность рабовладельца на средства производства и на работников производства (раба)", "законы публичного характера", "высшая власть", "«Гражданский кодекс» Наполеона"]}, {"id": 186, "q": "Определите характер иска из договора найма:", "a": "Самостоятельный иск", "opts": ["Самостоятельный иск", "Вещный иск", "Личный иск", "Штрафной иск", "Иск по обязательствам"]}, {"id": 187, "q": "Сulpa lata является:", "a": "Грубой неосторожностью", "opts": ["Грубой неосторожностью", "Легкой небрежностью", "Грубой небрежностью", "Легкой неосторожностью", "Намеренным обманом"]}, {"id": 188, "q": "Закон Корнелия был принят в:", "a": "67 г. до н.э.", "opts": ["67 г. до н.э.", "68 г. до н.э.", "69 г. до н.э.", "67 г. н.э.", "68 г. н.э."]}, {"id": 189, "q": "Кодифицированный «непременный эдикт» был составлен", "a": "Сальвием Юлианом", "opts": ["Сальвием Юлианом", "Цицероном", "Юстинианом", "Ульпианом", "Юлием Павлом"]}, {"id": 190, "q": "Корреальные обязательства – это:", "a": "Погашение обязательства при предъявлении иска кредитором к одному из должников", "opts": ["Погашение обязательства при предъявлении иска кредитором к одному из должников", "Получение удовлетворения кредитором от должника из соглашения", "Ответственность при вступлении должников в договор", "Ответственность, наступавшая по деликтам из договорных обязательств", "Ответственность, которая переносилась на другого человека"]}, {"id": 191, "q": "Укажите Период древнего или квиритского гражданского права (ius civile Quiritium)", "a": "754 г. до н. э.", "opts": ["754 г. до н. э.", "825 г. до н. э.", "952 г. до н. э.", "310 г. до н. э.", "410 г. до н. э."]}, {"id": 192, "q": "Какой источник составлял основу римского права в древний, или квиритский, период?", "a": "Законы XII таблиц", "opts": ["Законы XII таблиц", "Законы народных собраний", "Постановления римского сената", "Эдикты римских преторов", "Конституции римских императоров"]}, {"id": 193, "q": "Предклассический период в Римском праве", "a": "367 г. до н. э", "opts": ["367 г. до н. э", "825 г. до н. э.", "952 г. до н. э.", "310 г. до н. э.", "410 г. до н. э."]}, {"id": 194, "q": "Предклассический период — 367 г. до н. э. в римском праве отличается особенностью:", "a": "изменяется форма судебного процесса", "opts": ["изменяется форма судебного процесса", "изменение правил дорожного движения", "изменение развития инфраструктуры", "изменение семейного положения", "изменение законов"]}, {"id": 195, "q": "Классический период в римском праве классифицируется датами:", "a": "27 г. до н. э. — 284 г. н. э.", "opts": ["27 г. до н. э. — 284 г. н. э.", "13 г. до н. э. — 250 г. н. э.", "47 г. до н. э. — 274 г. н. э.", "57 г. до н. э. — 264 г. н. э.", "37 г. до н. э. — 234 г. н. э."]}, {"id": 196, "q": "Основным источником Классического периода в Римском праве является:", "a": "появление экстраординарного процесса", "opts": ["появление экстраординарного процесса", "появление вменяемого процесса", "появление судебной системы", "появление временного правителя", "появление святой Марии"]}, {"id": 197, "q": "Постклассический период в римском праве классифицируется датами:", "a": "284–565 г. н. э.", "opts": ["284–565 г. н. э.", "274–565 г. н. э.", "264–565 г. н. э.", "254–565 г. н. э.", "244–565 г. н. э."]}, {"id": 198, "q": "Основным источником Постклассического периода является:", "a": "Кодекс Юстиниана", "opts": ["Кодекс Юстиниана", "Законы Ману", "Кодекс Бустаманте", "Уложение перигринов", "Кодекс магистратов"]}, {"id": 199, "q": "Нормы римского частного права регулировали широкий круг общественных отношений между частными лицами, что не относится к ним:", "a": "инвестиционные отношения", "opts": ["инвестиционные отношения", "брачно-семейные отношения", "отношения, связанные с собственностью и другими правами на вещи", "круг вопросов, возникающих по поводу наследования имущества умерших и других лиц", "обязанности субъектов, возникающие из различных оснований"]}, {"id": 200, "q": "Римское право состоит из:", "a": "публичного права и частного права", "opts": ["публичного права и частного права", "частного и индивидуального права", "публичного и активного права", "частного и гражданского права", "уголовного и гражданского права"]}, {"id": 201, "q": "Публичное право (ius pudlicum) выражает и защищает:", "a": "интересы государства", "opts": ["интересы государства", "интересы индивидуальных лиц", "интересы частных лиц", "интересы Императора", "интересы преторов"]}, {"id": 202, "q": "Частное право (ius privatum) выражает и защищает", "a": "интересы отдельных частных лиц", "opts": ["интересы отдельных частных лиц", "интересы государства", "интересы Императора", "интересы преторов", "интересы магистратов"]}, {"id": 203, "q": "Нормы публичного права являются обязательными и:", "a": "не могут быть изменены отдельными лицами", "opts": ["не могут быть изменены отдельными лицами", "Могут быть изменены соглашением частных лиц", "Могут быть изменены решениями римских преторов", "Могут быть изменены постановлениями римских магистратов", "Могут быть изменены волеизъявлением заинтересованных лиц"]}, {"id": 204, "q": "Нормы частного права:", "a": "могут быть изменены соглашением между частными лицами", "opts": ["могут быть изменены соглашением между частными лицами", "Могут быть изменены только решением уполномоченного органа", "Могут быть изменены распоряжением высшего римского магистрата", "Могут быть изменены только постановлением собрания римских граждан", "Могут быть изменены исключительно решением назначенного римского судьи"]}, {"id": 205, "q": "«Гражданское право» («ius civile») в Римском праве означало:", "a": "юридические нормы всего государства, выраженных в законах этого государства", "opts": ["юридические нормы всего государства, выраженных в законах этого государства", "Юридические нормы уголовные нормы, которые предусматривают наказание за правонарушения", "Юридические нормы частного права, регулирующие семейные отношения римских граждан", "Юридические нормы публичного права, регулирующие взаимоотношения государств", "Юридические нормы, объединённые в римские кодексы и правовые институции"]}, {"id": 206, "q": "К началу новой эры в Римском государстве исчезли:", "a": "пережитки первобытнообщинного строя", "opts": ["пережитки первобытнообщинного строя", "наказание рабов за неповиновение", "убийства недобросовестного слуги", "завоевание других территорий", "гражданские права и обязанности"]}, {"id": 207, "q": "Римское частное право было представлено:", "a": "тремя ветвями", "opts": ["тремя ветвями", "семью ветвями", "четырьмя ветвями", "двумя отраслями", "тремя отраслями"]}, {"id": 208, "q": "Система Римского частного права условно состоит из трех ветвей, укажите их:", "a": "квиритская, преторская, право народов", "opts": ["квиритская, преторская, право народов", "квиритская, преторская, магистратская", "право народов, магистратская и частная", "магистратская, преторская и заимствованная", "эдикты, магистратская и индивидуальная"]}, {"id": 209, "q": "Квиритская ветвь римского частного права регулирует отношения:", "a": "исключительно между квиритами - римскими гражданами", "opts": ["исключительно между квиритами - римскими гражданами", "Исключительно между перегринами - свободными иностранцами", "Исключительно между магистратами - должностными лицами Рима", "Исключительно между плебеями - свободными жителями Рима", "Исключительно между рабами - зависимыми жителями Рима"]}, {"id": 210, "q": "Сближение всех трех систем права, которое образовало Римское частное право произошло в:", "a": "IV в.", "opts": ["IV в.", "V в.", "VII в.", "X в.", "IX в."]}, {"id": 211, "q": "Самым древним неписаным источником права Рима было:", "a": "обычное право", "opts": ["обычное право", "право юристов", "новеллы", "институции", "дигесты"]}, {"id": 212, "q": "В 451–450 гг. до н. э. была сделана запись обычаев, получившая название:", "a": "Законов XII таблиц", "opts": ["Законов XII таблиц", "Законы XVII таблиц", "Законы VIII таблиц", "Законы IX таблиц", "Законы X таблиц"]}, {"id": 213, "q": "В 326 г. до н. э. был принят:", "a": "Петелиев закон", "opts": ["Петелиев закон", "Викторов закон", "Кристов закон", "Закон Феодосия", "Закон Ману"]}, {"id": 214, "q": "Петелиев закон отменил:", "a": "долговое рабство и убийство должника за неуплату долга", "opts": ["долговое рабство и убийство должника за неуплату долга", "Когнатское наследование и передачу имущества родственникам", "Ипотечное кредитование и залог имущества за неуплату долга", "Защиту собственности и истребование вещи из чужого незаконного владения", "Рабство военнопленных и продажу чужеземцев на римских рынках"]}, {"id": 215, "q": "В III в. до н. э. появился закон Аквилия, который ввел:", "a": "ответственность за уничтожение и повреждение чужих вещей", "opts": ["ответственность за уничтожение и повреждение чужих вещей", "Ответственность за приобретение и отчуждение чужих вещей", "Ответственность за хранение и использование бесхозяйных вещей", "Ответственность за владение и распоряжение чужими вещами", "Ответственность за наследование и раздел чужих вещей"]}, {"id": 216, "q": "По-иному Законы XII таблиц называют:", "a": "варварской правдой", "opts": ["варварской правдой", "глаз бога", "законы великих", "книга знаний", "таблицы вечности"]}, {"id": 217, "q": "Понятие «варвары» применялось в античности ко всем людям, кроме:", "a": "греков и римлян", "opts": ["греков и римлян", "итальянцев и греков", "славян и поляков", "германцев и латинов", "англичан и испанцев"]}, {"id": 218, "q": "В тексте Закона XII таблиц прослеживается влияние какого права:", "a": "греческого права", "opts": ["греческого права", "итальянского права", "испанского права", "вечного права", "заимствованного права"]}, {"id": 219, "q": "Законы XII таблиц охраняют устои:", "a": "древней патриархальной семьи", "opts": ["древней патриархальной семьи", "римских семей", "местных матриархальных семей", "отношения между римлянами и греками", "северных и южных семей"]}, {"id": 220, "q": "Законы ХII таблиц были начертаны на:", "a": "12 деревянных досках-таблицах", "opts": ["12 деревянных досках-таблицах", "15 деревянных досках-таблицах", "18 деревянных досках-таблицах", "17 деревянных досках-таблицах", "11 деревянных досках-таблицах"]}, {"id": 221, "q": "Постановления римского сената называются:", "a": "сенатоконсульты", "opts": ["сенатоконсульты", "сенаторские постановления", "сенаторские уложения", "институции сенатора", "дигесты сенатора"]}, {"id": 222, "q": "Укажите кодексы, которые были отменены в связи с принятием Кодекса Юстиниана:", "a": "Грегорианский, Гермогенский и Феодосийский", "opts": ["Грегорианский, Гермогенский и Феодосийский", "Григорианский, Федоровский и Германский", "Квиритский, Аврелийский и Феофановский", "Ивановский, Аскаровский, Троянский", "Константиновский, Геогиевский и Флантелийский"]}, {"id": 223, "q": "Из скольки книг состоял Кодекс Юстиниана:", "a": "12 книг", "opts": ["12 книг", "13 книг", "14 книг", "15 книг", "16 книг"]}, {"id": 224, "q": "В каком году был обнародован первый Кодекс Юстиниана?", "a": "529 г.", "opts": ["529 г.", "536 г.", "627 г.", "734 г.", "455 г."]}, {"id": 225, "q": "Вторая редакция кодекса Юстиниана была выпущена в:", "a": "534 г.", "opts": ["534 г.", "536 г.", "627 г.", "734 г.", "455 г."]}, {"id": 226, "q": "В 533 г. профессорами-юристами Феофилом и Дорофеем под руководством Трибониана был составлен", "a": "учебник гражданского права — Институции", "opts": ["учебник гражданского права — Институции", "учебник уголовного права — Институции", "учебник гражданского права — Дигесты", "учебник гражданского права — Инкорпорации", "учебник торгового права — Конституция"]}, {"id": 227, "q": "В каком году профессорами-юристами Феофилом и Дорофеем под руководством Трибониана был составлен учебник гражданского права — Институции (institutiones).", "a": "533 г.", "opts": ["533 г.", "748 г.", "335 г.", "432 г.", "580 г."]}, {"id": 228, "q": "Институции – это:", "a": "учебник гражданского права для юристов", "opts": ["учебник гражданского права для юристов", "учебник обычаев и традиций для магистратов", "учебник и сборник законов для магистратов", "высказывания известных преторов и судей", "общие распоряжения для граждан"]}, {"id": 229, "q": "первой развитой формой судопроизводства по частным спорам называется:", "a": "легисакционный процесс", "opts": ["легисакционный процесс", "формулярный процесс", "экстраординарный процесс", "судебный процесс", "преторский процесс"]}, {"id": 230, "q": "Из скольки стадий состоял Легисакционный процесс?", "a": "2", "opts": ["2", "3", "4", "5", "1"]}, {"id": 231, "q": "Право лица осуществлять принадлежащее ему требование (D. 44. 7. 51; 4. 6):", "a": "action", "opts": ["action", "ius civile", "ius privatum", "ius publicum", "ius honorarium"]}, {"id": 232, "q": "По личности ответчика иски делились на:", "a": "вещные иски (actiones in rem) и личные иски (actiones in personam).", "opts": ["вещные иски (actiones in rem) и личные иски (actiones in personam).", "Штрафные иски (actiones poenales) и смешанные иски (actiones mixtae)", "Цивильные иски (actiones civiles) и преторские иски (actiones praetoriae)", "Прямые иски (actiones directae) и аналогичные иски (actiones utiles)", "Простые иски (actiones simplices) и двойные иски (actiones duplices)"]}, {"id": 233, "q": "Иски, формулы которых содержат фикцию назывались:", "a": "фиктивными исками", "opts": ["фиктивными исками", "активными исками", "вещными исками", "личными исками", "исками по аналогии"]}, {"id": 234, "q": "Система римского права, сложившаяся наряду с системой цивильного права. Это право создавалось деятельностью судебных магистратов:", "a": "преторское право", "opts": ["преторское право", "цивильное право", "обычное право", "гражданское право", "уголовное право"]}, {"id": 235, "q": "Заимствование принципов, институтов римского права рядом западноевропейских государств в ХIII-ХIХ вв.", "a": "рецепция римского права", "opts": ["рецепция римского права", "реституция", "манципация", "оккупация", "фидуция"]}, {"id": 236, "q": "Правила поведения, которые стихийно складываются в повседневной жизни людей, обычно не излагается в письменной форме:", "a": "обычаи", "opts": ["обычаи", "законы", "нормативно-правовые акты", "эдикты магистратов", "судебный прецедент"]}, {"id": 237, "q": "Отдача земель в обработку под сельское хозяйство", "a": "эмфитевзис", "opts": ["эмфитевзис", "узуфрукт", "узус", "суперфиций", "завладение"]}, {"id": 238, "q": "Право пользования чужой вещью и получения от нее плодов с сохранением в целости сущности вещи", "a": "узуфрукт", "opts": ["узуфрукт", "узус", "суперфиций", "завладение", "спецификация"]}, {"id": 239, "q": "Право пользования вещью, но без права пользования ее плодами", "a": "узус", "opts": ["узус", "суперфиций", "залог", "завладение", "узуфрукт"]}, {"id": 240, "q": "Переработка одной вещи в другую", "a": "спецификация", "opts": ["спецификация", "узаконение", "владение", "манципация", "реституция"]}, {"id": 241, "q": "Гражданский брак женатого мужчины (запрещен для замужних женщин)", "a": "«concubinat»", "opts": ["«concubinat»", "«matrimonium justum»", "«cum manu»", "«sine manu»", "«matrimonium»"]}, {"id": 242, "q": "Право собственности в Римском праве обозначалось Термином", "a": "«Dominium»", "opts": ["«Dominium»", "«Constitutio»", "«Edictum»", "«Restitutio»", "«Mancipatio»"]}, {"id": 243, "q": "Какой правовой акт предоставил римское гражданство свободным жителям Римской империи?", "a": "Конституция Каракаллы 212 года", "opts": ["Конституция Каракаллы 212 года", "Эдикт императора Клавдия 49 года", "Конституция Диоклетиана 293 года", "Эдикт императора Константина 313 года", "Конституция Феодосия 380 года"]}, {"id": 244, "q": "О чем говорит исковая давность?", "a": "Давностный срок, в течение которого управомоченное лицо может требовать рассмотрения его иска", "opts": ["Давностный срок, в течение которого управомоченное лицо может требовать рассмотрения его иска", "Распоряжения претора о немедленном прекращении, каких-либо действий, нарушающих общественный порядок.", "Непосредственные распоряжения", "Срок, в течение которого нужно выплатить долг", "Срок, в течение которого необходимо было привести приговор суда в исполнение"]}, {"id": 245, "q": "Распоряжения по отдельным делам", "a": "Рескрипты", "opts": ["Рескрипты", "Эдикты", "Мандаты", "Дигесты", "Сенатусконсульты"]}, {"id": 246, "q": "Каким был суд в Римской Империи", "a": "Строго сословным", "opts": ["Строго сословным", "Патриархальным", "Ограниченным", "Коллегиальным", "Судом присяжных"]}, {"id": 247, "q": "Каким правовым статусом обладали иностранцы в Древнем Риме?", "a": "Бесправным", "opts": ["Бесправным", "Правоспособным", "Статусом колонов", "Статусом латинов", "Статусом перегринов"]}, {"id": 248, "q": "Первый и основной источник древнего гражданского права", "a": "Законы XII таблиц", "opts": ["Законы XII таблиц", "Законы Ману", "Законы Хаммурапи", "Уложение перигринов", "Кодекс магистратов"]}, {"id": 249, "q": "Какова основная цель вещного иска в римском праве?", "a": "признание права лица на определённую вещь", "opts": ["признание права лица на определённую вещь", "понуждение должника к исполнению обязательства", "взыскание убытков за нарушение договора", "подтверждение действительности заключённой сделки", "возмещение вреда, причинённого правонарушением"]}, {"id": 250, "q": "Как назывался иск, предъявляемый к конкретному должнику с требованием исполнить обязательство?", "a": "личный иск", "opts": ["личный иск", "вещный иск", "негаторный иск", "виндикационный иск", "иск доброй совести"]}, {"id": 251, "q": "Как назывался иск, при рассмотрении которого судья должен был строго придерживаться условий договора?", "a": "иск строгого права", "opts": ["иск строгого права", "иск доброй совести", "вещный иск", "личный иск", "преторский иск"]}, {"id": 252, "q": "Что такое «иск доброй совести»?", "a": "Иск, позволявший судье учитывать возражения ответчика, основанные на требованиях справедливости", "opts": ["Иск, позволявший судье учитывать возражения ответчика, основанные на требованиях справедливости", "Иск, позволявший судье руководствоваться исключительно содержанием заключённого договора", "Иск, позволявший судье не учитывать обоснованные возражения ответчика", "Иск, позволявший судье применять только формальные положения договора", "Иск, позволявший судье принимать решение без учёта требований справедливости"]}, {"id": 253, "q": "В чем заключается смысл термина «эксцепция»?", "a": "Изъятие, исключение", "opts": ["Изъятие, исключение", "Отрицание иска", "Предъявление иска", "Судебное решение", "Отказ в принятии иска"]}, {"id": 254, "q": "Каким образом осуществлялся экстраординарный процесс?", "a": "Когда спорные дела граждан разбирались магистратом без передачи решения дела присяжному судье", "opts": ["Когда спорные дела граждан разбирались магистратом без передачи решения дела присяжному судье", "Когда спорные дела граждан разбирались магистратом с передачей решения дела присяжному судье", "Когда спорные дела граждан разбирались присяжным судьёй после проведения обязательных ритуальных обрядов", "Когда спорные дела граждан разбирались в двух стадиях магистратом и присяжным судьёй"]}, {"id": 255, "q": "Смысл термина «Testamentum» заключается в", "a": "Завещание", "opts": ["Завещание", "Договор", "Закон", "Имущество", "Указание"]}, {"id": 256, "q": "Какое основание определяло агнатское родство в римском праве?", "a": "подчинение власти общего домовладыки", "opts": ["подчинение власти общего домовладыки", "происхождение от общего кровного предка", "заключение брака между родственниками", "совместное проживание членов семьи", "совместное владение семейным имуществом"]}, {"id": 257, "q": "Какие родственники являются «родственниками по прямой линии»?", "a": "Происходящие один от другого", "opts": ["Происходящие один от другого", "Происходящие от общего предка", "Родственники по боковой линии", "Нет правильного ответа", "Родственники по женской линии"]}, {"id": 258, "q": "С какого момента начинается отсчет срока исковой давности?", "a": "С момента возникновения искового притязания", "opts": ["С момента возникновения искового притязания", "Когда лицо должно было узнать о нарушении своих прав", "С момента, когда лицо узнавало о нарушении своего права", "С момента отказа от искового заявления", "Назначения наказания судом"]}, {"id": 259, "q": "«Actio stricti iuris» в Древнем Риме это…", "a": "Иск строгого права", "opts": ["Иск строгого права", "Иск, построенный на принципе добросовестности", "Защиты правоотношения личного характера", "Вещный иск", "Обязательственный иск"]}, {"id": 260, "q": "Термин «Адопция» в Римском праве означает", "a": "Усыновление чужого ребенка", "opts": ["Усыновление чужого ребенка", "Форма законного брака", "Отцовская власть", "Расторжение брака", "Форма обязательства по договору"]}, {"id": 261, "q": "Какое учение заложило основы классического Римского права?", "a": "О естественном праве", "opts": ["О естественном праве", "О торговом праве", "О государственном праве", "О преторском праве", "О квиритском праве"]}, {"id": 262, "q": "Какой период охватывает древнее или квиритское гражданское право?", "a": "754 г. до н. э.", "opts": ["754 г. до н. э.", "825 г. до н. э.", "952 г. до н. э.", "310 г. до н. э.", "410 г. до н. э"]}, {"id": 263, "q": "Какой срок исковой давности был установлен В Конституции Гонория и Феодосия?", "a": "30 лет", "opts": ["30 лет", "20 лет", "10 лет", "50 лет", "15 лет"]}, {"id": 264, "q": "Когда признавалась правоспособность?", "a": "С момента рождения", "opts": ["С момента рождения", "С момента вступления в брак", "Не признавалась", "Правоспособность признавалась, если рождалась девочка", "Правоспособность признавалась, если было распоряжение претора"]}, {"id": 265, "q": "Кодекс Юстиниана включал в себя", "a": "12 книг", "opts": ["12 книг", "13 книг", "14 книг", "15 книг", "16 книг"]}, {"id": 266, "q": "Что входило в правоспособность в области частного права в Риме?", "a": "Состояние свободы", "opts": ["Состояние свободы", "Состояние гражданства", "Семейное положение", "Должность", "Родственное положение"]}, {"id": 267, "q": "Составные части Римского права:", "a": "публичного права и частного права", "opts": ["публичного права и частного права", "частного и индивидуального права", "публичного и активного права", "частного и гражданского права", "уголовного и гражданского права"]}, {"id": 268, "q": "Что защищает и выражает Публичное право (ius pudlicum)?", "a": "интересы государства", "opts": ["интересы государства", "интересы индивидуальных лиц", "интересы частных лиц", "интересы Императора", "интересы преторов"]}, {"id": 269, "q": "Что защищает и выражает Частное право (ius privatum)?", "a": "Интересы отдельных частных лиц", "opts": ["Интересы отдельных частных лиц", "Интересы всего римского государства", "Интересы правящего римского императора", "Интересы действующих римских преторов", "Интересы высших римских магистратов"]}, {"id": 270, "q": "Что означает термин «манципация»?", "a": "Способ приобретения собственности по предписаниям цивильного права", "opts": ["Способ приобретения собственности по предписаниям цивильного права", "Ответственность за нарушение закона по предписаниям цивильного права", "Основание прекращения права собственности", "Разрешение на аренду по предписаниям цивильного права", "Разрешение на продажу собственности"]}, {"id": 271, "q": "Термин «манципант» означает:", "a": "Отчуждатель имущества", "opts": ["Отчуждатель имущества", "Приобретатель имущества", "Нарушитель закона", "Осужденный", "Арендатор имущества"]}, {"id": 272, "q": "Кого называли в Древнем Риме «латинами»?", "a": "Жителей Лациума", "opts": ["Жителей Лациума", "Лиц, отпущенных на волю", "Арендаторов земель", "Объектов права", "Рабов"]}, {"id": 273, "q": "Кого называли «перегринами» в Древнем Риме?", "a": "Жителей иностранных государств", "opts": ["Жителей иностранных государств", "Жителей территорий за пределами Лациума", "Арендаторов земель", "Лиц, отпущенных на волю", "странников"]}, {"id": 274, "q": "Какой основной источник «Постклассического периода» вы знаете?", "a": "Кодекс Юстиниана", "opts": ["Кодекс Юстиниана", "Законы Ману", "Кодекс Бустаманте", "Уложение перигринов", "Кодекс магистратов"]}, {"id": 275, "q": "Из скольки элементов складывалась полная правоспособность человека в области частноправовых отношений?", "a": "Из трех элементов", "opts": ["Из трех элементов", "Из восьми элементов", "Из пяти элементов", "Из двух элементов", "Из десяти элементов"]}, {"id": 276, "q": "Как назывались решения, принятые на собраниях плебеев?", "a": "Плебисциты", "opts": ["Плебисциты", "Таблицы", "Дегесты", "Сенатусконсульты", "Рескрипты"]}, {"id": 277, "q": "Чем руководили преторы в Древнем Риме?", "a": "Гражданской юрисдикцией по спорам", "opts": ["Гражданской юрисдикцией по спорам", "Разрешением противоречий в законах", "Распределением земель", "Императорской канцелярией", "Семейными делами"]}, {"id": 278, "q": "Интердикт и реституция – особые средства защиты", "a": "императора", "opts": ["императора", "претора", "консула", "народного трибуна", "плебея"]}, {"id": 279, "q": "«Лишение…» приводило к запрету ius conubii и ius commercii", "a": "права голоса в народных собраниях", "opts": ["права голоса в народных собраниях", "семейного статуса", "состояния свободы", "права занимать высшие государственные должности", "состояния гражданства"]}, {"id": 280, "q": "Какое название носила первая часть Кодификации Юстиниана?", "a": "Институции", "opts": ["Институции", "Дигесты", "Кодексы", "Новеллы", "Договоры"]}, {"id": 281, "q": "Что подразумевает собой такой источник Римского права, как «Новелла»?", "a": "Ряд «новых» законов", "opts": ["Ряд «новых» законов", "Свод гражданского права", "Сочинения классиков", "Распоряжение принцепса", "Указания претора"]}];
+
+    // State
+    let progress = (function(){ try { return JSON.parse(store.get('rp_progress_v1') || '{}') || {}; } catch (e) { return {}; } })(); // id -> 'known' | 'hard'
+    let cardDeck = [...QUESTIONS];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+    let swapSides = false;
+
+    // Quiz state
+    let quizDeck = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizWrong = 0;
+    let quizMistakes = [];
+    let quizAnswered = false;
+    let autoNextTimer = null;
+
+    // List state
+    let hideAnswers = false;
+
+    function saveProgress() {
+      store.set('rp_progress_v1', JSON.stringify(progress));
+      updateStats();
+    }
+
+    function updateStats() {
+      const values = Object.values(progress);
+      const known = values.filter(v => v === 'known').length;
+      const hard = values.filter(v => v === 'hard').length;
+      const pct = Math.round((known / QUESTIONS.length) * 100);
+      document.getElementById('statKnown').textContent = known;
+      document.getElementById('statHard').textContent = hard;
+      document.getElementById('statPercent').textContent = pct + '%';
+    }
+
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (store.get('rp_theme') === 'dark') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      store.set('rp_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (confirm('Сбросить весь прогресс изучения (Изучено / Повторить)?')) {
+        progress = {};
+        saveProgress();
+        renderCard();
+      }
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['cards', 'quiz', 'list'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+        if (target === 'list') renderList();
+      });
+    });
+
+    // Filter helper
+    function filterByRange(rangeVal) {
+      if (rangeVal === 'all') return [...QUESTIONS];
+      if (rangeVal === 'unlearned') return QUESTIONS.filter(q => progress[q.id] !== 'known');
+      if (rangeVal === 'hard') return QUESTIONS.filter(q => progress[q.id] === 'hard');
+      const [start, end] = rangeVal.split('-').map(Number);
+      return QUESTIONS.filter(q => q.id >= start && q.id <= end);
+    }
+
+    // FLASHCARDS LOGIC
+    const flashcardEl = document.getElementById('flashcard');
+
+    function applyCardFilter() {
+      const val = document.getElementById('cardRange').value;
+      const filtered = filterByRange(val);
+      cardDeck = filtered.length ? filtered : [...QUESTIONS];
+      if (filtered.length === 0 && (val === 'unlearned' || val === 'hard')) {
+        alert('В этой категории пока нет карточек! Показаны все вопросы.');
+        document.getElementById('cardRange').value = 'all';
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = cardDeck[currentCardIdx];
+      if (!item) return;
+      const status = progress[item.id];
+      const statusText = status === 'known' ? 'Изучено' : status === 'hard' ? 'Повторить' : 'Новая';
+      const statusClass = status === 'known' ? 'badge known' : status === 'hard' ? 'badge hard' : 'badge';
+
+      document.getElementById('cardCounter').textContent = `Карточка ${currentCardIdx + 1} из ${cardDeck.length} • №${item.id}`;
+      document.getElementById('cardCounterBack').textContent = `Ответ • Вопрос №${item.id}`;
+
+      const b1 = document.getElementById('cardStatusBadge');
+      const b2 = document.getElementById('cardStatusBadgeBack');
+      b1.textContent = statusText;
+      b2.textContent = statusText;
+      b1.className = statusClass;
+      b2.className = statusClass;
+
+      if (!swapSides) {
+        document.getElementById('cardFrontText').textContent = item.q;
+        document.getElementById('cardBackText').textContent = item.a;
+      } else {
+        document.getElementById('cardFrontText').textContent = item.a;
+        document.getElementById('cardBackText').textContent = item.q;
+      }
+    }
+
+    flashcardEl.addEventListener('click', () => {
+      isFlipped = !isFlipped;
+      flashcardEl.classList.toggle('flipped', isFlipped);
+    });
+
+    function nextCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx + 1) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    function prevCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx - 1 + cardDeck.length) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    document.getElementById('nextCard').addEventListener('click', nextCard);
+    document.getElementById('prevCard').addEventListener('click', prevCard);
+    document.getElementById('cardRange').addEventListener('change', applyCardFilter);
+
+    document.getElementById('shuffleCards').addEventListener('click', () => {
+      for (let i = cardDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('swapSides').addEventListener('click', () => {
+      swapSides = !swapSides;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('jumpBtn').addEventListener('click', () => {
+      const num = parseInt(document.getElementById('jumpInput').value, 10);
+      if (!num || num < 1 || num > 281) return;
+      document.getElementById('cardRange').value = 'all';
+      cardDeck = [...QUESTIONS];
+      const idx = cardDeck.findIndex(q => q.id === num);
+      if (idx !== -1) {
+        currentCardIdx = idx;
+        isFlipped = false;
+        flashcardEl.classList.remove('flipped');
+        renderCard();
+      }
+    });
+
+    document.getElementById('markKnown').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'known';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.getElementById('markHard').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'hard';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-cards').classList.contains('hidden')) return;
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        isFlipped = !isFlipped;
+        flashcardEl.classList.toggle('flipped', isFlipped);
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // QUIZ LOGIC
+    function isConceptQuestion(qText) {
+      return qText.startsWith('Какое понятие');
+    }
+
+    function generateDistractors(targetItem) {
+      return targetItem.opts.filter(o => o !== targetItem.a);
+    }
+
+    function startQuiz(customList = null) {
+      clearTimeout(autoNextTimer);
+      let pool = customList ? [...customList] : filterByRange(document.getElementById('quizRange').value);
+      if (!pool.length) {
+        alert('В выбранной категории нет вопросов. Выбраны все 281 вопросов.');
+        pool = [...QUESTIONS];
+      }
+      pool.sort(() => Math.random() - 0.5);
+      const countVal = document.getElementById('quizCount').value;
+      if (!customList && countVal !== 'all') {
+        pool = pool.slice(0, parseInt(countVal, 10));
+      }
+      quizDeck = pool;
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizWrong = 0;
+      quizMistakes = [];
+
+      document.getElementById('quizActiveArea').classList.remove('hidden');
+      document.getElementById('quizResultArea').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById('nextQuizBtn').classList.add('hidden');
+      const item = quizDeck[quizIdx];
+      document.getElementById('quizProgressText').textContent = `Вопрос ${quizIdx + 1} из ${quizDeck.length} (№${item.id})`;
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('quizProgressFill').style.width = `${(quizIdx / quizDeck.length) * 100}%`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+
+      const distractors = generateDistractors(item);
+      const options = [item.a, ...distractors].sort(() => Math.random() - 0.5);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+      options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, optText, item));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedBtn, chosenText, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isRight = chosenText === item.a;
+      const allBtns = document.querySelectorAll('#quizOptions .option-btn');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const text = b.children[1].textContent;
+        if (text === item.a) b.classList.add('correct');
+      });
+
+      if (isRight) {
+        quizCorrect++;
+        if (progress[item.id] !== 'known') {
+          progress[item.id] = 'known';
+          saveProgress();
+        }
+      } else {
+        quizWrong++;
+        selectedBtn.classList.add('wrong');
+        quizMistakes.push({ item, chosenText });
+        progress[item.id] = 'hard';
+        saveProgress();
+      }
+
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+
+      if (isRight && document.getElementById('autoNextToggle').checked) {
+        autoNextTimer = setTimeout(advanceQuiz, 750);
+      }
+    }
+
+    function advanceQuiz() {
+      clearTimeout(autoNextTimer);
+      quizIdx++;
+      if (quizIdx < quizDeck.length) {
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizProgressFill').style.width = '100%';
+      document.getElementById('quizActiveArea').classList.add('hidden');
+      document.getElementById('quizResultArea').classList.remove('hidden');
+      const pct = Math.round((quizCorrect / quizDeck.length) * 100);
+      document.getElementById('quizSummaryText').textContent =
+        `Вы ответили правильно на ${quizCorrect} из ${quizDeck.length} вопросов (${pct}%). Ошибочные вопросы автоматически добавлены в «На повторение».`;
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      const mistakesBox = document.getElementById('mistakesContainer');
+      mistakesBox.innerHTML = '';
+
+      if (quizMistakes.length > 0) {
+        retryBtn.classList.remove('hidden');
+        mistakesBox.innerHTML = '<h3 style="margin-bottom: 8px;">Разбор ошибок:</h3>';
+        quizMistakes.forEach(m => {
+          const div = document.createElement('div');
+          div.className = 'mistake-item';
+          div.innerHTML = `
+            <div style="font-weight:700; margin-bottom:6px;">№${m.item.id}. ${m.item.q}</div>
+            <div style="color:var(--danger); font-size:0.9rem;">Ваш ответ: ${m.chosenText}</div>
+            <div style="color:var(--success); font-weight:700; font-size:0.92rem; margin-top:4px;">Правильный ответ: ${m.item.a}</div>
+          `;
+          mistakesBox.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add('hidden');
+        mistakesBox.innerHTML = '<p style="color: var(--success); font-weight: 700;">Идеальный результат — ни одной ошибки!</p>';
+      }
+    }
+
+    document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('restartQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('nextQuizBtn').addEventListener('click', advanceQuiz);
+    document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+      startQuiz(quizMistakes.map(m => m.item));
+    });
+
+    // LIST LOGIC
+    function renderList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(item =>
+        String(item.id) === query ||
+        item.q.toLowerCase().includes(query) ||
+        item.a.toLowerCase().includes(query)
+      );
+      document.getElementById('listCountInfo').textContent = `Показано: ${filtered.length} из 281`;
+      const container = document.getElementById('questionsListContainer');
+      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+          <div class="list-q"><span style="color:var(--muted)">№${item.id}.</span> ${item.q}</div>
+          <div class="list-a ${hideAnswers ? 'blurred' : ''}" title="Нажмите, чтобы показать">${item.a}</div>
+        `;
+        div.querySelector('.list-a').addEventListener('click', function() {
+          this.classList.remove('blurred');
+        });
+        frag.appendChild(div);
+      });
+      container.appendChild(frag);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    document.getElementById('toggleBlurBtn').addEventListener('click', (e) => {
+      hideAnswers = !hideAnswers;
+      e.target.textContent = hideAnswers ? '👁 Показать все ответы' : '👁 Скрыть ответы (самопроверка)';
+      renderList();
+    });
+
+    // Init
+    updateStats();
+    renderCard();
+    startQuiz();
+    // Restore from IndexedDB if other storage was empty / merge
+    _idb('readonly', st => st.get(STORE_PREFIX)).then(v => {
+      if (!v) { if (Object.keys(progress).length) store.set(STORE_PREFIX, JSON.stringify(progress)); return; }
+      try {
+        const saved = JSON.parse(v);
+        const merged = Object.assign({}, saved, progress);
+        if (JSON.stringify(merged) !== JSON.stringify(progress)) { progress = merged; saveProgress(); renderCard(); }
+      } catch (e) {}
+    });
+    // Restore from link hash (#p-...)
+    try {
+      const hm = /^#p-([0kh]+)$/.exec(location.hash || '');
+      if (hm) {
+        const fromHash = decodeP('P1:' + hm[1]);
+        if (fromHash) { progress = Object.assign({}, fromHash, progress); saveProgress(); renderCard(); }
+      }
+    } catch (e) {}
+    // Account sync (Claude artifact db)
+    (async function () {
+      try {
+        if (!window.claude || !window.claude.use) { window.__cloudWhy = 'страница открыта вне Claude'; return; }
+        const db = await window.claude.use('db'), user = await window.claude.use('user');
+        if (!db || !user) { window.__cloudWhy = 'нет входа в аккаунт Claude'; return; }
+        const uid = await user.id(); if (!uid) { window.__cloudWhy = 'аккаунт не определён'; return; }
+        const ref = db.collection('data/users/' + uid).doc('progress_' + STORE_PREFIX);
+        const snap = await ref.get();
+        let saved = {};
+        if (snap.exists) { try { saved = JSON.parse(snap.data().json || '{}') || {}; } catch (e) {} }
+        window.__cloud = ref;
+        const merged = Object.assign({}, saved, progress);
+        progress = merged; saveProgress(); renderCard();
+      } catch (e) { window.__cloudWhy = 'ошибка ' + ((e && (e.code || e.message)) || ''); }
+    })();
+    // Save button
+    document.getElementById('saveBtn').addEventListener('click', async (e) => {
+      const b = e.currentTarget, old = '💾 Сохранить';
+      const json = JSON.stringify(progress);
+      store.set(STORE_PREFIX, json);
+      let ok = false;
+      if (window.__cloud) {
+        try { await window.__cloud.set({ json }); ok = true; }
+        catch (err) { window.__cloudWhy = 'запись отклонена ' + ((err && (err.code || err.message)) || ''); }
+      }
+      if (ok) {
+        b.textContent = '✅ Сохранено в аккаунте';
+        setTimeout(() => { b.textContent = old; }, 1500);
+      } else {
+        document.getElementById('backupBtn').click();
+        document.getElementById('bkMsg').textContent = 'Автосохранение в аккаунт недоступно (' + (window.__cloudWhy || 'причина неизвестна') + '). Нажмите «Копировать» и сохраните код в Заметках. Потом вставьте его сюда и нажмите «Восстановить».';
+      }
+    });
+    function encodeP() { return 'P1:' + QUESTIONS.map(q => progress[q.id] === 'known' ? 'k' : progress[q.id] === 'hard' ? 'h' : '0').join(''); }
+    function decodeP(str) {
+      const m = /^P1:([0kh]+)$/.exec(String(str).trim()); if (!m) return null;
+      const o = {}; QUESTIONS.forEach((q, i) => { const c = m[1][i]; if (c === 'k') o[q.id] = 'known'; else if (c === 'h') o[q.id] = 'hard'; });
+      return o;
+    }
+    // Backup modal
+    (function () {
+      const m = document.getElementById('bkModal'), t = document.getElementById('bkText'), msg = document.getElementById('bkMsg');
+      document.getElementById('backupBtn').addEventListener('click', () => { t.value = encodeP(); msg.textContent = ''; m.classList.remove('hidden'); });
+      document.getElementById('bkClose').addEventListener('click', () => m.classList.add('hidden'));
+      document.getElementById('bkCopy').addEventListener('click', () => {
+        t.select();
+        try { navigator.clipboard.writeText(t.value).then(() => msg.textContent = 'Скопировано'); } catch (e) { document.execCommand('copy'); msg.textContent = 'Скопировано'; }
+      });
+      document.getElementById('bkRestore').addEventListener('click', () => {
+        try {
+          const o = decodeP(t.value) || JSON.parse(t.value);
+          if (!o || typeof o !== 'object' || Array.isArray(o)) throw 0;
+          progress = o; saveProgress(); renderCard(); msg.textContent = 'Прогресс восстановлен';
+        } catch (e) { msg.textContent = 'Неверный код'; }
+      });
+    })();
+  </script>
+
+</body></html>

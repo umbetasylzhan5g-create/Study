@@ -1,0 +1,1084 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ВИГП Тренажёр</title>
+<style>
+    .bk-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+    .bk-modal.hidden{display:none}
+    .bk-box{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+    .bk-box textarea{width:100%;height:120px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:12px monospace}
+    .bk-box .row{display:flex;gap:8px;flex-wrap:wrap}
+    </style><style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #161d2e;
+      --muted: #5f6c85;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --border: #dde3f0;
+      --shadow: 0 10px 30px rgba(22, 29, 46, 0.08);
+      --radius: 16px;
+    }
+    body.dark {
+      --bg: #0f1420;
+      --surface: #182032;
+      --surface-2: #212c44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --border: #2a3754;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 5px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .btn-success:hover {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .btn-warning:hover {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    /* Flashcards */
+    .flashcard-scene {
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.known {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge.hard {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 8px;
+      line-height: 1.45;
+    }
+    .card-back .card-content {
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .card-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-arrows, .mark-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid transparent;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+    .option-letter {
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 22px;
+    }
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      background: var(--surface-2);
+    }
+
+    /* All List */
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .list-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .list-a {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .list-a.blurred {
+      filter: blur(6px);
+      cursor: pointer;
+      user-select: none;
+    }
+    .list-a.blurred:hover {
+      filter: blur(0);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .card-content { font-size: 1.08rem; }
+      .card-back .card-content { font-size: 1.15rem; }
+      .card-nav { justify-content: center; }
+    }
+  </style>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>ВИГП — Подготовка к тесту</h1>
+        <p>Всеобщая история государства и права • 301 вопрос, у каждого 5 вариантов</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Сменить тему">🌓 Тема</button>
+        <button class="icon-btn" id="saveBtn" title="Сохранить прогресс">💾 Сохранить</button>
+        <button class="icon-btn" id="backupBtn" title="Резервная копия">📋 Копия</button>
+        <button class="icon-btn" id="resetProgress" title="Сбросить прогресс">↺ Сброс</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-val" id="statTotal">301</div>
+        <div class="stat-lbl">Всего вопросов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--success)" id="statKnown">0</div>
+        <div class="stat-lbl">Изучено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--warning)" id="statHard">0</div>
+        <div class="stat-lbl">На повторение</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--primary)" id="statPercent">0%</div>
+        <div class="stat-lbl">Прогресс</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="cards">🗂 Карточки</button>
+      <button class="tab-btn" data-tab="quiz">📝 Тест</button>
+      <button class="tab-btn" data-tab="list">📚 Все 301</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section id="tab-cards">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="cardRange">
+            <option value="all">Все вопросы (1–301)</option>
+            <option value="1-100">Блок 1 (1–100)</option>
+            <option value="101-200">Блок 2 (101–200)</option>
+            <option value="201-301">Блок 3 (201–301)</option>
+            <option value="unlearned">Только неизученные</option>
+            <option value="hard">Только сложные (повторить)</option>
+          </select>
+          <button class="btn" id="shuffleCards">🔀 Перемешать</button>
+          <button class="btn" id="swapSides" title="Поменять вопрос и ответ местами">⇄ Вопрос/Ответ</button>
+        </div>
+        <div class="control-group">
+          <input type="number" id="jumpInput" min="1" max="301" placeholder="№" style="width: 72px;" />
+          <button class="btn" id="jumpBtn">Перейти</button>
+        </div>
+      </div>
+
+      <div class="flashcard-scene">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span id="cardCounter">Карточка 1 из 301 • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadge">Новая</span>
+            </div>
+            <div class="card-content" id="cardFrontText">Загрузка...</div>
+            <div class="card-hint">Нажмите на карточку или Пробел, чтобы перевернуть</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-top">
+              <span id="cardCounterBack">Ответ • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadgeBack">Новая</span>
+            </div>
+            <div class="card-content" id="cardBackText">Загрузка...</div>
+            <div class="card-hint">Отметьте результат ниже или перейдите дальше (← / →)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-nav">
+        <div class="nav-arrows">
+          <button class="btn" id="prevCard">← Назад</button>
+          <button class="btn" id="nextCard">Вперёд →</button>
+        </div>
+        <div class="mark-actions">
+          <button class="btn btn-warning" id="markHard">↻ Повторить</button>
+          <button class="btn btn-success" id="markKnown">✓ Знаю</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="quizRange">
+            <option value="all">Все уровни (1–301)</option>
+            <option value="1-100">Блок 1 (1–100)</option>
+            <option value="101-200">Блок 2 (101–200)</option>
+            <option value="201-301">Блок 3 (201–301)</option>
+            <option value="hard">Ошибки и сложные</option>
+          </select>
+          <select id="quizCount">
+            <option value="15">15 вопросов</option>
+            <option value="30" selected>30 вопросов</option>
+            <option value="50">50 вопросов</option>
+            <option value="100">100 вопросов</option>
+            <option value="all">Все из блока</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="startQuizBtn">Начать новый тест</button>
+      </div>
+
+      <div id="quizActiveArea" class="quiz-box">
+        <div class="quiz-meta">
+          <span id="quizProgressText">Вопрос 1 из 30</span>
+          <span id="quizScoreText">Верно: 0 | Ошибок: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-question" id="quizQuestionText">Загрузка вопроса...</div>
+        <div class="options-list" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <label style="font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="autoNextToggle" checked /> Автопереход при верном ответе
+          </label>
+          <button class="btn btn-primary hidden" id="nextQuizBtn">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <div id="quizResultArea" class="quiz-box hidden">
+        <h2 style="margin-bottom: 8px;">Тест завершён!</h2>
+        <p id="quizSummaryText" style="font-size: 1.05rem; margin-bottom: 16px;"></p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button class="btn btn-primary" id="restartQuizBtn">Пройти ещё раз</button>
+          <button class="btn btn-warning hidden" id="retryMistakesBtn">Повторить только ошибки</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALL QUESTIONS -->
+    <section id="tab-list" class="hidden">
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="Поиск по слову, термину или номеру..." style="flex: 1; min-width: 220px;" />
+        <button class="btn" id="toggleBlurBtn">👁 Скрыть ответы (самопроверка)</button>
+      </div>
+      <div id="listCountInfo" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">Показано: 301</div>
+      <div id="questionsListContainer"></div>
+    </section>
+  </div>
+
+  <div class="bk-modal hidden" id="bkModal"><div class="bk-box">
+    <b>💾 Резервная копия прогресса</b>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Скопируйте код и сохраните в заметках. Чтобы восстановить — вставьте код сюда и нажмите «Восстановить».</p>
+    <textarea id="bkText"></textarea>
+    <div class="row"><button class="icon-btn" id="bkCopy">Копировать</button><button class="icon-btn" id="bkRestore">Восстановить</button><button class="icon-btn" id="bkClose">Закрыть</button></div>
+    <div id="bkMsg" style="font-size:.85rem;margin-top:8px;color:var(--muted)"></div></div></div>
+  
+
+<script>
+    const STORE_PREFIX = 'vi_progress_v1';
+    const _mem = {};
+    function _idb(mode, fn) {
+      return new Promise((res) => {
+        try {
+          const r = indexedDB.open('trainer_store_vi', 1);
+          r.onupgradeneeded = () => r.result.createObjectStore('kv');
+          r.onerror = () => res(null);
+          r.onsuccess = () => {
+            try {
+              const tx = r.result.transaction('kv', mode);
+              const req = fn(tx.objectStore('kv'));
+              tx.oncomplete = () => res(req && req.result !== undefined ? req.result : null);
+              tx.onerror = () => res(null);
+            } catch (e) { res(null); }
+          };
+        } catch (e) { res(null); }
+      });
+    }
+    const store = {
+      get(k) {
+        try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+        try { const w = JSON.parse(window.name || '{}'); if (w[k] !== undefined) return w[k]; } catch (e) {}
+        return _mem[k] === undefined ? null : _mem[k];
+      },
+      set(k, v) {
+        _mem[k] = v;
+        try { window['local'+'Storage'].setItem(k, v); } catch (e) {}
+        try { const w = JSON.parse(window.name || '{}'); w[k] = v; window.name = JSON.stringify(w); } catch (e) { try { window.name = JSON.stringify({[k]: v}); } catch (e2) {} }
+        _idb('readwrite', st => st.put(v, k));
+        if (k === STORE_PREFIX) { try { const h = '#p-' + encodeP().slice(3); if (history.replaceState) history.replaceState(null, '', h); else location.hash = h; } catch (e) { try { location.hash = '#p-' + encodeP().slice(3); } catch (e2) {} } }
+        if (k === STORE_PREFIX && window.__cloud) { try { window.__cloud.set({ json: v }).catch(() => {}); } catch (e) {} }
+      }
+    };
+    const QUESTIONS = [{"id": 1, "q": "Что изучает всеобщая история государства и права?", "a": "возникновение и развитие государства и права зарубежных стран", "opts": ["возникновение и развитие государства и права зарубежных стран", "современную судебную практику одного государства", "только международные отношения новейшего времени", "исключительно экономическую историю древних обществ", "только биографии выдающихся государственных деятелей"]}, {"id": 2, "q": "Какой метод позволяет рассматривать государственно-правовые явления в развитии?", "a": "исторический метод", "opts": ["исторический метод", "статистический метод", "экспериментальный метод", "социологический опрос", "математическое моделирование"]}, {"id": 3, "q": "Какая форма правления была характерна для Древнего Египта?", "a": "восточная деспотия", "opts": ["восточная деспотия", "сословная монархия", "парламентская республика", "федеративная республика", "конституционная монархия"]}, {"id": 4, "q": "Кто стоял во главе Древнего Египта?", "a": "фараон", "opts": ["фараон", "архонт", "консул", "халиф", "канцлер"]}, {"id": 5, "q": "Как назывался высший сановник и руководитель управления при фараоне?", "a": "джати", "opts": ["джати", "эфор", "претор", "майордом", "визирь султана"]}, {"id": 6, "q": "На чем в значительной мере основывалось хозяйство Древнего Египта?", "a": "на ирригационном земледелии", "opts": ["на ирригационном земледелии", "на океанской торговле", "на кочевом скотоводстве", "на фабричном производстве", "на банковском кредитовании"]}, {"id": 7, "q": "Какой социальный слой выполнял учетные и административные функции?", "a": "писцы", "opts": ["писцы", "илоты", "плебеи", "вассалы", "министериалы"]}, {"id": 8, "q": "Какой характер преимущественно имели ранние источники египетского права?", "a": "обычно-правовой и религиозный", "opts": ["обычно-правовой и религиозный", "кодифицированный конституционный", "прецедентный парламентский", "международно-договорный", "федерально-законодательный"]}, {"id": 9, "q": "Какой принцип отражала верховная судебная власть фараона?", "a": "единство государственной и судебной власти", "opts": ["единство государственной и судебной власти", "разделение законодательной и судебной власти", "независимость суда от главы государства", "выборность всех судей населением", "федерализм судебной системы"]}, {"id": 10, "q": "Какой исторический правитель традиционно связывается с объединением Верхнего и Нижнего Египта?", "a": "Менес", "opts": ["Менес", "Хаммурапи", "Солон", "Юстиниан", "Карл Мартелл"]}, {"id": 11, "q": "При каком царе был создан известный вавилонский свод законов?", "a": "при Хаммурапи", "opts": ["при Хаммурапи", "при Ашоке", "при Солоне", "при Ромуле", "при Юстиниане"]}, {"id": 12, "q": "К какому веку до нашей эры относятся Законы Хаммурапи?", "a": "к XVIII веку до нашей эры", "opts": ["к XVIII веку до нашей эры", "к XII веку до нашей эры", "к VIII веку до нашей эры", "к V веку до нашей эры", "к I веку до нашей эры"]}, {"id": 13, "q": "Как назывался полноправный свободный человек по Законам Хаммурапи?", "a": "авилум", "opts": ["авилум", "мушкенум", "вардум", "илот", "перегрин"]}, {"id": 14, "q": "Как назывался раб в вавилонском праве?", "a": "вардум", "opts": ["вардум", "авилум", "патриций", "метек", "колон"]}, {"id": 15, "q": "Какой принцип наказания ярко выражен в Законах Хаммурапи?", "a": "принцип талиона", "opts": ["принцип талиона", "принцип презумпции невиновности", "принцип разделения властей", "принцип судебного прецедента", "принцип парламентского контроля"]}, {"id": 16, "q": "Как называлось испытание божественной силой в судебном процессе?", "a": "ордалия", "opts": ["ордалия", "апелляция", "кассация", "медиация", "амнистия"]}, {"id": 17, "q": "Что подтверждало заключение многих договоров в Вавилоне?", "a": "письменный документ и свидетели", "opts": ["письменный документ и свидетели", "только устное обещание должника", "голосование народного собрания", "указ военного начальника", "решение жреческой коллегии без сторон"]}, {"id": 18, "q": "Какое хозяйственное сооружение имело особое значение для вавилонской общины?", "a": "оросительный канал", "opts": ["оросительный канал", "морской порт", "каменная крепость", "монетный двор", "ремесленная гильдия"]}, {"id": 19, "q": "Какой брак признавался юридически действительным по Законам Хаммурапи?", "a": "брак, оформленный договором", "opts": ["брак, оформленный договором", "брак, объявленный на рынке", "брак, одобренный войском", "брак, подтвержденный консулом", "брак, зарегистрированный сенатом"]}, {"id": 20, "q": "Какой способ обеспечения обязательства был известен вавилонскому праву?", "a": "залог имущества", "opts": ["залог имущества", "парламентская гарантия", "конституционная жалоба", "судебный прецедент", "федеральная субсидия"]}, {"id": 21, "q": "Как назывались основные сословные группы древнеиндийского общества?", "a": "варны", "opts": ["варны", "филы", "курии", "цехи", "ордены"]}, {"id": 22, "q": "Какая варна занимала высшее положение?", "a": "брахманы", "opts": ["брахманы", "кшатрии", "вайшьи", "шудры", "чандалы"]}, {"id": 23, "q": "Какая варна объединяла воинов и правителей?", "a": "кшатрии", "opts": ["кшатрии", "брахманы", "вайшьи", "шудры", "дасы"]}, {"id": 24, "q": "Какая династия создала крупную державу в IV веке до нашей эры?", "a": "династия Маурьев", "opts": ["династия Маурьев", "династия Меровингов", "династия Каролингов", "династия Стюартов", "династия Габсбургов"]}, {"id": 25, "q": "Кто был наиболее известным правителем империи Маурьев?", "a": "Ашока", "opts": ["Ашока", "Хаммурапи", "Клисфен", "Диоклетиан", "Карл Великий"]}, {"id": 26, "q": "Как называется древнеиндийский трактат об управлении государством?", "a": "Артхашастра", "opts": ["Артхашастра", "Салическая правда", "Кутюмы Бовези", "Дигесты", "Великая хартия вольностей"]}, {"id": 27, "q": "Какой источник связывает нормы поведения с религиозным долгом?", "a": "Законы Ману", "opts": ["Законы Ману", "Законы XII таблиц", "Билль о правах", "Статьи Конфедерации", "Конституция ФРГ"]}, {"id": 28, "q": "Как назывался религиозно-нравственный долг человека?", "a": "дхарма", "opts": ["дхарма", "талион", "легисакция", "майорат", "вассалитет"]}, {"id": 29, "q": "Какой характер имела царская власть в Древней Индии?", "a": "монархический с религиозным обоснованием", "opts": ["монархический с религиозным обоснованием", "республиканский с всеобщими выборами", "парламентский с ответственным кабинетом", "федеративный с выборным президентом", "сословно-представительный с парламентом"]}, {"id": 30, "q": "От чего зависела тяжесть наказания по Законам Ману?", "a": "от варновой принадлежности участников", "opts": ["от варновой принадлежности участников", "только от возраста судьи", "от решения народного трибуна", "от количества провинций", "от состава парламента"]}, {"id": 31, "q": "Как назывался древнегреческий город-государство?", "a": "полис", "opts": ["полис", "ном", "сатрапия", "графство", "эмират"]}, {"id": 32, "q": "С чьим именем связана отмена долгового рабства в Афинах?", "a": "Солона", "opts": ["Солона", "Драконта", "Ликурга", "Перикла", "Фемистокла"]}, {"id": 33, "q": "Как называлась отмена долгов и долгового рабства Солоном?", "a": "сисахфия", "opts": ["сисахфия", "остракизм", "синойкизм", "эвпатридство", "докимасия"]}, {"id": 34, "q": "Кто провел реформы, заложившие территориальную организацию афинской демократии?", "a": "Клисфен", "opts": ["Клисфен", "Солон", "Драконт", "Ликург", "Леонид"]}, {"id": 35, "q": "Как называлось народное собрание в Афинах?", "a": "экклесия", "opts": ["экклесия", "герусия", "ареопаг", "апелла", "сенат"]}, {"id": 36, "q": "Как назывался Совет пятисот в Афинах?", "a": "буле", "opts": ["буле", "герусия", "гелиэя", "коллегия эфоров", "комиции"]}, {"id": 37, "q": "Как назывался суд присяжных в Афинах?", "a": "гелиэя", "opts": ["гелиэя", "экклесия", "ареопаг", "герусия", "магистратура"]}, {"id": 38, "q": "Как называлась процедура изгнания опасного политика голосованием?", "a": "остракизм", "opts": ["остракизм", "сисахфия", "литургия", "эвпатридство", "синойкизм"]}, {"id": 39, "q": "Какой орган старейшин действовал в Спарте?", "a": "герусия", "opts": ["герусия", "буле", "гелиэя", "ареопаг", "сенат"]}, {"id": 40, "q": "Как назывались зависимые земледельцы в Спарте?", "a": "илоты", "opts": ["илоты", "метеки", "плебеи", "колоны", "вольноотпущенники"]}, {"id": 41, "q": "Какая идея находилась в центре учения Конфуция?", "a": "управление посредством нравственного примера и ритуала", "opts": ["управление посредством нравственного примера и ритуала", "управление исключительно суровыми наказаниями", "отделение религии от государства", "введение всеобщего избирательного права", "установление парламентской монархии"]}, {"id": 42, "q": "Что легисты считали главным средством управления?", "a": "единый закон и строгие наказания", "opts": ["единый закон и строгие наказания", "семейный обычай без вмешательства власти", "решения независимых городских судов", "договоры между сословными корпорациями", "голосование свободных граждан"]}, {"id": 43, "q": "Какая династия впервые объединила Китай в централизованную империю?", "a": "Цинь", "opts": ["Цинь", "Хань", "Чжоу", "Тан", "Мин"]}, {"id": 44, "q": "Кто стал первым императором объединенного Китая?", "a": "Цинь Шихуанди", "opts": ["Цинь Шихуанди", "Конфуций", "Шан Ян", "Ашока", "Хаммурапи"]}, {"id": 45, "q": "Какой принцип был характерен для императорской власти Китая?", "a": "централизованная бюрократическая монархия", "opts": ["централизованная бюрократическая монархия", "федеративная президентская республика", "сословно-представительная монархия", "городская демократическая республика", "парламентская конституционная монархия"]}, {"id": 46, "q": "Как называлось конфуцианское правило должного поведения и ритуала?", "a": "ли", "opts": ["ли", "фа", "дао", "карма", "талион"]}, {"id": 47, "q": "Как легисты обозначали общеобязательный закон?", "a": "фа", "opts": ["фа", "ли", "жэнь", "дхарма", "канон"]}, {"id": 48, "q": "Какой признак характеризовал древнекитайское право?", "a": "преобладание уголовно-административных предписаний", "opts": ["преобладание уголовно-административных предписаний", "полное господство судебного прецедента", "отсутствие письменных правовых норм", "приоритет международного договорного права", "развитая система конституционного контроля"]}, {"id": 49, "q": "Как строилась система должностей в императорском Китае?", "a": "на иерархии чиновников", "opts": ["на иерархии чиновников", "на выборности всех должностных лиц", "на наследовании мест в парламенте", "на автономии городских коммун", "на власти независимых военных союзов"]}, {"id": 50, "q": "Какое учение позднее стало основой официальной государственной идеологии Китая?", "a": "конфуцианство", "opts": ["конфуцианство", "стоицизм", "манихейство", "кальвинизм", "эпикуреизм"]}, {"id": 51, "q": "Как назывался древнейший письменный памятник римского права?", "a": "Законы XII таблиц", "opts": ["Законы XII таблиц", "Дигесты Юстиниана", "Кодекс Феодосия", "Салическая правда", "Эдикт Ротари"]}, {"id": 52, "q": "Кто считался полноправным гражданином раннего Рима?", "a": "патриций", "opts": ["патриций", "перегрин", "раб", "колон", "клиент"]}, {"id": 53, "q": "Как назывался выборный высший магистрат Римской республики?", "a": "консул", "opts": ["консул", "архонт", "эфор", "майордом", "визирь"]}, {"id": 54, "q": "Какой орган играл важную роль в управлении Римской республикой?", "a": "сенат", "opts": ["сенат", "герусия", "буле", "рейхстаг", "конвент"]}, {"id": 55, "q": "Кто защищал интересы плебеев?", "a": "народный трибун", "opts": ["народный трибун", "цензор", "диктатор", "квестор", "понтифик"]}, {"id": 56, "q": "Как называлось право римских граждан?", "a": "цивильное право", "opts": ["цивильное право", "право народов", "преторское право", "каноническое право", "ленное право"]}, {"id": 57, "q": "В Древнем Вавилоне наследование осуществлялось", "a": "по закону и по завещанию", "opts": ["по закону и по завещанию", "только по завещанию", "среди родственников по жребию", "только по закону", "указами судьи"]}, {"id": 58, "q": "Как называлась власть главы римской семьи?", "a": "patria potestas", "opts": ["patria potestas", "imperium militare", "habeas corpus", "dominium eminens", "beneficiumclericale"]}, {"id": 59, "q": "Как называлась систематизация права при Юстиниане?", "a": "Свод гражданского права", "opts": ["Свод гражданского права", "Свод канонического права", "Свод торговых обычаев", "Свод королевских указов", "Свод парламентских статутов"]}, {"id": 60, "q": "Какой период следовал за принципатом?", "a": "доминат", "opts": ["доминат", "республика", "царский период", "полисный период", "эпоха патриархов"]}, {"id": 61, "q": "Кто являлся главой Арабского халифата?", "a": "халиф", "opts": ["халиф", "консул", "архонт", "фараон", "канцлер"]}, {"id": 62, "q": "Какой характер имела власть халифа?", "a": "светский и духовный", "opts": ["светский и духовный", "только судебный", "только военный", "исключительно религиозный без управления", "церемониальный без полномочий"]}, {"id": 63, "q": "Какой источник мусульманского права считается главным?", "a": "Коран", "opts": ["Коран", "Сунна", "иджма", "кияс", "фетва"]}, {"id": 64, "q": "Как называется предание о словах и поступках пророка?", "a": "Сунна", "opts": ["Сунна", "Коран", "иджма", "кияс", "урф"]}, {"id": 65, "q": "Как называется согласованное мнение авторитетных правоведов?", "a": "иджма", "opts": ["иджма", "кияс", "Сунна", "урф", "фирман"]}, {"id": 66, "q": "Как называется решение по аналогии в мусульманском праве?", "a": "кияс", "opts": ["кияс", "иджма", "Сунна", "вакф", "закят"]}, {"id": 67, "q": "Как называется религиозно-правовая система ислама?", "a": "шариат", "opts": ["шариат", "каноническое право", "преторское право", "общее право", "магдебургское право"]}, {"id": 68, "q": "Как называлась собственность, переданная на религиозные или благотворительные цели?", "a": "вакф", "opts": ["вакф", "икта", "мульк", "диван", "джизья"]}, {"id": 69, "q": "Как назывался налог с немусульманского населения?", "a": "джизья", "opts": ["джизья", "закят", "ушр", "харадж", "тамга"]}, {"id": 70, "q": "Кто осуществлял правосудие на основе мусульманского права?", "a": "кади", "opts": ["кади", "эмир", "визирь", "муэдзин", "мухтасиб"]}, {"id": 71, "q": "В каком году произошло нормандское завоевание Англии?", "a": "в 1066 году", "opts": ["в 1066 году", "в 1215 году", "в 1265 году", "в 1485 году", "в 1689 году"]}, {"id": 72, "q": "Кто возглавил нормандское завоевание Англии?", "a": "Вильгельм Завоеватель", "opts": ["Вильгельм Завоеватель", "Генрих II", "Иоанн Безземельный", "Эдуард I", "Генрих VIII"]}, {"id": 73, "q": "Как называлась перепись земель и населения 1086 года?", "a": "Книга Страшного суда", "opts": ["Книга Страшного суда", "Великая хартия вольностей", "Оксфордские провизии", "Вестминстерские статуты", "Петиция о праве"]}, {"id": 74, "q": "В каком году была принята Великая хартия вольностей?", "a": "в 1215 году", "opts": ["в 1215 году", "в 1066 году", "в 1265 году", "в 1295 году", "в 1628 году"]}, {"id": 75, "q": "Какой принцип закрепляла статья 39 Великой хартии вольностей?", "a": "наказание свободного человека по законному приговору и закону страны", "opts": ["наказание свободного человека по законному приговору и закону страны", "всеобщее равное избирательное право для населения", "ответственность правительства перед палатой общин", "полное отделение церкви от государства", "право колоний на политическую независимость"]}, {"id": 76, "q": "Кого считают создателем основ общего права благодаря судебным реформам?", "a": "Генриха II", "opts": ["Генриха II", "Иоанна Безземельного", "Генриха VIII", "Карла I", "Вильгельма III"]}, {"id": 77, "q": "Как назывались королевские судебные предписания?", "a": "приказы writs", "opts": ["приказы writs", "эдикты преторов", "капитулярии", "рескрипты", "фетвы"]}, {"id": 78, "q": "Как называлась система права, сформированная королевскими судами?", "a": "общее право", "opts": ["общее право", "каноническое право", "римское право", "городское право", "мусульманское право"]}, {"id": 79, "q": "Когда сложился английский парламент сословного типа?", "a": "в XIII веке", "opts": ["в XIII веке", "в IX веке", "в XI веке", "в XV веке", "в XVII веке"]}, {"id": 80, "q": "Какая особенность характеризовала английский абсолютизм?", "a": "сохранение парламента и местного самоуправления", "opts": ["сохранение парламента и местного самоуправления", "полная ликвидация парламента", "создание федерации графств", "выборность короля населением", "подчинение монарха римскому сенату"]}, {"id": 81, "q": "Как назывался основной правовой памятник салических франков?", "a": "Салическая правда", "opts": ["Салическая правда", "Русская правда", "Саксонское зерцало", "Кутюмы Бовези", "Эдикт Ротари"]}, {"id": 82, "q": "Какая династия правила франками до Каролингов?", "a": "Меровинги", "opts": ["Меровинги", "Капетинги", "Габсбурги", "Плантагенеты", "Стюарты"]}, {"id": 83, "q": "Как назывался глава дворцового управления при поздних Меровингах?", "a": "майордом", "opts": ["майордом", "сенешаль", "коннетабль", "канцлер", "маршал"]}, {"id": 84, "q": "С чьим именем связана бенефициальная реформа VIII века?", "a": "Карла Мартелла", "opts": ["Карла Мартелла", "Карла Великого", "Хлодвига", "Пипина Короткого", "Людовика IX"]}, {"id": 85, "q": "Как называлось условное земельное пожалование за службу?", "a": "бенефиций", "opts": ["бенефиций", "аллод", "вакф", "эмфитевзис", "пекулий"]}, {"id": 86, "q": "В каком году Карл Великий был коронован императором?", "a": "в 800 году", "opts": ["в 800 году", "в 732 году", "в 843 году", "в 962 году", "в 1066 году"]}, {"id": 87, "q": "Как назывались законодательные акты франкских королей?", "a": "капитулярии", "opts": ["капитулярии", "эдикты", "рескрипты", "фетвы", "ордонансы"]}, {"id": 88, "q": "Как назывался главный свод византийского права VI века?", "a": "Свод Юстиниана", "opts": ["Свод Юстиниана", "Эклога", "Прохирон", "Земледельческий закон", "Морской закон"]}, {"id": 89, "q": "Какой орган представлял сословия во Франции?", "a": "Генеральные штаты", "opts": ["Генеральные штаты", "Звездная палата", "рейхстаг", "кортесы", "сейм"]}, {"id": 90, "q": "Как назывались сборники местных правовых обычаев Франции?", "a": "кутюмы", "opts": ["кутюмы", "капитулярии", "дигесты", "эдикты", "фирманы"]}, {"id": 91, "q": "Какой документ 1628 года ограничивал произвольные налоги и аресты?", "a": "Петиция о праве", "opts": ["Петиция о праве", "Билль о правах", "Акт об устроении", "Навигационный акт", "Хабеас корпус акт"]}, {"id": 92, "q": "В каком году началась Английская революция?", "a": "в 1640 году", "opts": ["в 1640 году", "в 1628 году", "в 1649 году", "в 1660 году", "в 1688 году"]}, {"id": 93, "q": "Как назывался парламент, созванный в 1640 году и действовавший длительное время?", "a": "Долгий парламент", "opts": ["Долгий парламент", "Короткий парламент", "Конвент-парламент", "Учредительный парламент", "Реформированный парламент"]}, {"id": 94, "q": "Что произошло с монархией в 1649 году?", "a": "она была упразднена", "opts": ["она была упразднена", "она стала абсолютной", "она стала федеративной", "она перешла к Стюартам", "она подчинилась папе"]}, {"id": 95, "q": "Кто возглавил протекторат в Англии?", "a": "Оливер Кромвель", "opts": ["Оливер Кромвель", "Карл I", "Яков II", "Вильгельм III", "Джон Локк"]}, {"id": 96, "q": "Как называлась первая писаная конституция Англии 1653 года?", "a": "Орудие управления", "opts": ["Орудие управления", "Петиция о праве", "Билль о правах", "Акт об устроении", "Великая ремонстрация"]}, {"id": 97, "q": "В каком году произошла Славная революция?", "a": "в 1688 году", "opts": ["в 1688 году", "в 1640 году", "в 1649 году", "в 1660 году", "в 1701 году"]}, {"id": 98, "q": "Какой акт 1689 года ограничил власть монарха?", "a": "Билль о правах", "opts": ["Билль о правах", "Петиция о праве", "Акт об устроении", "Навигационный акт", "Акт о престолонаследии"]}, {"id": 99, "q": "Какой акт 1679 года защищал от произвольного ареста?", "a": "Хабеас корпус акт", "opts": ["Хабеас корпус акт", "Билль о правах", "Петиция о праве", "Акт о супрематии", "Акт о единообразии"]}, {"id": 100, "q": "Какой принцип утвердился в Англии после революции XVII века?", "a": "верховенство парламента", "opts": ["верховенство парламента", "верховенство королевского суда", "верховенство церкви над парламентом", "верховенство армии над законом", "верховенство колоний над метрополией"]}, {"id": 101, "q": "Что предполагал малогерманский путь объединения?", "a": "объединение германских земель вокруг Пруссии без Австрии", "opts": ["объединение германских земель вокруг Пруссии без Австрии", "объединение германских земель вокруг Австрии без Пруссии", "создание союза под властью Франции", "разделение Германии на независимые кантоны", "включение германских земель в Российскую империю"]}, {"id": 102, "q": "Кто занимал пост министра-президента Пруссии в период объединения?", "a": "Отто фон Бисмарк", "opts": ["Отто фон Бисмарк", "Вильгельм II", "Фридрих Эберт", "Пауль фон Гинденбург", "Адольф Гитлер"]}, {"id": 103, "q": "В каком году была провозглашена Германская империя?", "a": "в 1871 году", "opts": ["в 1871 году", "в 1848 году", "в 1866 году", "в 1918 году", "в 1919 году"]}, {"id": 104, "q": "Где была провозглашена Германская империя?", "a": "в Версале", "opts": ["в Версале", "в Берлине", "во Франкфурте", "в Вене", "в Мюнхене"]}, {"id": 105, "q": "Кто стал первым германским императором?", "a": "Вильгельм I", "opts": ["Вильгельм I", "Фридрих III", "Вильгельм II", "Отто фон Бисмарк", "Франц Иосиф I"]}, {"id": 106, "q": "Какой орган представлял правительства германских государств?", "a": "Бундесрат", "opts": ["Бундесрат", "Рейхстаг", "Ландтаг", "Федеральный конвент", "Имперский суд"]}, {"id": 107, "q": "Какой орган избирался мужским населением Германской империи?", "a": "Рейхстаг", "opts": ["Рейхстаг", "Бундесрат", "Прусская палата господ", "Имперское правительство", "Союзный президиум"]}, {"id": 108, "q": "Кто назначал имперского канцлера по Конституции 1871 года?", "a": "германский император", "opts": ["германский император", "рейхстаг", "бундесрат", "имперский суд", "прусский ландтаг"]}, {"id": 109, "q": "Какой характер имело государственное устройство Германской империи?", "a": "федеративный", "opts": ["федеративный", "унитарный", "конфедеративный без общих органов", "колониальный", "теократический"]}, {"id": 110, "q": "Какая война непосредственно завершила процесс объединения Германии?", "a": "франко-прусская война", "opts": ["франко-прусская война", "австро-прусская война", "датско-прусская война", "Крымская война", "Первая мировая война"]}, {"id": 111, "q": "Когда была принята Декларация независимости США?", "a": "4 июля 1776 года", "opts": ["4 июля 1776 года", "17 сентября 1787 года", "1 марта 1781 года", "15 декабря 1791 года", "4 марта 1789 года"]}, {"id": 112, "q": "Кто был основным автором Декларации независимости?", "a": "Томас Джефферсон", "opts": ["Томас Джефферсон", "Джордж Вашингтон", "Джеймс Мэдисон", "Александр Гамильтон", "Бенджамин Франклин"]}, {"id": 113, "q": "Как назывался первый общегосударственный конституционный акт США?", "a": "Статьи Конфедерации", "opts": ["Статьи Конфедерации", "Декларация независимости", "Билль о правах", "Северо-западный ордонанс", "Конституция штата Виргиния"]}, {"id": 114, "q": "В каком году была принята Конституция США?", "a": "в 1787 году", "opts": ["в 1787 году", "в 1776 году", "в 1781 году", "в 1789 году", "в 1791 году"]}, {"id": 115, "q": "Какой принцип лежит в основе организации федеральной власти США?", "a": "разделение властей", "opts": ["разделение властей", "единство исполнительной и судебной власти", "верховенство штатов над федерацией", "наследование президентской власти", "ответственность судей перед президентом"]}, {"id": 116, "q": "Какой орган осуществляет законодательную власть США?", "a": "Конгресс", "opts": ["Конгресс", "Президент", "Верховный суд", "Кабинет", "коллегия выборщиков"]}, {"id": 117, "q": "Из каких палат состоит Конгресс США?", "a": "из Сената и Палаты представителей", "opts": ["из Сената и Палаты представителей", "из Сената и Палаты лордов", "из Бундесрата и Рейхстага", "из Совета штатов и Национального совета", "из Палаты общин и Палаты пэров"]}, {"id": 118, "q": "Кто осуществляет исполнительную власть на федеральном уровне?", "a": "Президент США", "opts": ["Президент США", "председатель Сената", "главный судья", "спикер Палаты представителей", "государственный секретарь"]}, {"id": 119, "q": "Когда вступили в силу первые десять поправок к Конституции США?", "a": "в 1791 году", "opts": ["в 1791 году", "в 1776 году", "в 1781 году", "в 1787 году", "в 1803 году"]}, {"id": 120, "q": "Как называется проверка соответствия законов Конституции?", "a": "судебный конституционный контроль", "opts": ["судебный конституционный контроль", "парламентская инвеститура", "административная опека", "федеральная интервенция", "законодательное делегирование"]}, {"id": 121, "q": "Какое событие стало непосредственным поводом к Первой мировой войне?", "a": "убийство эрцгерцога Франца Фердинанда", "opts": ["убийство эрцгерцога Франца Фердинанда", "аннексия Эльзаса и Лотарингии", "подписание Брестского мира", "создание Лиги Наций", "провозглашение Веймарской республики"]}, {"id": 122, "q": "Когда началась Первая мировая война?", "a": "в 1914 году", "opts": ["в 1914 году", "в 1912 году", "в 1916 году", "в 1918 году", "в 1919 году"]}, {"id": 123, "q": "Когда завершилась Первая мировая война?", "a": "в 1918 году", "opts": ["в 1918 году", "в 1914 году", "в 1916 году", "в 1919 году", "в 1920 году"]}, {"id": 124, "q": "Какие два военно-политических блока противостояли друг другу?", "a": "Антанта и Центральные державы", "opts": ["Антанта и Центральные державы", "НАТО и Организация Варшавского договора", "Тройственный союз и Священный союз", "Лига Наций и Антанта", "Северный союз и Центральная рада"]}, {"id": 125, "q": "Какая конференция разработала основы послевоенного устройства?", "a": "Парижская мирная конференция", "opts": ["Парижская мирная конференция", "Венская конференция", "Берлинская конференция", "Гаагская конференция", "Потсдамская конференция"]}, {"id": 126, "q": "Какой договор был заключен с Германией в 1919 году?", "a": "Версальский договор", "opts": ["Версальский договор", "Сен-Жерменский договор", "Трианонский договор", "Нёйиский договор", "Севрский договор"]}, {"id": 127, "q": "Какая международная организация была создана после войны?", "a": "Лига Наций", "opts": ["Лига Наций", "ООН", "Совет Европы", "Европейский союз", "НАТО"]}, {"id": 128, "q": "Какое государство прекратило существование в результате войны?", "a": "Австро-Венгрия", "opts": ["Австро-Венгрия", "Швейцария", "Испания", "Нидерланды", "Швеция"]}, {"id": 129, "q": "Какой принцип был провозглашен в программе Вудро Вильсона?", "a": "право народов на самоопределение", "opts": ["право народов на самоопределение", "право монархов на абсолютную власть", "право империй на колониальный раздел", "право армии отменять конституцию", "право церкви назначать правительство"]}, {"id": 130, "q": "Какое политико-правовое изменение произошло в Германии в 1918 году?", "a": "падение монархии и провозглашение республики", "opts": ["падение монархии и провозглашение республики", "восстановление Священной Римской империи", "присоединение Германии к Австро-Венгрии", "установление парламентской монархии", "ликвидация федеративного устройства"]}, {"id": 131, "q": "Какой акт 1497 года стал общерусским судебником?", "a": "Судебник Ивана III", "opts": ["Судебник Ивана III", "Соборное уложение", "Русская правда", "Воинский артикул", "Уложение о наказаниях"]}, {"id": 132, "q": "В каком году было принято Соборное уложение?", "a": "в 1649 году", "opts": ["в 1649 году", "в 1497 году", "в 1550 году", "в 1714 году", "в 1832 году"]}, {"id": 133, "q": "Кто учредил Правительствующий сенат?", "a": "Петр I", "opts": ["Петр I", "Иван IV", "Екатерина II", "Александр I", "Николай II"]}, {"id": 134, "q": "Как назывался закон 1714 года о порядке наследования недвижимости?", "a": "Указ о единонаследии", "opts": ["Указ о единонаследии", "Табель о рангах", "Воинский артикул", "Жалованная грамота дворянству", "Манифест о вольности дворянства"]}, {"id": 135, "q": "Когда была издана Табель о рангах?", "a": "в 1722 году", "opts": ["в 1722 году", "в 1649 году", "в 1714 году", "в 1762 году", "в 1785 году"]}, {"id": 136, "q": "В каком году в России было отменено крепостное право?", "a": "в 1861 году", "opts": ["в 1861 году", "в 1801 году", "в 1825 году", "в 1905 году", "в 1917 году"]}, {"id": 137, "q": "Какой акт провозгласил гражданские свободы и созыв Государственной думы?", "a": "Манифест 17 октября 1905 года", "opts": ["Манифест 17 октября 1905 года", "Манифест 19 февраля 1861 года", "Основные законы 1832 года", "Декрет о мире 1917 года", "Конституция РСФСР 1918 года"]}, {"id": 138, "q": "Когда была принята первая Конституция РСФСР?", "a": "в 1918 году", "opts": ["в 1918 году", "в 1917 году", "в 1922 году", "в 1924 году", "в 1936 году"]}, {"id": 139, "q": "В каком году был образован СССР?", "a": "в 1922 году", "opts": ["в 1922 году", "в 1917 году", "в 1918 году", "в 1924 году", "в 1936 году"]}, {"id": 140, "q": "Какая Конституция СССР закрепила систему Советов депутатов трудящихся?", "a": "Конституция 1936 года", "opts": ["Конституция 1936 года", "Конституция 1918 года", "Конституция 1924 года", "Конституция 1977 года", "Конституция 1993 года"]}, {"id": 141, "q": "Когда была принята Веймарская конституция?", "a": "в 1919 году", "opts": ["в 1919 году", "в 1918 году", "в 1923 году", "в 1933 году", "в 1949 году"]}, {"id": 142, "q": "Какой формой правления была Веймарская Германия?", "a": "республикой", "opts": ["республикой", "абсолютной монархией", "сословной монархией", "теократией", "конфедерацией княжеств"]}, {"id": 143, "q": "Кто избирался непосредственно населением по Веймарской конституции?", "a": "рейхспрезидент", "opts": ["рейхспрезидент", "рейхсканцлер", "председатель рейхсрата", "министр юстиции", "председатель Верховного суда"]}, {"id": 144, "q": "Какая статья Веймарской конституции предусматривала чрезвычайные полномочия президента?", "a": "статья 48", "opts": ["статья 48", "статья 1", "статья 20", "статья 79", "статья 146"]}, {"id": 145, "q": "Какой акт 1933 года позволил правительству издавать законы без парламента?", "a": "Закон о чрезвычайных полномочиях", "opts": ["Закон о чрезвычайных полномочиях", "Закон о гражданстве рейха", "Веймарская конституция", "Основной закон ФРГ", "Версальский договор"]}, {"id": 146, "q": "Какой принцип характеризовал нацистский государственный аппарат?", "a": "фюрер-принцип", "opts": ["фюрер-принцип", "разделение властей", "парламентская ответственность", "судебный федерализм", "муниципальная автономия"]}, {"id": 147, "q": "Когда был принят Основной закон ФРГ?", "a": "в 1949 году", "opts": ["в 1949 году", "в 1919 году", "в 1933 году", "в 1945 году", "в 1990 году"]}, {"id": 148, "q": "Как называется нижняя палата парламента ФРГ?", "a": "Бундестаг", "opts": ["Бундестаг", "Бундесрат", "Рейхстаг", "Ландтаг", "Федеральное собрание"]}, {"id": 149, "q": "Какой орган представляет земли на федеральном уровне?", "a": "Бундесрат", "opts": ["Бундесрат", "Бундестаг", "Федеральное правительство", "Федеральный конституционный суд", "Федеральное собрание"]}, {"id": 150, "q": "Кто является главой федерального правительства ФРГ?", "a": "федеральный канцлер", "opts": ["федеральный канцлер", "федеральный президент", "председатель Бундесрата", "председатель Бундестага", "министр внутренних дел"]}, {"id": 151, "q": "Когда в Англии после нормандского завоевания была проведена перепись населения, земли и т.д.:", "a": "в 1086 году", "opts": ["в 1086 году", "в 885 году", "в 1234 году", "в 1456 году", "в 968 году"]}, {"id": 152, "q": "В какой стране существовала должность “начальник государства”?", "a": "в Польше", "opts": ["в Польше", "в Чехии", "в Дании", "в ЮАР", "в Китае"]}, {"id": 153, "q": "Какой документ ограничил власть английского короля в 1215 году?", "a": "Великая хартия вольностей", "opts": ["Великая хартия вольностей", "Билль о правах", "Петиция о праве", "Акт о престолонаследии", "Хабеас корпус акт"]}, {"id": 154, "q": "В 1947 году Индия была разделена на Индию и ...:", "a": "Пакистан", "opts": ["Пакистан", "Бангладеш", "Бирма", "Вьетнам", "Тохаристан"]}, {"id": 155, "q": "Когда применялся «Остракизм» (суд черепков) применялся ?", "a": "при определении лица, чья деятельность угрожала государственному строю", "opts": ["при определении лица, чья деятельность угрожала государственному строю", "при конституционной монархии, по всем преступлениям", "в древнем Риме, по всем преступлениям", "в Древнем Китае, за грабежи", "при тирании диктатора"]}, {"id": 156, "q": "Агнатское родство в Древнем Риме было основано на:", "a": "подчинении власти одного домовладыки", "opts": ["подчинении власти одного домовладыки", "родстве патриций с плебеями", "отсутствия подчинения в семейном родстве", "родстве вилланов с илотами", "родстве агнатов с плебеями"]}, {"id": 157, "q": "Чем отличаются законы Хамураппи от других законов Древних государств", "a": "жестокостью", "opts": ["жестокостью", "логичностью", "нравственностью", "уголовностью", "решительностью"]}, {"id": 158, "q": "В XIX веке у власти в Китае стояла династия:", "a": "Цинь", "opts": ["Цинь", "Вэй", "Юань", "Тайфу", "Хань"]}, {"id": 159, "q": "Высший орган управления в феодальной Пруссии", "a": "Президент", "opts": ["Президент", "тайный совет", "графство", "парламент", "сенат"]}, {"id": 160, "q": "В Германии шеффенами называли:", "a": "свободных крестьян, имеющих землю в собственности", "opts": ["свободных крестьян, имеющих землю в собственности", "лиц, находящихся на религиозной службе", "всех граждан германских земель", "лиц, совершивших правонарушения", "крупных землевладельцев"]}, {"id": 161, "q": "Укажите первое официальное собрание законодательных актов Византии:", "a": "Кодекс Феодосия", "opts": ["Кодекс Феодосия", "Кодекс Юстиниана", "Дигесты", "Базилики", "Кодексы Карла"]}, {"id": 162, "q": "Кто из должностных лиц Вавилонского царства возглавлял общину?", "a": "нубанд", "opts": ["нубанд", "лугаль", "энш", "рабианум", "мушкенум"]}, {"id": 163, "q": "В Германии курфюрстами называли:", "a": "князей-избирателей", "opts": ["князей-избирателей", "горожан", "депутатов", "судейских чиновников", "собирателей подати"]}, {"id": 164, "q": "В государстве франков «варварские правды» — это:", "a": "судебники для судей", "opts": ["судебники для судей", "уложения по управлению землями", "варварские обычаи", "инструкции по ирригации", "собрания крестьян"]}, {"id": 165, "q": "Потсдамские соглашения 1945 года о Германии были подписаны:", "a": "СССР, США, Великобриты", "opts": ["СССР, США, Великобриты", "странами-участницами ООН", "всеми европейскими странами", "Ираном и СССР", "Ираном, Японией и СССР"]}, {"id": 166, "q": "Император Ханьской династии", "a": "Гуан У-ди", "opts": ["Гуан У-ди", "Шан Ян", "Ин Чжен", "Ши Хуанди", "Юю"]}, {"id": 167, "q": "Главная священная книга зороастрийцев?", "a": "Авеста", "opts": ["Авеста", "Заратуштра", "Гаты", "Зороастр", "Митр"]}, {"id": 168, "q": "Кто был учредителем Совета старцев", "a": "Ликург", "opts": ["Ликург", "Аристотель", "Солон", "Демокрит", "Клисфен"]}, {"id": 169, "q": "В Древнем Риме реформы, заменившие племенной на территориальный принцип административного устройства, были проведены:", "a": "Сервием Туллием", "opts": ["Сервием Туллием", "Чезаре Борджиа", "Солоном", "Ликургом", "Юстинианом"]}, {"id": 170, "q": "В республиканском Риме впервые режим личной власти был установлен:", "a": "Суллой", "opts": ["Суллой", "Цезарем", "Ромулом", "Юстинианом", "Цензором"]}, {"id": 171, "q": "В Древнем Риме «рекс» — это:", "a": "титул первых царей", "opts": ["титул первых царей", "титул воинов", "титул спортивных соревнований", "должность строителей домов", "жрецы храмов"]}, {"id": 172, "q": "В семье, имеющей детей, в случае смерти жены ее приданое по законам Хаммурапи становится собственностью:", "a": "Детей", "opts": ["Детей", "Мужа", "Родителей", "50 % мужа, 50 % детей", "Государства"]}, {"id": 173, "q": "Наука дхармы в Средневековой Индии определяет:", "a": "как должны вести себя люди", "opts": ["как должны вести себя люди", "искусство управления государством", "получение удовольствий", "систему наказаний", "наука о политике"]}, {"id": 174, "q": "Империя Великих Моголов находилась на территории:", "a": "Индии", "opts": ["Индии", "Китая", "Монголии", "Казахстана", "Ирана"]}, {"id": 175, "q": "Католическая церковь получала налог, который назывался:", "a": "десятиной", "opts": ["десятиной", "роялти", "оброк", "акциз", "вакуф"]}, {"id": 176, "q": "Какой характер носила реформа короля Генриха-Птицелова (919-936г.г.):", "a": "военный", "opts": ["военный", "земельный", "налоговый", "водный", "скотоводческий"]}, {"id": 177, "q": "Восстанием боксеров в Китае называли", "a": "восстание ихэтуаней", "opts": ["восстание ихэтуаней", "попытки реформ Кан Ювэя", "восстание тайпинов", "переворот императрицы Цыси", "гражданская революция"]}, {"id": 178, "q": "Самый знаменитый царь Вавилона:", "a": "Хаммурапи", "opts": ["Хаммурапи", "Тутанхамон", "Тутмос", "Хеопс", "Шамаш"]}, {"id": 179, "q": "Наиболее известный памятник законодательства Древней Индии – это", "a": "Законы Ману", "opts": ["Законы Ману", "Нарадасмирити", "Яджнавалкья", "Артхашастра", "Упанишады"]}, {"id": 180, "q": "Правило «монарх царствует, но не управляет» впервые оформилось в:", "a": "Англии", "opts": ["Англии", "Франции", "Китае", "Японии", "Индии"]}, {"id": 181, "q": "В 843 г. распалась:", "a": "Франкская империя", "opts": ["Франкская империя", "Германская империя", "Арабский халифат", "Египетское государство", "Католическая церковь"]}, {"id": 182, "q": "Впервые письменность зародилась:", "a": "В Шумере", "opts": ["В Шумере", "В Ассирии", "В Вавилонии", "В Египте", "В Китае"]}, {"id": 183, "q": "Свободное население Вавилона делится на:", "a": "полноправных и неполноправных", "opts": ["полноправных и неполноправных", "на земледельцев и ремесленников", "на курии", "патрициев и плебеев", "на горожан и рабов"]}, {"id": 184, "q": "Когнаты в Древнем Риме – это", "a": "кровные родственники", "opts": ["кровные родственники", "родственники мужа", "родственники жены", "друзья", "знакомые"]}, {"id": 185, "q": "Самураи в Японии представляли", "a": "феодальное сословие", "opts": ["феодальное сословие", "сословие крестьян", "разбойников", "наемные войска", "военная аристократия"]}, {"id": 186, "q": "Высшей судебной инстанцией Великобритании является", "a": "Палата лордов", "opts": ["Палата лордов", "Высший суд", "Верховный суд", "Суд короны", "Генеральный судья"]}, {"id": 187, "q": "Первый свод законов в Афинах был составлен:", "a": "Драконтом", "opts": ["Драконтом", "Аристотелем", "Солоном", "Армарикусом", "Коринфом"]}, {"id": 188, "q": "Jus mercaturae означала право", "a": "международное", "opts": ["международное", "торговое соглашение", "городское", "частное", "уголовное"]}, {"id": 189, "q": "Смертная казнь, по законам Ману, не могла применяться в качестве меры наказания к", "a": "брахманам", "opts": ["брахманам", "царским слугам", "престарелым", "женщинам", "детям"]}, {"id": 190, "q": "Началом аграрных реформ в государствах Центральной и Восточной Европы в 40-х годах стала земельной собственности", "a": "экспроприация", "opts": ["экспроприация", "перераспределение", "ликвидация", "приватизация", "экспатриация"]}, {"id": 191, "q": "Наибольшей модернизации римского права способствовала школа", "a": "Постглоссаторов", "opts": ["Постглоссаторов", "Аквинатов", "Естественного права", "Глоссаторов", "Софистов"]}, {"id": 192, "q": "Что такое инквизиция?", "a": "церковный суд", "opts": ["церковный суд", "дворянский суд", "феодальный суд", "борьба за власть", "власть еретиков"]}, {"id": 193, "q": "Общественное движение “Гражданский форум” действовало на территории", "a": "Чехословакии", "opts": ["Чехословакии", "Югославии и Армении", "Венгрии", "Польши", "Литва"]}, {"id": 194, "q": "В какой стране впервые возникло государство:", "a": "Египет", "opts": ["Египет", "Китай", "Индия", "Афины", "Вавилония"]}, {"id": 195, "q": "В народном собрании Афин могли участвовать:", "a": "мужчины старше 20 лет", "opts": ["мужчины старше 20 лет", "лица, состоящие на государственной службе", "представители аристократии", "все взрослые жители Афин", "жители Афины достигшие 20 лет"]}, {"id": 196, "q": "Президент ФРГ по конституции 1949 года избирается….", "a": "коллегией выборщиков", "opts": ["коллегией выборщиков", "бундесратом", "бундестагом", "местными жителями Германии", "народным собранием"]}, {"id": 197, "q": "Государства Древнего Египта именовались", "a": "номы", "opts": ["номы", "полисы", "полиснаты", "номархии", "базилиев"]}, {"id": 198, "q": "Из какого металла чеканились монеты в Спарте:", "a": "железо", "opts": ["железо", "медь", "золото", "серебро", "бронза"]}, {"id": 199, "q": "Интересы пролетарских слоев города и деревни в Английской революции выражали", "a": "диггеры", "opts": ["диггеры", "левеллеры", "пуритане", "пресвитериане", "кальвинисты"]}, {"id": 200, "q": "Какая профессия в Древнем Риме была окружена почетом:", "a": "юрист", "opts": ["юрист", "писатель", "кузнец", "ювелир", "ремесленник"]}, {"id": 201, "q": "Кто относился к привилегированной группе египетского общества", "a": "жрецы", "opts": ["жрецы", "крестьяне", "чиновники", "военная знать", "рабы"]}, {"id": 202, "q": "Что означало в Древнем Египте «40 номов»:", "a": "40 областей", "opts": ["40 областей", "40 домов", "40 вождей племени", "40 городов", "40 рабов"]}, {"id": 203, "q": "Как назывались областные правители в Болгарии в феодальный период:", "a": "дуки", "opts": ["дуки", "мэны", "князи", "императоры", "рабы"]}, {"id": 204, "q": "Каково важнейшее мероприятие якобинцев:", "a": "ликвидация феодальной собственности на землю", "opts": ["ликвидация феодальной собственности на землю", "введение максимума цен на предметы первой необходимости", "революционный террор", "продажа земель эмигрантов", "отмена рабства"]}, {"id": 205, "q": "Цель Японии при вступлении в первую мировую войну:", "a": "увеличение колониальных владений", "opts": ["увеличение колониальных владений", "укрепление позиции против России", "расширение рынков в Европе", "подавление демократического движения", "отмена рабства"]}, {"id": 206, "q": "Какие виды прав на чужие вещи были распространены в Древнем Риме:", "a": "сервитут", "opts": ["сервитут", "суперфиций", "залоговое право", "сервитут, суперфиций, залоговое право", "собственности"]}, {"id": 207, "q": "Первый царь римлян?", "a": "Ромул", "opts": ["Ромул", "Тарквиний", "Константин", "Юлий Цезарь", "Квестор"]}, {"id": 208, "q": "Брачный возраст для мальчиков в Древнем Риме:", "a": "14 лет", "opts": ["14 лет", "15 лет", "20 лет", "30 лет", "16 лет"]}, {"id": 209, "q": "Сословное собрание империи в Германии ХІҮ в.:", "a": "рейхстаг", "opts": ["рейхстаг", "чиншевик", "сервитут", "цивилиус", "вещное право"]}, {"id": 210, "q": "Первый преемник после смерти Мухаммеда", "a": "Абу Бакр", "opts": ["Абу Бакр", "Али", "Омар", "Осман", "ибн Рушд"]}, {"id": 211, "q": "Неполноправные периэки в Спарте занимались:", "a": "ремеслом и торговлей", "opts": ["ремеслом и торговлей", "земледелием и торговлей", "военным делом и ремеслом", "военным делом и скотоводством", "скотоводство"]}, {"id": 212, "q": "В 1356 году германский император Карл IV выпускает постановление:", "a": "Золотая булла", "opts": ["Золотая булла", "Гофтаг", "Реформа Карла IV", "Общий земский закон", "Законы Карла IV"]}, {"id": 213, "q": "В 1852г. Новая Зеландия получила:", "a": "конституцию", "opts": ["конституцию", "закон", "билль о права", "собственность на землю", "отмена рабства"]}, {"id": 214, "q": "Сколько реформ было проведено во время правления короля Генриха ІІ:", "a": "три реформы", "opts": ["три реформы", "две реформы", "четыре реформы", "пять реформ", "шесть реформ"]}, {"id": 215, "q": "Какой новый орган был создан в XVIII в. в Англии:", "a": "кабинет министров", "opts": ["кабинет министров", "парламент", "суды", "прокуратура", "национальная безопасность"]}, {"id": 216, "q": "На сколько периодов делится история франков на пути от Франкии к Франции:", "a": "на три", "opts": ["на три", "на семь", "на четыре", "на пять", "на два"]}, {"id": 217, "q": "Евреи творят суд по:", "a": "Пятикнижию Моисея", "opts": ["Пятикнижию Моисея", "Евангелию", "Библии", "Салической правде", "Реформам короля Людовига"]}, {"id": 218, "q": "Мужчине по Корану допускается иметь до?", "a": "4-х жен", "opts": ["4-х жен", "3-х жен", "2-х жен", "5-ти жен", "7-ми жен"]}, {"id": 219, "q": "С кем должен был остаться родившийся ребенок по мусульманскому праву:", "a": "с отцом", "opts": ["с отцом", "с матерью", "с бабушкой", "с дедушкой", "с родственниками"]}, {"id": 220, "q": "Высшая власть в Арабском Халифате", "a": "духовная (имамат)", "opts": ["духовная (имамат)", "совет старейшин", "совет племен", "суд присяжных", "суд народа"]}, {"id": 221, "q": "Из скольких сур состоит Коран?", "a": "114 сур", "opts": ["114 сур", "6211 сур", "223 сур", "332 сур", "115 сур"]}, {"id": 222, "q": "В раннем Средневековье аллод:", "a": "форма земельной собственности", "opts": ["форма земельной собственности", "установления якобинской диктатуры", "приход к власти жирондистов", "отмена феодальных повинностей", "аллода не было"]}, {"id": 223, "q": "Какой характер носил судебный процесс по Салической правде", "a": "состязательный", "opts": ["состязательный", "договорной", "судебный процесс не существовал", "императорский", "королевский"]}, {"id": 224, "q": "Отец короля франков Хлодвига?", "a": "Хильдерик", "opts": ["Хильдерик", "Мировей", "Гундобад", "Стефан", "Кромвель"]}, {"id": 225, "q": "Течение диггеров в ходе Английской революции XVII в. выступало за:", "a": "ограничение королевской власти, установление своего политического господства;", "opts": ["ограничение королевской власти, установление своего политического господства;", "уничтожение частной собственности на землю и предметы потребления;", "сохранение абсолютизма и существующей церкви;", "«очищение» церкви, завершение формации и вывод церкви из-под королевской власти.", "сохранение королевской власти и было против буржуазной революции"]}, {"id": 226, "q": "Течение в ходе Английской революции XVII в., представители которого выступали с наиболее радикальными требованиями (народный суверенитет, установление республики, возврат земель):", "a": "левеллеры", "opts": ["левеллеры", "пресвитериане", "индепенденты", "пуритане", "маргиналы"]}, {"id": 227, "q": "Пуритане в ходе Английской буржуазной революции XVII в. выступали за:", "a": "«очищение» церкви, завершение формации и вывод церкви из-под королевской власти", "opts": ["«очищение» церкви, завершение формации и вывод церкви из-под королевской власти", "сохранение абсолютизма и существующей церкви", "установление своего политического господства над крестьянами", "народный суверенитет, установление республики", "увеличение расходов для промышленников и аграрного сектора"]}, {"id": 228, "q": "Социальные группы, составлявшие движение пресвитериан в ходе Английской буржуазной революции XVII в:", "a": "Крупная буржуазия и верхушка «джентри»", "opts": ["Крупная буржуазия и верхушка «джентри»", "Английское духовенство и нового дворянства", "Средние слои буржуазии и нового дворянства", "Мелкобуржуазные слои города и деревни", "Крестьяне и больщиков"]}, {"id": 229, "q": "Роялисты (Англия, XVII в.) – это:", "a": "Представители «старого» феодального дворянства и английского духовенства", "opts": ["Представители «старого» феодального дворянства и английского духовенства", "Противники абсолютизма и английского духовенства", "Новое дворянство и английского духовенства", "Крупная буржуазия и английского духовенства", "Чиновники и английского духовенства"]}, {"id": 230, "q": "В каком государстве впервые появился суд присяжных?", "a": "в Англии", "opts": ["в Англии", "в Греции", "в Риме", "в Германии", "в Франции"]}, {"id": 231, "q": "Общефедеральную судебную систему в США нового времени возглавлял", "a": "Верховный суд США", "opts": ["Верховный суд США", "Конгресс", "Парламент", "Имели право на защиту", "Генеральная прокуратура США"]}, {"id": 232, "q": "Право запрещать исполнения любого распоряжения сената в Риме?", "a": "право вето", "opts": ["право вето", "право запрещать", "процесс привлечения", "народное собрание", "правовые процедуры"]}, {"id": 233, "q": "Как у римлян называли приближенных консулов:", "a": "преторы", "opts": ["преторы", "цензоры", "эдикты", "принцепс", "понтифики"]}, {"id": 234, "q": "Кем были «Сикофанты» в Греции:", "a": "доносчиками", "opts": ["доносчиками", "царями", "вельможами", "ворами", "советниками"]}, {"id": 235, "q": "Каким государством правил А.Македонский?", "a": "Грецией", "opts": ["Грецией", "Римом", "Вавилонией", "Египтом", "Ассирией"]}, {"id": 236, "q": "Из сколько статей состоял Законы Ману в Древней Индии", "a": "2685 статей, написанных в форме двустиший", "opts": ["2685 статей, написанных в форме двустиший", "1658 статей, написанных в форме двустиший", "3587 статей, написанных в форме двустиший", "358 статей, написанных в форме двустиший", "658 статей, написанных в форме двустиший"]}, {"id": 237, "q": "С возникновением Халифата формировалось его право –", "a": "шариат", "opts": ["шариат", "статут", "закон", "совет.", "решение"]}, {"id": 238, "q": "Какие германские племена в V веке заселились на территорию нынешней Англии:", "a": "Англы и Саксы", "opts": ["Англы и Саксы", "Франки и Бургунды", "Алеманы и Варвары", "Тефтоны и Вадалы", "русские"]}, {"id": 239, "q": "Какое племя возглавил король Хлодвиг, вторгшись в Галлию:", "a": "Саллические франки", "opts": ["Саллические франки", "Тефтоны", "Саксы", "Вандалы", "Массагеты"]}, {"id": 240, "q": "Развитие брачно-семейных отношений в Древнем Китае", "a": "патриархальная семья", "opts": ["патриархальная семья", "матриархальная семья", "малочисленная семья", "брачно-семейные отношения не развивались", "архонты"]}, {"id": 241, "q": "В каком веке во Франции появилась мануфактура", "a": "в ХVІв.", "opts": ["в ХVІв.", "в ХVІІв.", "в ХVІІІв.", "в ХVв.", "в Хв."]}, {"id": 242, "q": "По Конституции Франции 1946 г. президент избирался", "a": "Парламентом", "opts": ["Парламентом", "Советом республики", "Государственным советом", "Правительством", "Мэрами"]}, {"id": 243, "q": "Наиболее старой колонией Англии является", "a": "Ирландия", "opts": ["Ирландия", "Гонконг", "Гибралтар", "Индия", "Германия"]}, {"id": 244, "q": "Совет по делам Индии осуществлял руководство колониями", "a": "Испании", "opts": ["Испании", "Англии", "Португалии", "Франции", "Китай"]}, {"id": 245, "q": "Скольких учеников обучил Конфуций:", "a": "3 тыс.учеников", "opts": ["3 тыс.учеников", "53 тыс.учеников", "8 тыс.учеников", "4 тыс.учеников", "6 тыс.учеников"]}, {"id": 246, "q": "Правовая система в Китае в феодальный период строилась на учении:", "a": "Конфуция", "opts": ["Конфуция", "Ли-Ши-Мина", "Ян Цзинь", "Юань-цзи", "Драконта"]}, {"id": 247, "q": "На какие части была поделена империя Карла Великого:", "a": "нынешняя Франция, Германия и Италия", "opts": ["нынешняя Франция, Германия и Италия", "нынешняя Англия, Испания и Австралия", "нынешняя Франция, Италия и Польша", "нынешняя Германия, Англия и Италия", "нынешняя Казахстан, Россия"]}, {"id": 248, "q": "Сколько строителей трудилось над строительством Великой Китайской стены:", "a": "2 млн.человек", "opts": ["2 млн.человек", "37 тыс. человек", "90тыс.человек", "3 млн.человек", "1 млн.человек"]}, {"id": 249, "q": "Длина Великой Китайской стены:", "a": "14 тыс. км", "opts": ["14 тыс. км", "10 тыс. км", "4 тыс.км", "10 км.", "15 тыс.км"]}, {"id": 250, "q": "Первый император династии Цинь?", "a": "Ин Чжен", "opts": ["Ин Чжен", "Шан Ти", "Лао Цзы", "Сыма Цянь", "Юю"]}, {"id": 251, "q": "Кто прибегал к отлучению от церкви королей, когда те выходили из подчинения:", "a": "папы", "opts": ["папы", "монахи", "суды", "дворяне", "рабы"]}, {"id": 252, "q": "Новая форма крестьянского феодального землевладения в Европе называется:", "a": "цензива", "opts": ["цензива", "налог", "курии", "ландтаги", "рейхстаги"]}, {"id": 253, "q": "Из каких палат состоял Парламент в Германии по Конституции 1919 г.:", "a": "рейхстага и рейхсрата", "opts": ["рейхстага и рейхсрата", "совет министров и народный совет", "общая и частная", "частной и собственной", "собрание депутатов"]}, {"id": 254, "q": "Земля в Китае в период династии Тан считалась собственностью:", "a": "Императора", "opts": ["Императора", "Рабочих", "Повстанцев", "Иностранцев", "Крестьян"]}, {"id": 255, "q": "Как назывался высший выборный магистрат в Древнем Риме периода республики?", "a": "консул", "opts": ["консул", "цензор", "претор", "квестор", "эдил"]}, {"id": 256, "q": "Из каких племен состоял народ римской городской общины:", "a": "латины, сабины, этруски", "opts": ["латины, сабины, этруски", "греки, римляне", "плебеи, патрийцы, нобилиты", "патроны, клиенты", "зависимые, рабы, люди свободные"]}, {"id": 257, "q": "Кто именовал этруссков греками:", "a": "римляне", "opts": ["римляне", "византийцы", "европейцы", "китайцы", "индусы"]}, {"id": 258, "q": "На сколько периодов делится история Рима:", "a": "3", "opts": ["3", "5", "2", "1", "4"]}, {"id": 259, "q": "В средневековой Византии, что представляет собой земледельческий закон:", "a": "свод норм, регламентирующих жизнь сельской общины", "opts": ["свод норм, регламентирующих жизнь сельской общины", "свод норм, регламентирующих экономику страны", "свод норм, регламентирующих социальное положение", "свод норм, регламентирующих уголовное положение", "свод норм, регламентирующих семейное положение"]}, {"id": 260, "q": "Какой принцип был заложен в основу судебной власти в Германии в период раннефеодальной монархии:", "a": "принцип судиться с себе равным", "opts": ["принцип судиться с себе равным", "принцип законности", "принцип равенства всех перед законом", "принцип презумпции невиновности", "принцип неравенства прав"]}, {"id": 261, "q": "Определите две системы римского права:", "a": "публичная и частная", "opts": ["публичная и частная", "институционная и пандектная", "общая и специальная", "общая и институционная", "диспозитивная и императивная"]}, {"id": 262, "q": "Каковы были результаты событий 9 термидора II года Республики во Франции:", "a": "падение якобинской диктатуры и переход власти в руки «новых богачей»", "opts": ["падение якобинской диктатуры и переход власти в руки «новых богачей»", "установления якобинской диктатуры, власть жирондистов", "приход к власти жирондистов, диктатуы", "отмена феодальных повинностей, жирондистов", "результатов не было"]}, {"id": 263, "q": "В каком году была ратифицирована Конституция США?", "a": "1788 г.", "opts": ["1788 г.", "1776 г.", "1781 г.", "1789 г.", "1791 г."]}, {"id": 264, "q": "Военный разгром, каких государств предшествовал объединению Германии во второй половине ХIХ века:", "a": "Италии, Голландии, Австрии", "opts": ["Италии, Голландии, Австрии", "Франции, Италии, Дании", "Дании, Австрии, Франции", "Англии, России, Италии", "России"]}, {"id": 265, "q": "Свободная категория граждан Древне Вавилонского государства делилась на две категории", "a": "авилум и мушкенум", "opts": ["авилум и мушкенум", "рабы и свободные", "рабовладельцы и феодалы", "латины и перегрины", "граждане"]}, {"id": 266, "q": "Список населения с последующим распределением граждан по классам:", "a": "Ценза", "opts": ["Ценза", "Претор", "Эдикт", "Эдила", "Деликт"]}, {"id": 267, "q": "В Иньском государстве вид наказания «фейсин» - это:", "a": "отрезание ног", "opts": ["отрезание ног", "отрезание носа", "клеймо тушью на лице", "битье палками", "отрезание пальца на руке"]}, {"id": 268, "q": "Ареопаг (Совет старейшин) в Древних Афинах назван в честь:", "a": "бога", "opts": ["бога", "известного человека", "древнего города", "богини", "название города"]}, {"id": 269, "q": "Мусульманская лига в Индии – это", "a": "политическая партия", "opts": ["политическая партия", "палата парламента", "религиозная организация", "объединение мусульманских общин", "религиозная партия"]}, {"id": 270, "q": "Первым государством в Латинской Америке, принявшим конституцию, была", "a": "Венесуэла", "opts": ["Венесуэла", "Аргентина", "Бразилия", "Боливия", "Испания"]}, {"id": 271, "q": "В Древнем Вавилоне все наиболее важные договоры", "a": "заключались письменно", "opts": ["заключались письменно", "освящались религиозным обрядом", "подтверждались клятвами", "отмечались в царской канцелярии", "заключались в устной форме"]}, {"id": 272, "q": "В Великобритании женщины были уравнены в избирательных правах с мужчинами в", "a": "1929 г.", "opts": ["1929 г.", "1919 г.", "1969 г.", "1949 г.", "1939 г."]}, {"id": 273, "q": "Закон Habeas Corpus Act в Англии 1679 года был направлен на", "a": "Защиту от незаконного ареста и содержания под стражей", "opts": ["Защиту от незаконного ареста и содержания под стражей", "Установление всеобщего избирательного права", "Ограничение полномочий парламента в сфере налогообложения", "Отмену смертной казни", "Установление независимости судов от короля"]}, {"id": 274, "q": "Акт об устроении 1701 года в Англии регулировал прежде всего", "a": "Порядок престолонаследия и гарантии независимости судей", "opts": ["Порядок престолонаследия и гарантии независимости судей", "Порядок избрания членов палаты общин", "Отмену монархии", "Порядок создания политических партий", "Предоставление независимости американским колониям"]}, {"id": 275, "q": "Кодекс Наполеона закрепил в гражданском праве принцип", "a": "Равенства граждан перед законом и неприкосновенности частной собственности", "opts": ["Равенства граждан перед законом и неприкосновенности частной собственности", "Преимущества духовенства перед другими сословиями", "Полного подчинения частной собственности государству", "Наследственного закрепления государственных должностей", "Отмены договорных обязательств"]}, {"id": 276, "q": "Согласно Конституции Веймарской республики президент Германии избирался", "a": "Непосредственно народом", "opts": ["Непосредственно народом", "Рейхстагом", "Федеральным советом", "Правительством", "Верховным судом"]}, {"id": 277, "q": "Статьи Конфедерации 1781 года в США предусматривали", "a": "Создание союза штатов с ограниченными полномочиями", "opts": ["Создание союза штатов с ограниченными полномочиями", "Установление абсолютной президентской власти", "Ликвидацию самостоятельности штатов", "Создание наследственной законодательной власти", "Передачу судебной власти президенту"]}, {"id": 278, "q": "“Имперский суд” в Германии был образован в", "a": "1495 г.", "opts": ["1495 г.", "1532 г.", "1511 г.", "1496 г.", "1437 г."]}, {"id": 279, "q": "Первое домашнее животное, прирученное в эпоху Неолита:", "a": "собака", "opts": ["собака", "кошка", "лошадь", "птица", "свинья"]}, {"id": 280, "q": "В древнем Египте имущество мужчины передавалось:", "a": "старшей дочери", "opts": ["старшей дочери", "старшему брату", "младшей дочери", "младшему сыну", "племяннику"]}, {"id": 281, "q": "Значительную роль в развитии экономики латиноамериканских государств играл(а)", "a": "иностранный капитал", "opts": ["иностранный капитал", "экономическая изоляция", "национальный капитал", "политический плюрализм", "народный капитал"]}, {"id": 282, "q": "Должность претора перегринов в Риме была учреждена для", "a": "Разрешения споров с участием иностранцев", "opts": ["Разрешения споров с участием иностранцев", "Контроля за деятельностью сената", "Руководства римской армией", "Сбора налогов в провинциях", "Рассмотрения дел исключительно между патрициями"]}, {"id": 283, "q": "Закон Канулея в Древнем Риме предоставил право", "a": "Заключать браки между патрициями и плебеями", "opts": ["Заключать браки между патрициями и плебеями", "Избирать или назначать плебейских трибунов", "Занимать должность консула всем плебеям", "Отменять или приостанавливать решения сената", "Освобождать рабов без согласия владельца"]}, {"id": 284, "q": "Конституция Японии 1889 года закрепляла", "a": "Конституционную монархию", "opts": ["Конституционную монархию", "Парламентскую республику", "Федеративное устройство", "Полное народовластие", "Президентскую форму правления"]}, {"id": 285, "q": "Форма феодального землевладения с правом свободного распоряжения в Англии", "a": "фри-симпл", "opts": ["фри-симпл", "траст", "манор", "заповедное владение", "косвенное управление"]}, {"id": 286, "q": "Какой орган являлся высшей судебной палатой средневековой Франции?", "a": "Парижский парламент", "opts": ["Парижский парламент", "Генеральные штаты", "Королевский совет", "Счётная палата", "Совет нотаблей"]}, {"id": 287, "q": "Конституция СССР 1936 года получила название", "a": "Сталинская конституция", "opts": ["Сталинская конституция", "Ленинская конституция", "Конституция социализма", "Конституция федерации", "Конституция переходного периода"]}, {"id": 288, "q": "Согласно Конституции Японии 1946 года, император является", "a": "Символом государства и единства народа", "opts": ["Символом государства и единства народа", "Главой исполнительной и судебной власти", "Верховным главнокомандующим с самостоятельными военными полномочиями", "Руководителем законодательного органа", "Главой судебной системы"]}, {"id": 289, "q": "Конституция Испании 1812 года была принята в городе", "a": "Кадисе", "opts": ["Кадисе", "Мадриде", "Барселоне", "Севилье", "Валенсии"]}, {"id": 290, "q": "Девятнадцатая поправка к Конституции США предоставила избирательные права", "a": "Женщинам", "opts": ["Женщинам", "Бывшим рабам", "Несовершеннолетним гражданам", "Иностранным гражданам", "Лицам, не имеющим постоянного места жительства"]}, {"id": 291, "q": "После смерти Гинденбурга в 1934 г. пост президента в Германии:", "a": "был упразднен", "opts": ["был упразднен", "был введен как должность", "стал главной должностью", "стал номинальной должностью", "был отменен"]}, {"id": 292, "q": "Дуализм частного права был закреплен", "a": "Торговым кодексом Франции", "opts": ["Торговым кодексом Франции", "Гражданским кодексом Франции", "Австрийским гражданским актом", "Прусским земским уложением", "Гражданским кодексом Америки"]}, {"id": 293, "q": "На сколько варн делилось индийское общество?", "a": "4", "opts": ["4", "5", "6", "7", "3"]}, {"id": 294, "q": "В начале 7 века в Китае утвердилась династия, управлявшая страной 300 лет:", "a": "Тан", "opts": ["Тан", "Ду Фу", "Цинь", "Цзинь", "Сунь"]}, {"id": 295, "q": "Греки верили, что боги живут на вершине горы:", "a": "Олимп", "opts": ["Олимп", "Везувий", "Ането", "Этна", "Арарат"]}, {"id": 296, "q": "В Древней Греции атлетов, победивших на Олимпийских играх, награждали:", "a": "Венками оливы", "opts": ["Венками оливы", "Рабами", "Деньгами", "Воинским званием", "Медалью"]}, {"id": 297, "q": "Конституционная монархия во Франции была установлена в:", "a": "1791 году", "opts": ["1791 году", "1735 году", "1694 году", "1945 году", "1577 году"]}, {"id": 298, "q": "В Древнем Египте наравне с богами были:", "a": "Фараоны", "opts": ["Фараоны", "Богачи", "Жрецы", "Аристократы", "Чиновники"]}, {"id": 299, "q": "Французский Уголовный кодекс 1810 года был принят в период правления", "a": "Наполеона Бонапарта", "opts": ["Наполеона Бонапарта", "Людовика XVI", "Людовика XVIII", "Карла X", "Наполеона III"]}, {"id": 300, "q": "Конституция Франции 1958 года учредила", "a": "Пятую республику", "opts": ["Пятую республику", "Первую республику", "Вторую республику", "Третью республику", "Четвёртую республику"]}, {"id": 301, "q": "В какие годы в Риме была установлена республика:", "a": "509-27гг. до.н.э.", "opts": ["509-27гг. до.н.э.", "402-23 гг. до.н.э.", "333-22 гг. до.н.э.", "201-21 гг. до.н.э.", "124-25 гг. до.н.э."]}];
+
+    // State
+    let progress = (function(){ try { return JSON.parse(store.get('vi_progress_v1') || '{}') || {}; } catch (e) { return {}; } })(); // id -> 'known' | 'hard'
+    let cardDeck = [...QUESTIONS];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+    let swapSides = false;
+
+    // Quiz state
+    let quizDeck = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizWrong = 0;
+    let quizMistakes = [];
+    let quizAnswered = false;
+    let autoNextTimer = null;
+
+    // List state
+    let hideAnswers = false;
+
+    function saveProgress() {
+      store.set('vi_progress_v1', JSON.stringify(progress));
+      updateStats();
+    }
+
+    function updateStats() {
+      const values = Object.values(progress);
+      const known = values.filter(v => v === 'known').length;
+      const hard = values.filter(v => v === 'hard').length;
+      const pct = Math.round((known / QUESTIONS.length) * 100);
+      document.getElementById('statKnown').textContent = known;
+      document.getElementById('statHard').textContent = hard;
+      document.getElementById('statPercent').textContent = pct + '%';
+    }
+
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (store.get('vi_theme') === 'dark') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      store.set('vi_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (confirm('Сбросить весь прогресс изучения (Изучено / Повторить)?')) {
+        progress = {};
+        saveProgress();
+        renderCard();
+      }
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['cards', 'quiz', 'list'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+        if (target === 'list') renderList();
+      });
+    });
+
+    // Filter helper
+    function filterByRange(rangeVal) {
+      if (rangeVal === 'all') return [...QUESTIONS];
+      if (rangeVal === 'unlearned') return QUESTIONS.filter(q => progress[q.id] !== 'known');
+      if (rangeVal === 'hard') return QUESTIONS.filter(q => progress[q.id] === 'hard');
+      const [start, end] = rangeVal.split('-').map(Number);
+      return QUESTIONS.filter(q => q.id >= start && q.id <= end);
+    }
+
+    // FLASHCARDS LOGIC
+    const flashcardEl = document.getElementById('flashcard');
+
+    function applyCardFilter() {
+      const val = document.getElementById('cardRange').value;
+      const filtered = filterByRange(val);
+      cardDeck = filtered.length ? filtered : [...QUESTIONS];
+      if (filtered.length === 0 && (val === 'unlearned' || val === 'hard')) {
+        alert('В этой категории пока нет карточек! Показаны все вопросы.');
+        document.getElementById('cardRange').value = 'all';
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = cardDeck[currentCardIdx];
+      if (!item) return;
+      const status = progress[item.id];
+      const statusText = status === 'known' ? 'Изучено' : status === 'hard' ? 'Повторить' : 'Новая';
+      const statusClass = status === 'known' ? 'badge known' : status === 'hard' ? 'badge hard' : 'badge';
+
+      document.getElementById('cardCounter').textContent = `Карточка ${currentCardIdx + 1} из ${cardDeck.length} • №${item.id}`;
+      document.getElementById('cardCounterBack').textContent = `Ответ • Вопрос №${item.id}`;
+
+      const b1 = document.getElementById('cardStatusBadge');
+      const b2 = document.getElementById('cardStatusBadgeBack');
+      b1.textContent = statusText;
+      b2.textContent = statusText;
+      b1.className = statusClass;
+      b2.className = statusClass;
+
+      if (!swapSides) {
+        document.getElementById('cardFrontText').textContent = item.q;
+        document.getElementById('cardBackText').textContent = item.a;
+      } else {
+        document.getElementById('cardFrontText').textContent = item.a;
+        document.getElementById('cardBackText').textContent = item.q;
+      }
+    }
+
+    flashcardEl.addEventListener('click', () => {
+      isFlipped = !isFlipped;
+      flashcardEl.classList.toggle('flipped', isFlipped);
+    });
+
+    function nextCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx + 1) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    function prevCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx - 1 + cardDeck.length) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    document.getElementById('nextCard').addEventListener('click', nextCard);
+    document.getElementById('prevCard').addEventListener('click', prevCard);
+    document.getElementById('cardRange').addEventListener('change', applyCardFilter);
+
+    document.getElementById('shuffleCards').addEventListener('click', () => {
+      for (let i = cardDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('swapSides').addEventListener('click', () => {
+      swapSides = !swapSides;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('jumpBtn').addEventListener('click', () => {
+      const num = parseInt(document.getElementById('jumpInput').value, 10);
+      if (!num || num < 1 || num > 301) return;
+      document.getElementById('cardRange').value = 'all';
+      cardDeck = [...QUESTIONS];
+      const idx = cardDeck.findIndex(q => q.id === num);
+      if (idx !== -1) {
+        currentCardIdx = idx;
+        isFlipped = false;
+        flashcardEl.classList.remove('flipped');
+        renderCard();
+      }
+    });
+
+    document.getElementById('markKnown').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'known';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.getElementById('markHard').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'hard';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-cards').classList.contains('hidden')) return;
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        isFlipped = !isFlipped;
+        flashcardEl.classList.toggle('flipped', isFlipped);
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // QUIZ LOGIC
+    function isConceptQuestion(qText) {
+      return qText.startsWith('Какое понятие');
+    }
+
+    function generateDistractors(targetItem) {
+      return targetItem.opts.filter(o => o !== targetItem.a);
+    }
+
+    function startQuiz(customList = null) {
+      clearTimeout(autoNextTimer);
+      let pool = customList ? [...customList] : filterByRange(document.getElementById('quizRange').value);
+      if (!pool.length) {
+        alert('В выбранной категории нет вопросов. Выбраны все 301 вопросов.');
+        pool = [...QUESTIONS];
+      }
+      pool.sort(() => Math.random() - 0.5);
+      const countVal = document.getElementById('quizCount').value;
+      if (!customList && countVal !== 'all') {
+        pool = pool.slice(0, parseInt(countVal, 10));
+      }
+      quizDeck = pool;
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizWrong = 0;
+      quizMistakes = [];
+
+      document.getElementById('quizActiveArea').classList.remove('hidden');
+      document.getElementById('quizResultArea').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById('nextQuizBtn').classList.add('hidden');
+      const item = quizDeck[quizIdx];
+      document.getElementById('quizProgressText').textContent = `Вопрос ${quizIdx + 1} из ${quizDeck.length} (№${item.id})`;
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('quizProgressFill').style.width = `${(quizIdx / quizDeck.length) * 100}%`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+
+      const distractors = generateDistractors(item);
+      const options = [item.a, ...distractors].sort(() => Math.random() - 0.5);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+      options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, optText, item));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedBtn, chosenText, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isRight = chosenText === item.a;
+      const allBtns = document.querySelectorAll('#quizOptions .option-btn');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const text = b.children[1].textContent;
+        if (text === item.a) b.classList.add('correct');
+      });
+
+      if (isRight) {
+        quizCorrect++;
+        if (progress[item.id] !== 'known') {
+          progress[item.id] = 'known';
+          saveProgress();
+        }
+      } else {
+        quizWrong++;
+        selectedBtn.classList.add('wrong');
+        quizMistakes.push({ item, chosenText });
+        progress[item.id] = 'hard';
+        saveProgress();
+      }
+
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+
+      if (isRight && document.getElementById('autoNextToggle').checked) {
+        autoNextTimer = setTimeout(advanceQuiz, 750);
+      }
+    }
+
+    function advanceQuiz() {
+      clearTimeout(autoNextTimer);
+      quizIdx++;
+      if (quizIdx < quizDeck.length) {
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizProgressFill').style.width = '100%';
+      document.getElementById('quizActiveArea').classList.add('hidden');
+      document.getElementById('quizResultArea').classList.remove('hidden');
+      const pct = Math.round((quizCorrect / quizDeck.length) * 100);
+      document.getElementById('quizSummaryText').textContent =
+        `Вы ответили правильно на ${quizCorrect} из ${quizDeck.length} вопросов (${pct}%). Ошибочные вопросы автоматически добавлены в «На повторение».`;
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      const mistakesBox = document.getElementById('mistakesContainer');
+      mistakesBox.innerHTML = '';
+
+      if (quizMistakes.length > 0) {
+        retryBtn.classList.remove('hidden');
+        mistakesBox.innerHTML = '<h3 style="margin-bottom: 8px;">Разбор ошибок:</h3>';
+        quizMistakes.forEach(m => {
+          const div = document.createElement('div');
+          div.className = 'mistake-item';
+          div.innerHTML = `
+            <div style="font-weight:700; margin-bottom:6px;">№${m.item.id}. ${m.item.q}</div>
+            <div style="color:var(--danger); font-size:0.9rem;">Ваш ответ: ${m.chosenText}</div>
+            <div style="color:var(--success); font-weight:700; font-size:0.92rem; margin-top:4px;">Правильный ответ: ${m.item.a}</div>
+          `;
+          mistakesBox.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add('hidden');
+        mistakesBox.innerHTML = '<p style="color: var(--success); font-weight: 700;">Идеальный результат — ни одной ошибки!</p>';
+      }
+    }
+
+    document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('restartQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('nextQuizBtn').addEventListener('click', advanceQuiz);
+    document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+      startQuiz(quizMistakes.map(m => m.item));
+    });
+
+    // LIST LOGIC
+    function renderList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(item =>
+        String(item.id) === query ||
+        item.q.toLowerCase().includes(query) ||
+        item.a.toLowerCase().includes(query)
+      );
+      document.getElementById('listCountInfo').textContent = `Показано: ${filtered.length} из 301`;
+      const container = document.getElementById('questionsListContainer');
+      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+          <div class="list-q"><span style="color:var(--muted)">№${item.id}.</span> ${item.q}</div>
+          <div class="list-a ${hideAnswers ? 'blurred' : ''}" title="Нажмите, чтобы показать">${item.a}</div>
+        `;
+        div.querySelector('.list-a').addEventListener('click', function() {
+          this.classList.remove('blurred');
+        });
+        frag.appendChild(div);
+      });
+      container.appendChild(frag);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    document.getElementById('toggleBlurBtn').addEventListener('click', (e) => {
+      hideAnswers = !hideAnswers;
+      e.target.textContent = hideAnswers ? '👁 Показать все ответы' : '👁 Скрыть ответы (самопроверка)';
+      renderList();
+    });
+
+    // Init
+    updateStats();
+    renderCard();
+    startQuiz();
+    // Restore from IndexedDB if other storage was empty / merge
+    _idb('readonly', st => st.get(STORE_PREFIX)).then(v => {
+      if (!v) { if (Object.keys(progress).length) store.set(STORE_PREFIX, JSON.stringify(progress)); return; }
+      try {
+        const saved = JSON.parse(v);
+        const merged = Object.assign({}, saved, progress);
+        if (JSON.stringify(merged) !== JSON.stringify(progress)) { progress = merged; saveProgress(); renderCard(); }
+      } catch (e) {}
+    });
+    // Restore from link hash (#p-...)
+    try {
+      const hm = /^#p-([0kh]+)$/.exec(location.hash || '');
+      if (hm) {
+        const fromHash = decodeP('P1:' + hm[1]);
+        if (fromHash) { progress = Object.assign({}, fromHash, progress); saveProgress(); renderCard(); }
+      }
+    } catch (e) {}
+    // Account sync (Claude artifact db)
+    (async function () {
+      try {
+        if (!window.claude || !window.claude.use) { window.__cloudWhy = 'страница открыта вне Claude'; return; }
+        const db = await window.claude.use('db'), user = await window.claude.use('user');
+        if (!db || !user) { window.__cloudWhy = 'нет входа в аккаунт Claude'; return; }
+        const uid = await user.id(); if (!uid) { window.__cloudWhy = 'аккаунт не определён'; return; }
+        const ref = db.collection('data/users/' + uid).doc('progress_' + STORE_PREFIX);
+        const snap = await ref.get();
+        let saved = {};
+        if (snap.exists) { try { saved = JSON.parse(snap.data().json || '{}') || {}; } catch (e) {} }
+        window.__cloud = ref;
+        const merged = Object.assign({}, saved, progress);
+        progress = merged; saveProgress(); renderCard();
+      } catch (e) { window.__cloudWhy = 'ошибка ' + ((e && (e.code || e.message)) || ''); }
+    })();
+    // Save button
+    document.getElementById('saveBtn').addEventListener('click', async (e) => {
+      const b = e.currentTarget, old = '💾 Сохранить';
+      const json = JSON.stringify(progress);
+      store.set(STORE_PREFIX, json);
+      let ok = false;
+      if (window.__cloud) {
+        try { await window.__cloud.set({ json }); ok = true; }
+        catch (err) { window.__cloudWhy = 'запись отклонена ' + ((err && (err.code || err.message)) || ''); }
+      }
+      if (ok) {
+        b.textContent = '✅ Сохранено в аккаунте';
+        setTimeout(() => { b.textContent = old; }, 1500);
+      } else {
+        document.getElementById('backupBtn').click();
+        document.getElementById('bkMsg').textContent = 'Автосохранение в аккаунт недоступно (' + (window.__cloudWhy || 'причина неизвестна') + '). Нажмите «Копировать» и сохраните код в Заметках. Потом вставьте его сюда и нажмите «Восстановить».';
+      }
+    });
+    function encodeP() { return 'P1:' + QUESTIONS.map(q => progress[q.id] === 'known' ? 'k' : progress[q.id] === 'hard' ? 'h' : '0').join(''); }
+    function decodeP(str) {
+      const m = /^P1:([0kh]+)$/.exec(String(str).trim()); if (!m) return null;
+      const o = {}; QUESTIONS.forEach((q, i) => { const c = m[1][i]; if (c === 'k') o[q.id] = 'known'; else if (c === 'h') o[q.id] = 'hard'; });
+      return o;
+    }
+    // Backup modal
+    (function () {
+      const m = document.getElementById('bkModal'), t = document.getElementById('bkText'), msg = document.getElementById('bkMsg');
+      document.getElementById('backupBtn').addEventListener('click', () => { t.value = encodeP(); msg.textContent = ''; m.classList.remove('hidden'); });
+      document.getElementById('bkClose').addEventListener('click', () => m.classList.add('hidden'));
+      document.getElementById('bkCopy').addEventListener('click', () => {
+        t.select();
+        try { navigator.clipboard.writeText(t.value).then(() => msg.textContent = 'Скопировано'); } catch (e) { document.execCommand('copy'); msg.textContent = 'Скопировано'; }
+      });
+      document.getElementById('bkRestore').addEventListener('click', () => {
+        try {
+          const o = decodeP(t.value) || JSON.parse(t.value);
+          if (!o || typeof o !== 'object' || Array.isArray(o)) throw 0;
+          progress = o; saveProgress(); renderCard(); msg.textContent = 'Прогресс восстановлен';
+        } catch (e) { msg.textContent = 'Неверный код'; }
+      });
+    })();
+  </script>
+
+</body></html>

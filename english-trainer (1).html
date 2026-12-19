@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English — Тренажер: 300 вопросов и карточек</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #161d2e;
+      --muted: #5f6c85;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --border: #dde3f0;
+      --shadow: 0 10px 30px rgba(22, 29, 46, 0.08);
+      --radius: 16px;
+    }
+    body.dark {
+      --bg: #0f1420;
+      --surface: #182032;
+      --surface-2: #212c44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --border: #2a3754;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 5px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .btn-success:hover {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .btn-warning:hover {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    /* Flashcards */
+    .flashcard-scene {
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.known {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge.hard {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 8px;
+      line-height: 1.45;
+    }
+    .card-back .card-content {
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .card-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-arrows, .mark-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid transparent;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+    .option-letter {
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 22px;
+    }
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      background: var(--surface-2);
+    }
+
+    /* All List */
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .list-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .list-a {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .list-a.blurred {
+      filter: blur(6px);
+      cursor: pointer;
+      user-select: none;
+    }
+    .list-a.blurred:hover {
+      filter: blur(0);
+    }
+    .flashcard { min-height: 400px; }
+    .card-content, .list-q { white-space: pre-line; }
+    .card-front .card-content { font-size: 1.05rem; text-align: left; font-weight: 600; }
+    .quiz-translation { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 600; font-size: 0.92rem; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .card-content { font-size: 1.08rem; }
+      .card-back .card-content { font-size: 1.15rem; }
+      .card-nav { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>English — Подготовка к экзамену</h1>
+        <p>Английский язык • 300 вопросов с вариантами ответа и переводом</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Сменить тему">🌓 Тема</button>
+        <button class="icon-btn" id="resetProgress" title="Сбросить прогресс">↺ Сброс</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-val" id="statTotal">300</div>
+        <div class="stat-lbl">Всего вопросов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--success)" id="statKnown">0</div>
+        <div class="stat-lbl">Изучено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--warning)" id="statHard">0</div>
+        <div class="stat-lbl">На повторение</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--primary)" id="statPercent">0%</div>
+        <div class="stat-lbl">Прогресс</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="cards">🗂 Карточки</button>
+      <button class="tab-btn" data-tab="quiz">📝 Тест</button>
+      <button class="tab-btn" data-tab="list">📚 Все 300</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section id="tab-cards">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="cardRange">
+            <option value="all">Все вопросы (1–300)</option>
+            <option value="1-50">Блок 1 (1–50)</option>
+            <option value="51-100">Блок 2 (51–100)</option>
+            <option value="101-150">Блок 3 (101–150)</option>
+            <option value="151-200">Блок 4 (151–200)</option>
+            <option value="201-250">Блок 5 (201–250)</option>
+            <option value="251-300">Блок 6 (251–300)</option>
+            <option value="unlearned">Только неизученные</option>
+            <option value="hard">Только сложные (повторить)</option>
+          </select>
+          <button class="btn" id="shuffleCards">🔀 Перемешать</button>
+          <button class="btn" id="swapSides" title="Поменять вопрос и ответ местами">⇄ Вопрос/Ответ</button>
+        </div>
+        <div class="control-group">
+          <input type="number" id="jumpInput" min="1" max="300" placeholder="№" style="width: 72px;" />
+          <button class="btn" id="jumpBtn">Перейти</button>
+        </div>
+      </div>
+
+      <div class="flashcard-scene">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span id="cardCounter">Карточка 1 из 300 • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadge">Новая</span>
+            </div>
+            <div class="card-content" id="cardFrontText">Загрузка...</div>
+            <div class="card-hint">Нажмите на карточку или Пробел, чтобы перевернуть</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-top">
+              <span id="cardCounterBack">Ответ • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadgeBack">Новая</span>
+            </div>
+            <div class="card-content" id="cardBackText">Загрузка...</div>
+            <div class="card-hint">Отметьте результат ниже или перейдите дальше (← / →)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-nav">
+        <div class="nav-arrows">
+          <button class="btn" id="prevCard">← Назад</button>
+          <button class="btn" id="nextCard">Вперёд →</button>
+        </div>
+        <div class="mark-actions">
+          <button class="btn btn-warning" id="markHard">↻ Повторить</button>
+          <button class="btn btn-success" id="markKnown">✓ Знаю</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="quizRange">
+            <option value="all">Все темы (1–300)</option>
+            <option value="1-50">Блок 1 (1–50)</option>
+            <option value="51-100">Блок 2 (51–100)</option>
+            <option value="101-150">Блок 3 (101–150)</option>
+            <option value="151-200">Блок 4 (151–200)</option>
+            <option value="201-250">Блок 5 (201–250)</option>
+            <option value="251-300">Блок 6 (251–300)</option>
+            <option value="hard">Ошибки и сложные</option>
+          </select>
+          <select id="quizCount">
+            <option value="15">15 вопросов</option>
+            <option value="30" selected>30 вопросов</option>
+            <option value="50">50 вопросов</option>
+            <option value="100">100 вопросов</option>
+            <option value="all">Все из блока</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="startQuizBtn">Начать новый тест</button>
+      </div>
+
+      <div id="quizActiveArea" class="quiz-box">
+        <div class="quiz-meta">
+          <span id="quizProgressText">Вопрос 1 из 30</span>
+          <span id="quizScoreText">Верно: 0 | Ошибок: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-question" id="quizQuestionText">Загрузка вопроса...</div>
+        <div class="options-list" id="quizOptions"></div>
+        <div class="quiz-translation hidden" id="quizTranslation"></div>
+        <div class="quiz-footer">
+          <label style="font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="autoNextToggle" checked /> Автопереход при верном ответе
+          </label>
+          <button class="btn btn-primary hidden" id="nextQuizBtn">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <div id="quizResultArea" class="quiz-box hidden">
+        <h2 style="margin-bottom: 8px;">Тест завершён!</h2>
+        <p id="quizSummaryText" style="font-size: 1.05rem; margin-bottom: 16px;"></p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button class="btn btn-primary" id="restartQuizBtn">Пройти ещё раз</button>
+          <button class="btn btn-warning hidden" id="retryMistakesBtn">Повторить только ошибки</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALL QUESTIONS -->
+    <section id="tab-list" class="hidden">
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="Поиск по слову или номеру..." style="flex: 1; min-width: 220px;" />
+        <button class="btn" id="toggleBlurBtn">👁 Скрыть ответы (самопроверка)</button>
+      </div>
+      <div id="listCountInfo" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">Показано: 300</div>
+      <div id="questionsListContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "q": "Choose the correct variant: _______ there is no pool, there is a garden.", "o": ["Often", "But", "So", "Because", "Although"], "l": "E", "a": "Although", "tr": "хотя"}, {"id": 2, "q": "Choose the correct question sentence.", "o": ["What sports did you watched yesterday?", "How many cups you drink water?", "What gym did you usually went to?", "Is there any apples in the fridge?", "Is there a supermarket near here?"], "l": "E", "a": "Is there a supermarket near here?", "tr": "Здесь поблизости есть супермаркет?"}, {"id": 3, "q": "Choose the correct variant: He has worked here _____ he graduated.", "o": ["for", "during", "while", "ago", "since"], "l": "E", "a": "since", "tr": "с (момента времени)"}, {"id": 4, "q": "Choose the correct variant: Too much salt can increase your _____.", "o": ["flight number", "shopping list", "blood pressure", "shoe size", "homework"], "l": "C", "a": "blood pressure", "tr": "кровяное давление"}, {"id": 5, "q": "Choose the correct phrase: After her holiday, she _____ home.", "o": ["went for", "waited at", "came along", "played back", "came back"], "l": "E", "a": "came back", "tr": "вернулась"}, {"id": 6, "q": "Choose the correct word: A place where you can try on clothes is a _____.", "o": ["market stall", "bus stop", "changing room", "bookshop", "checkout"], "l": "C", "a": "changing room", "tr": "примерочная"}, {"id": 7, "q": "Choose the correct place: You can see paintings here.", "o": ["Airport", "Police station", "Hospital", "Supermarket", "Art gallery"], "l": "E", "a": "Art gallery", "tr": "художественная галерея"}, {"id": 8, "q": "Choose the correct word: You use a _____ to change TV channels.", "o": ["Charger phone", "Keyboard", "Headphones", "Remote control", "Microphone"], "l": "D", "a": "Remote control", "tr": "пульт управления"}, {"id": 9, "q": "Choose the correct phrase: Every morning I _____ after I get up.", "o": ["Make my bed", "Wash my pillow", "Clean up sleeping", "Set my bedroom", "Do my bed"], "l": "A", "a": "Make my bed", "tr": "заправляю кровать"}, {"id": 10, "q": "Choose the correct word: A hotel with expensive, high-quality rooms is _____.", "o": ["unhealthy", "crowded", "basic", "old-fashioned", "luxurious"], "l": "E", "a": "luxurious", "tr": "роскошный"}, {"id": 11, "q": "Choose the correct variant: February is _____ month of the year.", "o": ["The most short", "Short", "Shortest than", "Shorter", "The shortest"], "l": "E", "a": "The shortest", "tr": "самый короткий"}, {"id": 12, "q": "Choose the correct variant: She _____ her keys yesterday.", "o": ["Lost", "Lose", "Has lose", "Losed", "Was losing"], "l": "A", "a": "Lost", "tr": "потеряла"}, {"id": 13, "q": "Choose the correct word: A train travels along a _____ .", "o": ["Port", "Runway", "Motorway car", "Railway", "Platform bus"], "l": "D", "a": "Railway", "tr": "железная дорога"}, {"id": 14, "q": "Choose the correct variant: Why _____ you _____?", "o": ["Are / laughing", "Do / laugh", "Did / laugh", "Is / laughing", "Are / laugh"], "l": "A", "a": "Are / laughing", "tr": "смеёшься / смеётесь"}, {"id": 15, "q": "Choose the correct sentence in the Past Simple.", "o": ["They buys a new car last year.", "They were buy a new car last year.", "They have bought a new car last year.", "They bought a new car last year.", "They buy a new car last year."], "l": "D", "a": "They bought a new car last year.", "tr": "В прошлом году они купили новую машину."}, {"id": 16, "q": "Choose the correct variant: Things you wear on your feet", "o": ["Skirt, dress, top", "Shorts, sandals, gloves", "Sandals, boots, socks", "Leggings, tights, skirt", "Cap, T-shirt, hat"], "l": "C", "a": "Sandals, boots, socks", "tr": "сандалии, ботинки, носки"}, {"id": 17, "q": "Choose the correct variant: I stayed at home _____ I felt ill.", "o": ["Because", "So", "Although", "But", "Or"], "l": "A", "a": "Because", "tr": "потому что"}, {"id": 18, "q": "Choose the correct variant: I bought _____ new bag yesterday.", "o": ["an", "no article", "a", "the", "any"], "l": "C", "a": "a", "tr": "неопределённый артикль"}, {"id": 19, "q": "Choose the correct phrase: After dinner, we _____.", "o": ["clear the table", "play the kitchen", "drive the dishes", "buy the homework", "wear the table"], "l": "A", "a": "clear the table", "tr": "убрать со стола"}, {"id": 20, "q": "Choose the word that is different.", "o": ["shirt", "jacket", "necklace", "skirt", "trousers"], "l": "C", "a": "necklace", "tr": "ожерелье"}, {"id": 21, "q": "Choose the correct variant: We _____ sleeping when the police came.", "o": ["Were", "Was", "Are", "Have", "Has"], "l": "A", "a": "Were", "tr": "были"}, {"id": 22, "q": "Choose the correct variant: Dana runs as _____ as her sister.", "o": ["Fastest", "Faster", "More fast", "Fastly", "Fast"], "l": "E", "a": "Fast", "tr": "быстро"}, {"id": 23, "q": "Choose the correct variant: While we _____ home, it _____ to snow.", "o": ["Are driving / started", "Drove / was starting", "Driving / started", "Were drive / start", "Were driving / started"], "l": "E", "a": "Were driving / started", "tr": "ехали / начался"}, {"id": 24, "q": "Choose the correct variant: We usually travel _____ summer.", "o": ["To", "On", "In", "By", "At"], "l": "C", "a": "In", "tr": "в (месяц/время года)"}, {"id": 25, "q": "Choose the correct word: I’m _____ of spiders.", "o": ["Afraid", "Interested", "Relaxed", "Pleased", "Proud"], "l": "A", "a": "Afraid", "tr": "бояться"}, {"id": 26, "q": "Choose the correct variant: Look at those clouds! It _____ rain.", "o": ["will going to", "going", "goes to", "is going to", "is go to"], "l": "D", "a": "is going to", "tr": "собирается"}, {"id": 27, "q": "Choose the correct variant: We haven’t met _____ last summer.", "o": ["since", "at", "on", "for", "by"], "l": "A", "a": "since", "tr": "с (момента времени)"}, {"id": 28, "q": "Choose the Past Simple form of the verb: Study", "o": ["Studied", "Studyed", "Stood", "Studies", "Studying"], "l": "A", "a": "Studied", "tr": "учился"}, {"id": 29, "q": "Choose the correct word: You wear this on your finger.", "o": ["Brooch", "Bracelet", "Ring", "Necklace", "Earring"], "l": "C", "a": "Ring", "tr": "кольцо"}, {"id": 30, "q": "Choose the correct variant: Look at that child! He _____ fall.", "o": ["Goes to", "Will to", "Is going to", "Are going to", "Going"], "l": "C", "a": "Is going to", "tr": "собирается"}, {"id": 31, "q": "Choose the correct variant: My birthday is _____ 12th May.", "o": ["In", "On", "Into", "At", "From"], "l": "B", "a": "On", "tr": "по (дням недели)"}, {"id": 32, "q": "Choose the correct word: A city with dirty air is _____.", "o": ["honest", "patient", "polluted", "delicious", "comfortable"], "l": "C", "a": "polluted", "tr": "загрязнённый"}, {"id": 33, "q": "Choose the correct variant: We _____ dinner at that time.", "o": ["Weren’t having", "Didn’t having", "Don’t have", "Haven’t", "Wasn’t having"], "l": "A", "a": "Weren’t having", "tr": "не ужинали"}, {"id": 34, "q": "Choose the correct phrase: You should _____ shoes before buying them.", "o": ["Pay receipt", "Take off shop", "Try on", "Give back money", "Sell out"], "l": "C", "a": "Try on", "tr": "примерить"}, {"id": 35, "q": "Choose the correct variant: We _____ coffee in the evening.", "o": ["Doesn’t drink", "Aren’t drink", "Don’t drink", "Not drink", "Drinks"], "l": "C", "a": "Don’t drink", "tr": "не пьём"}, {"id": 36, "q": "Choose the correct variant: Who is _____ student in the class?", "o": ["Best than", "Better", "The goodest", "The best", "Good"], "l": "D", "a": "The best", "tr": "самый лучший"}, {"id": 37, "q": "Choose the correct variant: This bag belongs _____ my sister.", "o": ["About", "To", "For", "With", "At"], "l": "B", "a": "To", "tr": "к"}, {"id": 38, "q": "Choose the correct word: Work that students do at home is _____ .", "o": ["Homework", "Course room", "Break", "Mark teacher", "Classmate"], "l": "A", "a": "Homework", "tr": "домашняя работа"}, {"id": 39, "q": "Choose the correct variant: What __________ last Saturday?", "o": ["They were buying", "They’ve bought", "Did they buy", "Were they buying", "They bought"], "l": "C", "a": "Did they buy", "tr": "они купили?"}, {"id": 40, "q": "Choose the correct word: You wear these in your ears.", "o": ["Necklaces", "Belts", "Earrings", "Rings", "Bracelets"], "l": "C", "a": "Earrings", "tr": "серьги"}, {"id": 41, "q": "Choose the correct word: A short written message sent by phone is a _____ .", "o": ["Newspaper", "Phone call voice", "Text message", "Letter box", "Voice mail"], "l": "C", "a": "Text message", "tr": "текстовое сообщение"}, {"id": 42, "q": "Choose the correct sentence.", "o": ["My room is as large than yours.", "My room is less large as yours.", "My room is not as larger as yours.", "My room is not as large as yours.", "My room is not large than yours."], "l": "D", "a": "My room is not as large as yours.", "tr": "Моя комната не такая большая, как твоя."}, {"id": 43, "q": "Choose the correct word: Mathematics, history and English are school _____ .", "o": ["Lessons teachers", "Subjects", "Marks", "Terms rooms", "Degrees"], "l": "B", "a": "Subjects", "tr": "школьные предметы"}, {"id": 44, "q": "Choose the correct variant: 3/4", "o": ["Four thirds", "Three quarters", "Three fourths hundred", "Thirty-four", "Three point four"], "l": "B", "a": "Three quarters", "tr": "три четверти"}, {"id": 45, "q": "Choose the correct variant: Anna _____ to Almaty next Monday.", "o": ["Flies", "Has flown", "Is flying", "Was flying", "Flew"], "l": "C", "a": "Is flying", "tr": "летит (по плану)"}, {"id": 46, "q": "Choose the correct variant: Please _____ attention to the instructions.", "o": ["take on", "give up", "do", "pay", "make"], "l": "D", "a": "pay", "tr": "уделять (внимание)"}, {"id": 47, "q": "Choose the correct variant: We _____ a very interesting film last night.", "o": ["Have watched", "Watch", "Watching", "Were watching", "Watched"], "l": "E", "a": "Watched", "tr": "посмотрели"}, {"id": 48, "q": "Choose the correct variant: My bag is as heavy _____ yours.", "o": ["More", "Like", "Than", "As", "So"], "l": "D", "a": "As", "tr": "такой же ... как"}, {"id": 49, "q": "Choose the correct word: You play this sport with a ball and a basket.", "o": ["Golf", "Volleyball net", "Athletics", "Cycling", "Basketball"], "l": "E", "a": "Basketball", "tr": "баскетбол"}, {"id": 50, "q": "Choose the correct variant: Please _____ your name here.", "o": ["Write", "Writing", "To write", "Wrote", "Writes"], "l": "A", "a": "Write", "tr": "писать"}, {"id": 51, "q": "Choose the correct variant: My daughter _____ swim very well.", "o": ["Can to", "Cans", "Can", "Is can", "Coulds"], "l": "C", "a": "Can", "tr": "можешь"}, {"id": 52, "q": "Choose the correct word: Before exercise, you should _____ .", "o": ["Give up it", "Turn off", "Take back", "Warm up", "Look after ball"], "l": "D", "a": "Warm up", "tr": "разминаться"}, {"id": 53, "q": "Choose the correct variant: This is _____ restaurant in our town.", "o": ["The popularest", "The most popular", "Most popular than", "Popular", "More popular"], "l": "B", "a": "The most popular", "tr": "самый популярный"}, {"id": 54, "q": "Choose the correct variant: That was _____ journey of my life.", "o": ["Worst than", "Worse", "The baddest", "The worst", "Bad"], "l": "D", "a": "The worst", "tr": "самое худшее"}, {"id": 55, "q": "Choose the correct sentence.", "o": ["They lives near the university.", "They are live near the university.", "They does live near the university.", "They living near the university.", "They live near the university."], "l": "E", "a": "They live near the university.", "tr": "Они живут рядом с университетом."}, {"id": 56, "q": "Choose the correct variant: Please speak _____ because the baby is sleeping.", "o": ["Quieter", "Quietness", "More quiet", "Quietly", "Quiet"], "l": "D", "a": "Quietly", "tr": "тихо"}, {"id": 57, "q": "Choose the correct variant: _____ your father work in a bank?", "o": ["Does", "Do", "Did", "Is", "Has"], "l": "A", "a": "Does", "tr": "делает"}, {"id": 58, "q": "Choose the antonym of the word “quiet”.", "o": ["Generous", "Talkative", "Patient", "Honest", "Kind"], "l": "B", "a": "Talkative", "tr": "разговорчивый"}, {"id": 59, "q": "Choose the correct variant: _____ it was raining, we went for a walk.", "o": ["So", "And so", "But", "Because", "Although"], "l": "E", "a": "Although", "tr": "хотя"}, {"id": 60, "q": "Choose the correct variant: The shops are very busy _____ Christmas.", "o": ["Into", "On", "In", "Since", "At"], "l": "E", "a": "At", "tr": "в (точное время)"}, {"id": 61, "q": "Choose the correct variant: What _____ you _____ when I called?", "o": ["Are / doing", "Were / do", "Did / do", "Was / doing", "Were / doing"], "l": "E", "a": "Were / doing", "tr": "делали"}, {"id": 62, "q": "Choose the correct variant: Has Ali called you _____?", "o": ["Yet", "Last", "Ever since", "Yesterday", "Ago"], "l": "A", "a": "Yet", "tr": "ещё"}, {"id": 63, "q": "Choose the correct sentence.", "o": ["You turn lefts at the traffic lights.", "To turn left at the traffic lights.", "Turn left at the traffic lights.", "Turns left at the traffic lights.", "Turning left at the traffic lights."], "l": "C", "a": "Turn left at the traffic lights.", "tr": "Поверните налево на светофоре."}, {"id": 64, "q": "Choose the correct word: Money returned after you pay too much is _____.", "o": ["receipt place", "credit shop", "cashier room", "price tag person", "change"], "l": "E", "a": "change", "tr": "сдача"}, {"id": 65, "q": "Choose the correct variant: Aida usually _____ to work, but today she _____ the bus.", "o": ["walks / takes", "walks / is taking", "is walking / is taking", "is walking / takes", "walked / took"], "l": "B", "a": "walks / is taking", "tr": "ходит пешком / сегодня едет"}, {"id": 66, "q": "Choose the correct word: You need skis for _____ .", "o": ["Skating board", "Sailing", "Running", "Boxing", "Skiing"], "l": "E", "a": "Skiing", "tr": "катание на лыжах"}, {"id": 67, "q": "Choose the correct variant: I often think _____ my future.", "o": ["to", "on", "about", "for", "at"], "l": "C", "a": "about", "tr": "о, об"}, {"id": 68, "q": "Choose the correct place: You can send a parcel here.", "o": ["Market", "Post office", "Theatre", "University", "Bank"], "l": "B", "a": "Post office", "tr": "почта"}, {"id": 69, "q": "Choose the correct word: A _____ covers the floor of a room.", "o": ["Ceiling", "Shelf", "Pillow", "Carpet", "Curtain"], "l": "D", "a": "Carpet", "tr": "ковёр"}, {"id": 70, "q": "Choose the correct variant: _____ the window, please. It’s cold.", "o": ["Closed", "To close", "Closing", "Close", "Closes"], "l": "D", "a": "Close", "tr": "закройте"}, {"id": 71, "q": "Choose the correct sentence.", "o": ["There have a picture on the wall.", "It is a picture on the wall there.", "There is a picture on the wall.", "There are a picture on the wall.", "Is a picture on the wall."], "l": "C", "a": "There is a picture on the wall.", "tr": "На стене есть картина."}, {"id": 72, "q": "Choose the correct variant: The shoes are _____ the bed.", "o": ["On the middle", "Between of", "Into", "At", "Under"], "l": "E", "a": "Under", "tr": "под"}, {"id": 73, "q": "Choose the correct variant: This test is not _____ difficult as the last one.", "o": ["As", "Most", "Too", "Than", "More"], "l": "A", "a": "As", "tr": "такой же ... как"}, {"id": 74, "q": "Choose the correct word: You can sit comfortably in an _____ .", "o": ["Fridge", "Bath", "Armchair", "Shelf", "Oven"], "l": "C", "a": "Armchair", "tr": "кресло"}, {"id": 75, "q": "Choose the correct variant: What are you thinking _____?", "o": ["With", "At", "To", "About", "For"], "l": "D", "a": "About", "tr": "о, об"}, {"id": 76, "q": "Choose the correct variant: There _____ any chairs in the room.", "o": ["Not", "Wasn’t", "Isn’t", "Aren’t", "Doesn’t"], "l": "D", "a": "Aren’t", "tr": "нет (мн. число)"}, {"id": 77, "q": "Choose the correct variant: My family _____ dinner at seven.", "o": ["does", "takes to", "plays", "makes up", "has"], "l": "E", "a": "has", "tr": "ест (приём пищи)"}, {"id": 78, "q": "Choose the correct word: You can listen to music and news on the _____ .", "o": ["Magazine", "Printer", "Radio", "Screen paper", "Newspaper"], "l": "C", "a": "Radio", "tr": "радио"}, {"id": 79, "q": "Choose the correct phrase: I use a vacuum cleaner to _____ .", "o": ["Wash the dishes", "Make the bed", "Vacuum the floor", "Do the ironing", "Set the table"], "l": "C", "a": "Vacuum the floor", "tr": "пылесосить пол"}, {"id": 80, "q": "Choose the correct variant: We visited _____ British Museum in London.", "o": ["a", "some", "the", "an", "no article"], "l": "C", "a": "the", "tr": "определённый артикль"}, {"id": 81, "q": "Choose the correct word: A person who studies at university is a _____ .", "o": ["Student", "Examiner paper", "Lecturer", "Caretaker", "Head teacher"], "l": "A", "a": "Student", "tr": "студент"}, {"id": 82, "q": "Choose the correct variant: My sister _____ our mother.", "o": ["looks after", "looks for", "looks up", "looks like", "looks at"], "l": "D", "a": "looks like", "tr": "похожа на"}, {"id": 83, "q": "Choose the correct word: It is difficult to see in _____ weather.", "o": ["Clear", "Foggy", "Warm", "Dry", "Sunny"], "l": "B", "a": "Foggy", "tr": "туманный"}, {"id": 84, "q": "Choose the correct sentence.", "o": ["He was reading when the phone rang.", "He was read when the phone rang.", "He is reading when the phone rang.", "He read when the phone was ringing every day.", "He were reading when the phone rang."], "l": "A", "a": "He was reading when the phone rang.", "tr": "Он читал, когда зазвонил телефон."}, {"id": 85, "q": "Choose the sentence with the correct word order.", "o": ["Where does your brother work?", "Does where your brother work?", "Where your brother does work?", "Where works your brother?", "Where do your brother works?"], "l": "A", "a": "Where does your brother work?", "tr": "Где работает твой брат?"}, {"id": 86, "q": "Choose the correct word: You wear this around your neck.", "o": ["Watch", "Ring", "Earring", "Bracelet", "Necklace"], "l": "E", "a": "Necklace", "tr": "ожерелье"}, {"id": 87, "q": "Choose the drink that contains calcium.", "o": ["energy drink", "cola", "lemonade", "black coffee", "milk"], "l": "E", "a": "milk", "tr": "молоко"}, {"id": 88, "q": "Choose the correct variant: She _____ her ankle while she _____ tennis.", "o": ["Was hurting / played", "Hurt / played now", "Was hurt / plays", "Hurts / was playing", "Hurt / was playing"], "l": "E", "a": "Hurt / was playing", "tr": "повредила / играла"}, {"id": 89, "q": "Choose the correct variant: _____ two windows in the bedroom.", "o": ["There is", "They is", "It has", "There are", "There was"], "l": "D", "a": "There are", "tr": "есть (мн. число)"}, {"id": 90, "q": "Choose the correct variant: _____ are you learning English? For my future job.", "o": ["Which", "Why", "Where", "Who", "What"], "l": "B", "a": "Why", "tr": "почему"}, {"id": 91, "q": "Choose the correct variant: They _____ to Astana on Friday.", "o": ["are flying", "fly", "have flown", "flew", "were flying"], "l": "A", "a": "are flying", "tr": "летят"}, {"id": 92, "q": "Choose the correct variant: The children _____ tired after the trip.", "o": ["are", "is", "were", "did", "was"], "l": "C", "a": "were", "tr": "были"}, {"id": 93, "q": "Choose the correct variant: Have you _____ visited London?", "o": ["Already yesterday", "Ever", "Never ago", "Yet", "Last"], "l": "B", "a": "Ever", "tr": "когда-либо"}, {"id": 94, "q": "Choose the correct variant: He ran _____ to catch the bus.", "o": ["quickly", "most quick", "quick", "quicker adjective", "quickness"], "l": "A", "a": "quickly", "tr": "быстро"}, {"id": 95, "q": "Choose the correct variant: He is a _____ driver.", "o": ["Care", "More carefully", "Carefully", "Careful", "Carefulness"], "l": "D", "a": "Careful", "tr": "осторожный"}, {"id": 96, "q": "Choose the correct word: You put the things you want to buy in a _____.", "o": ["credit", "receipt", "price tag", "shopping basket", "wallet"], "l": "D", "a": "shopping basket", "tr": "корзина для покупок"}, {"id": 97, "q": "Choose the correct variant: _____ your teacher speak English?", "o": ["Is", "Did", "Do", "Does", "Has"], "l": "D", "a": "Does", "tr": "делает"}, {"id": 98, "q": "Choose the correct word: A place where you stay on holiday is called _____ .", "o": ["Accommodation", "Sightseeing", "Destination person", "Luggage", "Journey"], "l": "A", "a": "Accommodation", "tr": "жильё"}, {"id": 99, "q": "Choose the correct word: Visiting interesting places in a city is called _____ .", "o": ["Travelling ticket", "Camping bag", "Sunbathing", "Sightseeing", "Boarding"], "l": "D", "a": "Sightseeing", "tr": "осмотр достопримечательностей"}, {"id": 100, "q": "Choose the correct variant: The woman _____ lives next door is a doctor.", "o": ["What", "Where", "When", "Which", "Who"], "l": "E", "a": "Who", "tr": "кто"}, {"id": 101, "q": "Choose the correct variant: A pilot is a person _____ flies planes.", "o": ["whose place", "what", "which", "who", "where"], "l": "D", "a": "who", "tr": "который / кто"}, {"id": 102, "q": "Choose the correct description: He is not fat; he is _____ .", "o": ["Bald", "Slim", "Ugly", "Curly", "Old"], "l": "B", "a": "Slim", "tr": "стройный"}, {"id": 103, "q": "Choose the correct variant: A chef is a person _____ cooks food.", "o": ["Which", "Whose place", "When", "Where", "Who"], "l": "E", "a": "Who", "tr": "кто"}, {"id": 104, "q": "Choose the correct variant: I spoke _____ my manager yesterday.", "o": ["With about", "At", "For", "About of", "To"], "l": "E", "a": "To", "tr": "к"}, {"id": 105, "q": "Choose the correct variant: _____ she working at 6 p.m. yesterday?", "o": ["Were", "Does", "Did", "Is", "Was"], "l": "E", "a": "Was", "tr": "был/была"}, {"id": 106, "q": "Choose the correct variant: _____ did you go after class? To the library.", "o": ["Who", "What", "When", "Where", "Why"], "l": "D", "a": "Where", "tr": "где"}, {"id": 107, "q": "Choose the correct variant: The students _____ a test at the moment.", "o": ["wrote", "is writing", "are writing", "write", "writes"], "l": "C", "a": "are writing", "tr": "пишут"}, {"id": 108, "q": "Choose the correct variant: Mount Everest is _____ mountain in the world.", "o": ["highest", "more high", "the higher", "the highest", "higher"], "l": "D", "a": "the highest", "tr": "самая высокая"}, {"id": 109, "q": "Choose the correct word: You wear these on your hands in winter.", "o": ["Sleeves", "Gloves", "Socks", "Boots", "Tights"], "l": "B", "a": "Gloves", "tr": "перчатки"}, {"id": 110, "q": "Choose the correct variant: _____ they going to cook dinner tonight?", "o": ["Did", "Is", "Are", "Have", "Do"], "l": "C", "a": "Are", "tr": "есть / являются"}, {"id": 111, "q": "Choose the correct sentence.", "o": ["Have you ever ridden a horse?", "Did you ever ridden a horse?", "Have you ridden a horse yesterday?", "Have you ever rode a horse?", "Has you ever ridden a horse?"], "l": "A", "a": "Have you ever ridden a horse?", "tr": "Ты когда-нибудь ездил верхом?"}, {"id": 112, "q": "Choose the correct variant: This is _____ book I have ever read.", "o": ["the most interesting", "the interesting", "most interesting", "interestinger", "more interesting"], "l": "A", "a": "the most interesting", "tr": "самая интересная"}, {"id": 113, "q": "Choose the correct word: Ben never does any work. He is very _____ .", "o": ["Talkative", "Hard-working", "Polite", "Lazy", "Clever"], "l": "D", "a": "Lazy", "tr": "ленивый"}, {"id": 114, "q": "Choose the correct place: You can borrow books here.", "o": ["Station", "Library", "Gallery", "Pharmacy", "Bakery"], "l": "B", "a": "Library", "tr": "библиотека"}, {"id": 115, "q": "Choose the sentence with the correct word order.", "o": ["What they are doing now?", "What are they doing now?", "Are what they doing now?", "What doing are they now?", "What do they doing now?"], "l": "B", "a": "What are they doing now?", "tr": "Что они сейчас делают?"}, {"id": 116, "q": "Choose the correct variant: Please drive _____ than usual.", "o": ["Careful", "More carefully", "Most carefully", "More careful", "Carefuller"], "l": "B", "a": "More carefully", "tr": "более осторожно"}, {"id": 117, "q": "Choose the correct word: A person who lives near you is your _____ .", "o": ["Neighbour", "Relative", "Classmate", "Guest", "Colleague"], "l": "A", "a": "Neighbour", "tr": "сосед"}, {"id": 118, "q": "Choose the correct word: A sudden problem when blood cannot reach the heart is a _____.", "o": ["diabetes", "short-term memory", "headache", "weight problems", "heart attack"], "l": "E", "a": "heart attack", "tr": "сердечный приступ"}, {"id": 119, "q": "Choose the correct word: You wait for a train on the _____.", "o": ["harbour", "platform", "garage", "pavement shop", "runway"], "l": "B", "a": "platform", "tr": "платформа"}, {"id": 120, "q": "Choose the correct word: A strong movement of air is called _____ .", "o": ["Sunshine", "Ice", "Snow", "Wind", "Fog"], "l": "D", "a": "Wind", "tr": "ветер"}, {"id": 121, "q": "Choose the correct variant: We usually _____ breakfast at seven o’clock.", "o": ["had", "are having", "having", "has", "have"], "l": "E", "a": "have", "tr": "завтракаем / едим"}, {"id": 122, "q": "Choose the correct word: A person who writes news stories is a _____ .", "o": ["Journalist", "Driver", "Scientist", "Plumber", "Cashier"], "l": "A", "a": "Journalist", "tr": "журналист"}, {"id": 123, "q": "Choose the correct variant: Are you _____ in modern art?", "o": ["Interest", "Interestingly", "To interest", "Interested", "Interesting"], "l": "D", "a": "Interested", "tr": "заинтересован(а)"}, {"id": 124, "q": "Choose the synonym of the phrase: Do the vacuuming", "o": ["Hoover the floor", "Clear the table", "Lay the table", "Load the dishwasher", "Do the ironing"], "l": "A", "a": "Hoover the floor", "tr": "пылесосить пол"}, {"id": 125, "q": "Choose the correct variant: I looked for my keys, but I couldn’t find them _____.", "o": ["somebody", "anywhere", "nobody", "something", "everybody"], "l": "B", "a": "anywhere", "tr": "где-либо"}, {"id": 126, "q": "Choose the correct variant: I _____ an email at the moment.", "o": ["Am writing", "Wrote", "Writing", "Write", "Is writing"], "l": "A", "a": "Am writing", "tr": "пишу сейчас"}, {"id": 127, "q": "Choose the correct variant: The bus was late, _____ I took a taxi.", "o": ["Although", "If", "But because", "Because", "So"], "l": "E", "a": "So", "tr": "поэтому"}, {"id": 128, "q": "Choose the correct variant: That’s the café _____ we first met.", "o": ["Which person", "Whose", "Where", "Who", "What"], "l": "C", "a": "Where", "tr": "где"}, {"id": 129, "q": "Choose the correct word: A person who always tells the truth is _____.", "o": ["polluted", "modern", "noisy", "honest", "crowded"], "l": "D", "a": "honest", "tr": "честный"}, {"id": 130, "q": "Choose the correct variant: Our exam is _____ Monday morning.", "o": ["at", "by", "from", "on", "in"], "l": "D", "a": "on", "tr": "в (день недели/дату)"}, {"id": 131, "q": "Choose the correct place: You go here to buy medicine.", "o": ["Post office", "Pharmacy", "Cinema", "Museum", "School"], "l": "B", "a": "Pharmacy", "tr": "аптека"}, {"id": 132, "q": "Choose the correct variant: She _____ her work, so she _____ home an hour ago.", "o": ["has finished / went", "has finish / went", "finishes / goes", "has finished / has gone", "finished / has gone"], "l": "A", "a": "has finished / went", "tr": "закончила / пошла"}, {"id": 133, "q": "Choose the correct variant: Who paid _____ the tickets?", "o": ["To", "From", "With", "For", "About"], "l": "D", "a": "For", "tr": "за (билетами)"}, {"id": 134, "q": "Choose the correct word: A figure of a famous person made of stone or metal is a _____.", "o": ["dishwasher", "uniform", "statue", "receipt", "basket"], "l": "C", "a": "statue", "tr": "статуя"}, {"id": 135, "q": "Choose the correct variant: _____ in our class passed the exam.", "o": ["Something", "Everybody", "Anywhere", "Nothing", "Everywhere"], "l": "B", "a": "Everybody", "tr": "все"}, {"id": 136, "q": "Choose the correct variant: The students completed the task _____.", "o": ["carefully", "carefulness", "more careful", "care", "careful"], "l": "A", "a": "carefully", "tr": "внимательно"}, {"id": 137, "q": "Choose the correct variant: He is friendly, _____ he can be very quiet.", "o": ["But", "For", "Although of", "So", "Because"], "l": "A", "a": "But", "tr": "но"}, {"id": 138, "q": "Choose the correct negative imperative.", "o": ["Don’t touch that button.", "No touch that button.", "Doesn’t touch that button.", "Don’t touching that button.", "Not touch that button."], "l": "A", "a": "Don’t touch that button.", "tr": "Не трогай эту кнопку."}, {"id": 139, "q": "Choose the correct variant: I haven’t finished my homework _____ .", "o": ["Ever", "Last night", "Yet", "Ago", "Never"], "l": "C", "a": "Yet", "tr": "ещё"}, {"id": 140, "q": "Choose the correct variant: _____ you ever _____ this book?", "o": ["Have / read", "Did / read", "Have / wrote", "Are / reading", "Has / read"], "l": "A", "a": "Have / read", "tr": "ты читал?"}, {"id": 141, "q": "Choose the correct variant: Today the weather is _____ than yesterday.", "o": ["Badly", "Worst", "Badder", "More bad", "Worse"], "l": "E", "a": "Worse", "tr": "хуже"}, {"id": 142, "q": "Choose the correct variant: _____ any milk in the fridge?", "o": ["Does there", "Has there", "Is there", "There is", "Are there"], "l": "C", "a": "Is there", "tr": "есть ли"}, {"id": 143, "q": "Choose the correct word: David makes me laugh. He’s really __________.", "o": ["Quiet", "Lazy", "Hard-working", "Serious", "Funny"], "l": "E", "a": "Funny", "tr": "смешной"}, {"id": 144, "q": "Choose the correct variant: I don’t have _____ money for a taxi.", "o": ["Few", "A few", "Many", "Enough", "Too many"], "l": "D", "a": "Enough", "tr": "достаточно"}, {"id": 145, "q": "Choose the correct variant: My brother _____ to work by bus every day.", "o": ["Go", "Went", "Is going", "Going", "Goes"], "l": "E", "a": "Goes", "tr": "ездит"}, {"id": 146, "q": "Choose the sentence with the correct word order: wearing are they why tracksuits?", "o": ["Why are wearing they tracksuits?", "Wearing why are they tracksuits?", "They are wearing tracksuits why?", "Why they are wearing tracksuits?", "Why are they wearing tracksuits?"], "l": "E", "a": "Why are they wearing tracksuits?", "tr": "Почему они в спортивных костюмах?"}, {"id": 147, "q": "Choose the correct profession: This person cooks food in a restaurant.", "o": ["Police officer", "Engineer", "Chef", "Shop assistant", "Secretary"], "l": "C", "a": "Chef", "tr": "повар"}, {"id": 148, "q": "Choose the correct variant: We _____ never _____ to Japan.", "o": ["are / going", "did / go", "have / been", "has / been", "have / went"], "l": "C", "a": "have / been", "tr": "бывали"}, {"id": 149, "q": "Choose the sentence in the Present Continuous.", "o": ["We are waiting for the bus.", "We will wait for the bus.", "We wait for the bus every day.", "We have waited for the bus.", "We waited for the bus."], "l": "A", "a": "We are waiting for the bus.", "tr": "Мы ждём автобус."}, {"id": 150, "q": "Choose the correct word: An open area in the centre of a town is a _____.", "o": ["course", "sleeve", "passenger", "square", "diet"], "l": "D", "a": "square", "tr": "площадь"}, {"id": 151, "q": "Choose the correct word: A trip from one place to another is a _____ .", "o": ["Holiday hotel", "Guidebook person", "Resort", "Luggage", "Journey"], "l": "E", "a": "Journey", "tr": "путешествие"}, {"id": 152, "q": "Choose the correct word: He felt _____ after working for twelve hours.", "o": ["Friendly", "Tired", "Exciting", "Interested", "Surprised"], "l": "B", "a": "Tired", "tr": "уставший"}, {"id": 153, "q": "Choose the milk products.", "o": ["tea, coffee, water", "cheese, yoghurt, butter", "apples, pears, oranges", "beef, chicken, fish", "rice, bread, pasta"], "l": "B", "a": "cheese, yoghurt, butter", "tr": "сыр, йогурт, масло"}, {"id": 154, "q": "Choose the correct word: You wear this over your clothes when it rains.", "o": ["Tie", "T-shirt", "Blouse", "Tracksuit", "Raincoat"], "l": "E", "a": "Raincoat", "tr": "дождевик"}, {"id": 155, "q": "Choose the correct profession: This person treats sick people.", "o": ["Mechanic", "Doctor", "Accountant", "Chef", "Architect"], "l": "B", "a": "Doctor", "tr": "врач"}, {"id": 156, "q": "Choose the correct variant: We are waiting _____ the bus.", "o": ["at", "about", "for", "to", "with"], "l": "C", "a": "for", "tr": "за"}, {"id": 157, "q": "Choose the correct variant: This is the best meal I have _____ eaten.", "o": ["Ever", "Yet", "Since yesterday", "Last", "Ago"], "l": "A", "a": "Ever", "tr": "когда-либо"}, {"id": 158, "q": "Choose the correct variant: Please speak _____; the baby is sleeping.", "o": ["more quiet", "quietness", "quiet", "quietly", "quieter"], "l": "D", "a": "quietly", "tr": "тихо"}, {"id": 159, "q": "Choose the correct variant: I _____ at the library yesterday.", "o": ["were", "was", "am", "is", "be"], "l": "B", "a": "was", "tr": "был/была"}, {"id": 160, "q": "Choose the correct variant: My new phone is _____ than my old one.", "o": ["More fast", "Faster", "The faster", "Fast", "Fastest"], "l": "B", "a": "Faster", "tr": "быстрее"}, {"id": 161, "q": "Choose the correct word: You need this document to travel to another country.", "o": ["Timetable", "Menu", "Map key", "Passport", "Receipt"], "l": "D", "a": "Passport", "tr": "паспорт"}, {"id": 162, "q": "Choose the correct variant: We _____ our friends for dinner on Friday.", "o": ["Meet", "Have met", "Met", "Are meeting", "Were meeting"], "l": "D", "a": "Are meeting", "tr": "встречаемся (по плану)"}, {"id": 163, "q": "Choose the correct phrase: You use an iron to _____ .", "o": ["Do the ironing", "Make the cooking", "Clean the shopping", "Set the laundry", "Do the washing up"], "l": "A", "a": "Do the ironing", "tr": "гладить одежду"}, {"id": 164, "q": "Choose the correct variant: I completely agree _____ you.", "o": ["With", "About", "For", "To", "At"], "l": "A", "a": "With", "tr": "с"}, {"id": 165, "q": "Choose the correct word: A person who buys something in a shop is a _____ .", "o": ["Owner", "Manager", "Customer", "Cashier", "Assistant seller"], "l": "C", "a": "Customer", "tr": "покупатель"}, {"id": 166, "q": "Choose the correct word: You wear these on your feet when you do sport.", "o": ["Trainers", "Cap", "Scarf", "Gloves", "Shorts"], "l": "A", "a": "Trainers", "tr": "кроссовки"}, {"id": 167, "q": "Choose the correct word: A person who gives presents to others is _____.", "o": ["lazy", "generous", "selfish", "impatient", "rude"], "l": "B", "a": "generous", "tr": "щедрый"}, {"id": 168, "q": "Choose the correct variant: _____ late for class.", "o": ["Don’t to be", "Aren’t be", "Doesn’t be", "Not be", "Don’t be"], "l": "E", "a": "Don’t be", "tr": "не будь"}, {"id": 169, "q": "Choose the correct word: She is _____ about her exam results.", "o": ["Funny", "Worried", "Generous", "Boring", "Hungry"], "l": "B", "a": "Worried", "tr": "взволнована"}, {"id": 170, "q": "Choose the correct variant: There are too _____ cars in the city centre.", "o": ["Much", "Many", "Any much", "Enough of", "A little"], "l": "B", "a": "Many", "tr": "много (исчисляемые)"}, {"id": 171, "q": "Choose the correct variant: A laptop is a machine _____ can store information.", "o": ["when", "who", "where", "whose person", "which"], "l": "E", "a": "which", "tr": "который (предмет)"}, {"id": 172, "q": "Choose the correct variant: Add _____ salt to the soup, please.", "o": ["Many", "Too few", "A little", "A few", "Several"], "l": "C", "a": "A little", "tr": "немного"}, {"id": 173, "q": "Choose the opposite phrase: Load the dishwasher", "o": ["Wash the floor", "Do the shopping", "Unload the dishwasher", "Lay the table", "Make the bed"], "l": "C", "a": "Unload the dishwasher", "tr": "разгрузить посудомоечную машину"}, {"id": 174, "q": "Choose the unhealthy drink.", "o": ["water", "milk", "unsweetened tea", "a sugary fizzy drink", "fresh juice"], "l": "D", "a": "a sugary fizzy drink", "tr": "сладкая газировка"}, {"id": 175, "q": "Choose the correct word: You wear this around your wrist as decoration.", "o": ["Bracelet", "Earring", "Chain for keys", "Ring", "Necklace"], "l": "A", "a": "Bracelet", "tr": "браслет"}, {"id": 176, "q": "Choose the correct variant: He _____ drive because he hasn’t got a licence.", "o": ["Can’t", "Isn’t can", "Doesn’t can", "Not can", "Can’t to"], "l": "A", "a": "Can’t", "tr": "не может"}, {"id": 177, "q": "Choose the correct word: Today the weather is sunny and hot, so he’s wearing _______.", "o": ["A scarf", "A sweater", "A bag", "A T-shirt", "A coat"], "l": "D", "a": "A T-shirt", "tr": "футболка"}, {"id": 178, "q": "Choose the correct variant: Sarah usually _____ her homework after dinner.", "o": ["Do", "Does", "Doing", "Is doing", "Did"], "l": "B", "a": "Does", "tr": "делает"}, {"id": 179, "q": "Choose the correct word: You wear these on your eyes when it is sunny.", "o": ["gloves", "boots", "earrings", "belt", "sunglasses"], "l": "E", "a": "sunglasses", "tr": "солнцезащитные очки"}, {"id": 180, "q": "Choose the correct question.", "o": ["Who are you waiting for?", "Who do you waiting for?", "Who is you waiting for?", "Who you are waiting for?", "For who are waiting you?"], "l": "A", "a": "Who are you waiting for?", "tr": "Кого ты ждёшь?"}, {"id": 181, "q": "Choose the correct variant: The football match was really _____ .", "o": ["Excite", "Was excite", "Excited", "Exciting", "Excitingly"], "l": "D", "a": "Exciting", "tr": "захватывающий"}, {"id": 182, "q": "Choose the correct variant: Our lesson starts _____ nine o’clock.", "o": ["In", "For", "At", "By the", "On"], "l": "C", "a": "At", "tr": "в (точное время)"}, {"id": 183, "q": "Choose the correct variant: We often _____ football, but today we _____ tennis.", "o": ["are playing / play", "play / are playing", "played / played", "plays / are playing", "play / play"], "l": "B", "a": "play / are playing", "tr": "играем / сейчас играем"}, {"id": 184, "q": "Choose the correct word: My grandfather has a grey _____ and a moustache.", "o": ["Eye", "Height", "Weight", "Face", "Beard"], "l": "E", "a": "Beard", "tr": "борода"}, {"id": 185, "q": "Choose the correct word: We cook food in an _____ .", "o": ["Oven", "Shower", "Mirror", "Carpet", "Cupboard chair"], "l": "A", "a": "Oven", "tr": "духовка"}, {"id": 186, "q": "Choose the correct word: A person who controls a football match is a _____ .", "o": ["Player fan", "Referee", "Coach team", "Spectator", "Winner cup"], "l": "B", "a": "Referee", "tr": "судья"}, {"id": 187, "q": "Choose the correct variant: I _____ go to work yesterday because I was ill.", "o": ["didn’t", "wasn’t", "don’t", "haven’t", "doesn’t"], "l": "A", "a": "didn’t", "tr": "не (прошедшее время)"}, {"id": 188, "q": "Choose the correct phrase: I usually go to work _____ .", "o": ["With bus", "By the foot", "On bus", "At bus", "By bus"], "l": "E", "a": "By bus", "tr": "на автобусе"}, {"id": 189, "q": "Choose the correct word: When water falls from clouds, it is _____ .", "o": ["Freezing hot", "Clouding", "Raining", "Blowing", "Shining"], "l": "C", "a": "Raining", "tr": "идёт дождь"}, {"id": 190, "q": "Choose the correct word: A man with no hair is _____ .", "o": ["Curly", "Bald", "Slim", "Tall", "Blonde"], "l": "B", "a": "Bald", "tr": "лысый"}, {"id": 191, "q": "Choose the correct variant: I _____ this film twice, but I first _____ it last year.", "o": ["saw / have seen", "have seen / saw", "have seen / have seen", "see / saw", "have saw / see"], "l": "B", "a": "have seen / saw", "tr": "смотрел(а) / впервые посмотрел(а)"}, {"id": 192, "q": "Choose the correct variant: The lamp is _____ the table.", "o": ["Above of", "On", "At", "Into", "Between of"], "l": "B", "a": "On", "tr": "по (дням недели)"}, {"id": 193, "q": "Choose the correct variant: I have known her _____ 2019.", "o": ["during", "from", "for", "since", "at"], "l": "D", "a": "since", "tr": "с (момента времени)"}, {"id": 194, "q": "Choose the correct place: You can have a meal and pay for it here.", "o": ["school", "post office", "restaurant", "bookshop", "police station"], "l": "C", "a": "restaurant", "tr": "ресторан"}, {"id": 195, "q": "Choose the correct word: A small plastic card used to pay is a _____.", "o": ["cash desk person", "price shelf", "credit card", "changing room", "shopping basket"], "l": "C", "a": "credit card", "tr": "кредитная карта"}, {"id": 196, "q": "Choose the correct place: You can buy fresh vegetables outdoors here.", "o": ["library", "market", "hospital", "cinema", "mosque"], "l": "B", "a": "market", "tr": "рынок"}, {"id": 197, "q": "Choose the correct variant: The children played _____ in the garden.", "o": ["More happy", "Happily", "Happiness", "Happier", "Happy"], "l": "B", "a": "Happily", "tr": "счастливо"}, {"id": 198, "q": "Choose the correct variant: This is the book _____ I told you about.", "o": ["What place", "Where", "Who", "Which", "When"], "l": "D", "a": "Which", "tr": "которые"}, {"id": 199, "q": "Choose the correct variant: Look! The children _____ in the garden.", "o": ["Are playing", "Play", "Played", "Plays", "Is playing"], "l": "A", "a": "Are playing", "tr": "играют сейчас"}, {"id": 200, "q": "Choose the correct variant: My parents moved here _____ 2015.", "o": ["at", "for", "to", "in", "on"], "l": "D", "a": "in", "tr": "в (год/месяц)"}, {"id": 201, "q": "Choose the correct word: The paper showing what you paid for is a _____ .", "o": ["Change", "Receipt", "Price", "Wallet", "Billboard"], "l": "B", "a": "Receipt", "tr": "чек"}, {"id": 202, "q": "Choose the correct variant: At nine o’clock yesterday I _____ for my exam.", "o": ["Was studying", "Studied", "Am studying", "Were studying", "Study"], "l": "A", "a": "Was studying", "tr": "занимался"}, {"id": 203, "q": "Choose the correct word: Your mother’s sister is your _____ .", "o": ["Cousin", "Niece", "Aunt", "Sister-in-law", "Grandmother"], "l": "C", "a": "Aunt", "tr": "тётя"}, {"id": 204, "q": "Choose the correct sentence.", "o": ["She won’t going to stay at home.", "She isn’t going to stay at home.", "She doesn’t going to stay at home.", "She not going to stay at home.", "She isn’t go to stay at home."], "l": "B", "a": "She isn’t going to stay at home.", "tr": "Она не собирается оставаться дома."}, {"id": 205, "q": "Choose the correct variant: This exercise is _____ than the previous one.", "o": ["the easier", "more easy", "easier", "easiest", "easy"], "l": "C", "a": "easier", "tr": "легче"}, {"id": 206, "q": "Choose the correct word: A person who always tells the truth is _____ .", "o": ["Noisy", "Lazy", "Honest", "Shy", "Mean"], "l": "C", "a": "Honest", "tr": "честный"}, {"id": 207, "q": "Choose the word which is NOT a piece of jewellery.", "o": ["Earring", "Bracelet", "Scarf", "Necklace", "Ring"], "l": "C", "a": "Scarf", "tr": "шарф"}, {"id": 208, "q": "Choose the correct variant: 21 September 2026", "o": ["The twenty-one September two six", "Twenty-one of September, twenty-six hundred", "September the twelve, twenty-six", "The twenty-first of September, twenty twenty-six", "The twenty-first in September two hundred"], "l": "D", "a": "The twenty-first of September, twenty twenty-six", "tr": "двадцать первое сентября две тысячи двадцать шестого года"}, {"id": 209, "q": "Choose the correct variant: _____ is your favourite teacher?", "o": ["Where", "How many", "When", "Who", "Which place"], "l": "D", "a": "Who", "tr": "кто"}, {"id": 210, "q": "Choose the correct variant: I _____ buy a new laptop this month.", "o": ["Am going to", "Was going", "Is going to", "Going to", "Am go to"], "l": "A", "a": "Am going to", "tr": "собираюсь"}, {"id": 211, "q": "Choose the correct variant: We usually _____ the bus to school.", "o": ["play", "do", "put", "take", "make"], "l": "D", "a": "take", "tr": "ехать на / брать"}, {"id": 212, "q": "Choose the correct variant: We made _____ mistakes in the test.", "o": ["Much", "A few", "Little of", "Any", "A little"], "l": "B", "a": "A few", "tr": "несколько"}, {"id": 213, "q": "Choose the correct variant: I was _____ by the news.", "o": ["Surprisingly", "To surprise", "Surprised", "Surprise", "Surprising"], "l": "C", "a": "Surprised", "tr": "удивлён"}, {"id": 214, "q": "Choose the correct sentence.", "o": ["Mount Everest is the highest mountain in the world.", "Mount Everest is higher mountain in the world.", "Mount Everest is the most high mountain in the world.", "Mount Everest is the higher mountain in the world.", "Mount Everest is highest than all mountains."], "l": "A", "a": "Mount Everest is the highest mountain in the world.", "tr": "Эверест — самая высокая гора в мире."}, {"id": 215, "q": "Choose the correct variant: The children _____ at midnight.", "o": ["Was sleeping", "Sleeping", "Are sleeping", "Slept", "Were sleeping"], "l": "E", "a": "Were sleeping", "tr": "спали"}, {"id": 216, "q": "Choose the correct variant: We felt _____ after the long journey.", "o": ["Tire", "Tired", "Tiring", "Tiredly", "To tiring"], "l": "B", "a": "Tired", "tr": "уставший"}, {"id": 217, "q": "Choose the correct variant: A train is usually _____ than a bus.", "o": ["more fast", "the faster", "fast", "fastest", "faster"], "l": "E", "a": "faster", "tr": "быстрее"}, {"id": 218, "q": "Choose the correct variant: This is the shop _____ I bought my coat.", "o": ["when person", "which person", "what", "who", "where"], "l": "E", "a": "where", "tr": "где"}, {"id": 219, "q": "Choose the correct variant: I usually _____ my homework after dinner.", "o": ["do", "put", "take", "make", "get"], "l": "A", "a": "do", "tr": "делать"}, {"id": 220, "q": "Choose the correct variant: He _____ coffee every morning, but now he _____ tea.", "o": ["drinks / drinks", "drank / drank", "drinks / is drinking", "drink / drinking", "is drinking / drinks"], "l": "C", "a": "drinks / is drinking", "tr": "пьёт / сейчас пьёт"}, {"id": 221, "q": "Choose the correct profession: This person shows tourists around a city.", "o": ["customer", "patient", "tour guide", "cashier desk", "passenger"], "l": "C", "a": "tour guide", "tr": "экскурсовод"}, {"id": 222, "q": "Choose the correct place: Planes arrive and leave from here.", "o": ["Square", "Car park", "Bus stop", "Railway bridge", "Airport"], "l": "E", "a": "Airport", "tr": "аэропорт"}, {"id": 223, "q": "Choose the correct variant: My new phone is _____ than my old phone.", "o": ["expensiver", "expensive", "the most expensive", "more expensive", "more expensiver"], "l": "D", "a": "more expensive", "tr": "дороже"}, {"id": 224, "q": "Choose the correct variant: Aigerim speaks English _____ than I do.", "o": ["More fluently", "Fluentlyer", "Fluenter", "More fluent", "Most fluently"], "l": "A", "a": "More fluently", "tr": "более бегло"}, {"id": 225, "q": "Choose the correct variant: We _____ visit Turkistan next summer.", "o": ["Is going to", "Will going to", "Are go to", "Are going to", "Going"], "l": "D", "a": "Are going to", "tr": "собираемся"}, {"id": 226, "q": "Choose the correct variant: The blue jacket is _____ expensive than the black one.", "o": ["As", "Less", "Few", "Least", "Little"], "l": "B", "a": "Less", "tr": "менее"}, {"id": 227, "q": "Choose the correct variant: I don’t work _____ Sundays.", "o": ["For", "On", "In", "At", "From"], "l": "B", "a": "On", "tr": "по (дням недели)"}, {"id": 228, "q": "Choose the correct variant: The film was so _____ that I fell asleep.", "o": ["Bore", "Boringly", "Bored", "Was bored", "Boring"], "l": "E", "a": "Boring", "tr": "скучный"}, {"id": 229, "q": "Choose the correct word: Hair on a man’s chin is a _____.", "o": ["beard", "scarf", "sleeve", "moustache", "bald"], "l": "A", "a": "beard", "tr": "борода"}, {"id": 230, "q": "Choose the correct word: A woman can wear this instead of trousers.", "o": ["Sweater", "Sock", "Suit", "Shirt", "Skirt"], "l": "E", "a": "Skirt", "tr": "юбка"}, {"id": 231, "q": "Choose the correct variant: _____ you help me, please?", "o": ["Can", "Do can", "Can to", "Does", "Are can"], "l": "A", "a": "Can", "tr": "можешь"}, {"id": 232, "q": "Choose the correct variant: This exercise is _____ than the first one.", "o": ["Difficulty", "More difficult", "Most difficult", "As difficult", "Difficulter"], "l": "B", "a": "More difficult", "tr": "сложнее"}, {"id": 233, "q": "Choose the correct phrase: If a shirt is too small, you can _____ it to the shop.", "o": ["Try on", "Sell out", "Look after", "Take back", "Pay for"], "l": "D", "a": "Take back", "tr": "вернуть в магазин"}, {"id": 234, "q": "Choose the correct profession: This person designs buildings.", "o": ["Waiter", "Nurse", "Journalist", "Architect", "Farmer"], "l": "D", "a": "Architect", "tr": "архитектор"}, {"id": 235, "q": "Choose the correct sentence.", "o": ["We are can speak three languages.", "We can speaking three languages.", "We cans speak three languages.", "We can speak three languages.", "We can to speak three languages."], "l": "D", "a": "We can speak three languages.", "tr": "Мы можем говорить на трёх языках."}, {"id": 236, "q": "Choose the correct variant: _____ they at school last Monday?", "o": ["Are", "Did", "Was", "Have", "Were"], "l": "E", "a": "Were", "tr": "были"}, {"id": 237, "q": "Choose the sentence with a future meaning.", "o": ["I met the dentist yesterday.", "I meet the dentist every month.", "I’m meeting the dentist tomorrow.", "I was meeting the dentist.", "I have met the dentist."], "l": "C", "a": "I’m meeting the dentist tomorrow.", "tr": "Завтра я встречаюсь со стоматологом."}, {"id": 238, "q": "Choose the correct variant: They _____ friends during the course.", "o": ["were do", "make do", "made", "did", "done"], "l": "C", "a": "made", "tr": "подружились / завели"}, {"id": 239, "q": "Choose the correct word: You wear this around your neck in cold weather.", "o": ["Belt", "Skirt", "Boot", "Scarf", "Glove"], "l": "D", "a": "Scarf", "tr": "шарф"}, {"id": 240, "q": "Choose the correct variant: _____ a supermarket near my house.", "o": ["They are", "There have", "It is", "There is", "There are"], "l": "D", "a": "There is", "tr": "есть"}, {"id": 241, "q": "Choose the correct profession: This person helps customers and sells things.", "o": ["shop assistant", "pilot", "mechanic", "farmer", "dentist"], "l": "A", "a": "shop assistant", "tr": "продавец-консультант"}, {"id": 242, "q": "Choose the healthy habit.", "o": ["Sleeping three hours", "Drinking enough water", "Never exercising", "Eating only sweets", "Smoking"], "l": "B", "a": "Drinking enough water", "tr": "пить достаточно воды"}, {"id": 243, "q": "Choose the correct variant: Let’s go _____ warm for our holiday.", "o": ["Someone", "Nowhere person", "Somewhere", "Anybody", "Something"], "l": "C", "a": "Somewhere", "tr": "куда-нибудь"}, {"id": 244, "q": "Choose the correct variant: They _____ their grandparents last weekend.", "o": ["visits", "are visiting", "visited", "have visit", "visit"], "l": "C", "a": "visited", "tr": "навестили"}, {"id": 245, "q": "Choose the correct word: A person travelling in a vehicle but not driving is a _____.", "o": ["passenger", "pilot", "cashier", "guidebook", "mechanic"], "l": "A", "a": "passenger", "tr": "пассажир"}, {"id": 246, "q": "Choose the correct variant: Tom _____ TV now.", "o": ["Doesn’t watch", "Aren’t watching", "Isn’t watching", "Didn’t watch", "Not watching"], "l": "C", "a": "Isn’t watching", "tr": "не смотрит сейчас"}, {"id": 247, "q": "Choose the correct variant: We _____ in Almaty since 2020, but we _____ Astana last month.", "o": ["have lived / have visited", "lived / visited", "have lived / visited", "live / visit", "lived / have visited"], "l": "C", "a": "have lived / visited", "tr": "живём / посетили"}, {"id": 248, "q": "Choose the correct word: A place full of people is _____.", "o": ["generous", "empty", "crowded", "quietly", "healthy"], "l": "C", "a": "crowded", "tr": "переполненный"}, {"id": 249, "q": "Choose the correct word: I have nothing to do, so I feel _____ .", "o": ["Excited", "Surprised", "Pleased", "Bored", "Relaxed"], "l": "D", "a": "Bored", "tr": "скучающий"}, {"id": 250, "q": "Choose the correct variant: I didn’t see _____ I knew at the party.", "o": ["Somewhere", "Nothing", "Somebody", "Everybody", "Anybody"], "l": "E", "a": "Anybody", "tr": "кого-либо"}, {"id": 251, "q": "Choose the correct word: A person who travels in a vehicle but does not drive is a _____ .", "o": ["Cyclist", "Passenger", "Mechanic", "Pilot", "Driver"], "l": "B", "a": "Passenger", "tr": "пассажир"}, {"id": 252, "q": "Choose the correct place: You can see old objects here.", "o": ["market", "bakery", "stadium", "pharmacy", "museum"], "l": "E", "a": "museum", "tr": "музей"}, {"id": 253, "q": "Choose the correct variant: She asked the teacher _____ help.", "o": ["for", "at", "about of", "from", "to"], "l": "A", "a": "for", "tr": "за"}, {"id": 254, "q": "Choose the correct answer: Can Amina play the piano?", "o": ["Yes, she is.", "Yes, she cans.", "Yes, she does.", "Yes, she can play.", "Yes, she can."], "l": "E", "a": "Yes, she can.", "tr": "Да, умеет.  (Вариант D тоже грамматически допустим; в ключе выбран краткий ответ E.)"}, {"id": 255, "q": "Choose the correct question.", "o": ["Did you enjoyed the concert?", "You did enjoy the concert?", "Did you enjoy the concert?", "Do you enjoyed the concert?", "Were you enjoy the concert?"], "l": "C", "a": "Did you enjoy the concert?", "tr": "Тебе понравился концерт?"}, {"id": 256, "q": "Choose the correct word: My neighbour is very _____; she always says hello and smiles.", "o": ["Mean", "Unfriendly", "Funny", "Lazy", "Friendly"], "l": "E", "a": "Friendly", "tr": "дружелюбная"}, {"id": 257, "q": "Choose the correct variant: I _____ my dentist tomorrow morning.", "o": ["Was seeing", "Have seen", "Saw", "Am seeing", "See"], "l": "D", "a": "Am seeing", "tr": "встречаюсь (по договорённости)"}, {"id": 258, "q": "Choose the correct variant: We looked everywhere, but we found _____ .", "o": ["Anything", "Somebody", "Nothing", "Everywhere", "Something"], "l": "C", "a": "Nothing", "tr": "ничего"}, {"id": 259, "q": "Choose the correct sentence about a future arrangement.", "o": ["They are have lunch with us tomorrow.", "They are having lunch with us tomorrow.", "They have lunch with us yesterday.", "They having lunch with us tomorrow.", "They is having lunch with us tomorrow."], "l": "B", "a": "They are having lunch with us tomorrow.", "tr": "Завтра они обедают с нами."}, {"id": 260, "q": "Choose the correct variant: Would you like _____ to drink?", "o": ["somebody", "everywhere", "anywhere", "something", "nobody"], "l": "D", "a": "something", "tr": "что-нибудь"}, {"id": 261, "q": "Choose the sentence about a future arrangement.", "o": ["We have had dinner.", "We were having dinner.", "We are having dinner with Ali tonight.", "We had dinner with Ali.", "We have dinner at home every day."], "l": "C", "a": "We are having dinner with Ali tonight.", "tr": "Сегодня вечером мы ужинаем с Али."}, {"id": 262, "q": "Choose the correct variant: We _____ visit Turkistan next month.", "o": ["is going to", "are going to", "going", "will to", "are go to"], "l": "B", "a": "are going to", "tr": "собираемся"}, {"id": 263, "q": "Choose the religious buildings.", "o": ["mosque, church, temple", "hotel, café, station", "museum, market, cinema", "statue, square, bridge", "school, bank, shop"], "l": "A", "a": "mosque, church, temple", "tr": "мечеть, церковь, храм"}, {"id": 264, "q": "Choose the correct variant: What time _____ you _____ tonight?", "o": ["Is / leaving", "Are / leaving", "Do / leave", "Are / leave", "Did / leave"], "l": "B", "a": "Are / leaving", "tr": "уезжаешь / уезжаете"}, {"id": 265, "q": "Choose the correct variant: Our car is parked _____ the house.", "o": ["On front of", "In front", "Between of", "At the front from", "In front of"], "l": "E", "a": "In front of", "tr": "перед"}, {"id": 266, "q": "Choose the correct variant: I found the keys _____ were under the sofa.", "o": ["Who", "Whose", "When", "Where", "Which"], "l": "E", "a": "Which", "tr": "которые"}, {"id": 267, "q": "Choose the correct sentence in the Past Continuous.", "o": ["They were walk home at 8 p.m.", "They were walking home at 8 p.m.", "They walked home now.", "They was walking home at 8 p.m.", "They are walking home yesterday."], "l": "B", "a": "They were walking home at 8 p.m.", "tr": "В 8 вечера они шли домой."}, {"id": 268, "q": "Choose the correct word: We were _____ when our team won.", "o": ["Excited", "Bored", "Tired", "Depressed", "Angry"], "l": "A", "a": "Excited", "tr": "взволнованы"}, {"id": 269, "q": "Choose the correct variant: She is a very _____ singer.", "o": ["Good", "Best", "Betterly", "Goodly", "Well"], "l": "A", "a": "Good", "tr": "хорошая"}, {"id": 270, "q": "Choose the correct variant: She _____ already _____ her homework.", "o": ["is / finishing", "has / finished", "has / finish", "have / finished", "did / finish"], "l": "B", "a": "has / finished", "tr": "уже закончила"}, {"id": 271, "q": "Choose the Past Simple form of the verb: Take", "o": ["Took", "Takes", "Taken", "Taking", "Taked"], "l": "A", "a": "Took", "tr": "взял"}, {"id": 272, "q": "Choose the correct phrase: Before guests arrive, please _____ for dinner.", "o": ["Vacuum the food", "Set the table", "Do the bed", "Wash the carpet", "Iron the plates"], "l": "B", "a": "Set the table", "tr": "накрыть на стол"}, {"id": 273, "q": "Choose the correct question.", "o": ["How often she exercises?", "How often is she exercise?", "How often do she exercise?", "How often does she exercise?", "How does often she exercise?"], "l": "D", "a": "How often does she exercise?", "tr": "Как часто она занимается спортом?"}, {"id": 274, "q": "Choose the correct variant: How _____ time do we have?", "o": ["Several", "Few", "Much", "Many", "A few"], "l": "C", "a": "Much", "tr": "много (неисчисляемое)"}, {"id": 275, "q": "Choose the correct variant: What _____ you _____ now?", "o": ["are / do", "are / doing", "did / do", "is / doing", "do / do"], "l": "B", "a": "are / doing", "tr": "делаешь сейчас"}, {"id": 276, "q": "Choose the correct word: She has long, _____ hair, not straight hair.", "o": ["Overweight", "Tall", "Bald", "Blue", "Curly"], "l": "E", "a": "Curly", "tr": "кудрявые"}, {"id": 277, "q": "Choose the correct variant: My sister _____ English at school.", "o": ["teach", "teaches", "teaching", "is teaching", "taught"], "l": "B", "a": "teaches", "tr": "преподаёт"}, {"id": 278, "q": "Choose the correct variant: The clock is _____ the door.", "o": ["In", "Above", "Between of", "Under of", "At"], "l": "B", "a": "Above", "tr": "над"}, {"id": 279, "q": "Choose the correct variant: I _____ dinner when the lights _____ out.", "o": ["Was cook / go", "Am cooking / went", "Was cooking / went", "Cooked / go", "Cooked / were going"], "l": "C", "a": "Was cooking / went", "tr": "готовил(а) / выключился"}, {"id": 280, "q": "Choose the correct variant: The children are _____ the classroom.", "o": ["in", "on", "at time", "for", "by"], "l": "A", "a": "in", "tr": "в (год/месяц)"}, {"id": 281, "q": "Choose the correct variant: If a shirt is too small, it doesn’t _____.", "o": ["sell", "pay", "cost", "suit colour", "fit"], "l": "E", "a": "fit", "tr": "подходить по размеру"}, {"id": 282, "q": "Choose the correct variant: £2,500", "o": ["Two thousand five hundred pounds", "Two million five pounds", "Twenty-five thousand dollars", "Two hundred fifty pounds", "Two point five pounds"], "l": "A", "a": "Two thousand five hundred pounds", "tr": "две тысячи пятьсот фунтов"}, {"id": 283, "q": "Choose the correct variant: _____ you visit your grandparents last weekend?", "o": ["Do", "Did", "Were", "Does", "Have"], "l": "B", "a": "Did", "tr": "вопрос в Past Simple"}, {"id": 284, "q": "Choose the correct variant: _____ you watch the film last night?", "o": ["Were", "Have", "Does", "Did", "Do"], "l": "D", "a": "Did", "tr": "вопрос в Past Simple"}, {"id": 285, "q": "Choose the correct variant: The pharmacy is _____ the bank and the café.", "o": ["At front", "Between", "Under", "Into", "Above of"], "l": "B", "a": "Between", "tr": "между"}, {"id": 286, "q": "Choose the correct word: Bags and suitcases you take on a trip are your _____ .", "o": ["Tourist", "Luggage", "Ticket", "Accommodation", "Passport control"], "l": "B", "a": "Luggage", "tr": "багаж"}, {"id": 287, "q": "Choose the correct sentence.", "o": ["Although she was tired, but she finished the work.", "Because she was tired, so she finished the work.", "She was tired although, she finished the work.", "Although she was tired, she finished the work.", "Although of tired, she finished the work."], "l": "D", "a": "Although she was tired, she finished the work.", "tr": "Хотя она устала, она закончила работу."}, {"id": 288, "q": "Choose the correct variant: I _____ go to work on Monday because I was ill.", "o": ["Haven’t", "Don’t", "Wasn’t", "Didn’t", "Doesn’t"], "l": "D", "a": "Didn’t", "tr": "не (прошедшее время)"}, {"id": 289, "q": "Choose the correct word: You use a racket in _____ .", "o": ["Boxing", "Football", "Skiing", "Swimming", "Tennis"], "l": "E", "a": "Tennis", "tr": "теннис"}, {"id": 290, "q": "Choose the correct phrase: My father puts the dirty plates into the machine.", "o": ["He uploads the wardrobe.", "He clears the market.", "He loads the dishwasher.", "He lays the museum.", "He does a statue."], "l": "C", "a": "He loads the dishwasher.", "tr": "Он загружает посудомоечную машину."}, {"id": 291, "q": "Choose the correct variant: Please don’t _____ a noise.", "o": ["have", "make", "take", "do", "give"], "l": "B", "a": "make", "tr": "издавать / создавать"}, {"id": 292, "q": "Choose the correct phrase: After dinner, we _____ .", "o": ["Make the washing", "Clean the dinner", "Do the cooking plates", "Wash up the floor", "Do the washing up"], "l": "E", "a": "Do the washing up", "tr": "мыть посуду"}, {"id": 293, "q": "Choose the correct variant: _____ she going to buy a new laptop?", "o": ["Do", "Did", "Does", "Is", "Are"], "l": "D", "a": "Is", "tr": "есть ли / собирается ли"}, {"id": 294, "q": "Choose the correct variant: She sings very _____ .", "o": ["More good", "Best", "Goodly", "Well", "Good"], "l": "D", "a": "Well", "tr": "хорошо"}, {"id": 295, "q": "Choose the Past Simple form of the verb: Buy", "o": ["Buying", "Buys", "Buyed", "Brought", "Bought"], "l": "E", "a": "Bought", "tr": "купил"}, {"id": 296, "q": "Choose the correct variant: 7.4", "o": ["Seven point four", "Seven four", "Seven and four hundred", "Four point seven", "Seventy-four point"], "l": "A", "a": "Seven point four", "tr": "семь целых четыре десятых"}, {"id": 297, "q": "Choose the correct variant: There is _____ at the door. Can you open it?", "o": ["Nobody", "Somebody", "Nothing", "Anybody", "Anywhere"], "l": "B", "a": "Somebody", "tr": "кто-то"}, {"id": 298, "q": "Choose the correct variant: Listen! Somebody _____ at the door.", "o": ["are knocking", "is knocking", "knocked", "knock", "knocks"], "l": "B", "a": "is knocking", "tr": "стучит сейчас"}, {"id": 299, "q": "Choose the opposite of “tall”.", "o": ["Medium", "Young", "Slim", "Thin", "Short"], "l": "E", "a": "Short", "tr": "низкий / невысокий"}, {"id": 300, "q": "Choose the correct variant: She is _____ engineer.", "o": ["the", "some", "no article", "a", "an"], "l": "E", "a": "an", "tr": "артикль перед гласным звуком"}];
+
+    // State
+    let progress = JSON.parse(localStorage.getItem('eng_progress_v1') || '{}'); // id -> 'known' | 'hard'
+    let cardDeck = [...QUESTIONS];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+    let swapSides = false;
+
+    // Quiz state
+    let quizDeck = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizWrong = 0;
+    let quizMistakes = [];
+    let quizAnswered = false;
+    let autoNextTimer = null;
+
+    // List state
+    let hideAnswers = false;
+
+    function saveProgress() {
+      localStorage.setItem('eng_progress_v1', JSON.stringify(progress));
+      updateStats();
+    }
+
+    function updateStats() {
+      const values = Object.values(progress);
+      const known = values.filter(v => v === 'known').length;
+      const hard = values.filter(v => v === 'hard').length;
+      const pct = Math.round((known / QUESTIONS.length) * 100);
+      document.getElementById('statKnown').textContent = known;
+      document.getElementById('statHard').textContent = hard;
+      document.getElementById('statPercent').textContent = pct + '%';
+    }
+
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('eng_theme') === 'dark') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('eng_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (confirm('Сбросить весь прогресс изучения (Изучено / Повторить)?')) {
+        progress = {};
+        saveProgress();
+        renderCard();
+      }
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['cards', 'quiz', 'list'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+        if (target === 'list') renderList();
+      });
+    });
+
+    // Filter helper
+    function filterByRange(rangeVal) {
+      if (rangeVal === 'all') return [...QUESTIONS];
+      if (rangeVal === 'unlearned') return QUESTIONS.filter(q => progress[q.id] !== 'known');
+      if (rangeVal === 'hard') return QUESTIONS.filter(q => progress[q.id] === 'hard');
+      const [start, end] = rangeVal.split('-').map(Number);
+      return QUESTIONS.filter(q => q.id >= start && q.id <= end);
+    }
+
+    // FLASHCARDS LOGIC
+    const flashcardEl = document.getElementById('flashcard');
+
+    function applyCardFilter() {
+      const val = document.getElementById('cardRange').value;
+      const filtered = filterByRange(val);
+      cardDeck = filtered.length ? filtered : [...QUESTIONS];
+      if (filtered.length === 0 && (val === 'unlearned' || val === 'hard')) {
+        alert('В этой категории пока нет карточек! Показаны все вопросы.');
+        document.getElementById('cardRange').value = 'all';
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = cardDeck[currentCardIdx];
+      if (!item) return;
+      const status = progress[item.id];
+      const statusText = status === 'known' ? 'Изучено' : status === 'hard' ? 'Повторить' : 'Новая';
+      const statusClass = status === 'known' ? 'badge known' : status === 'hard' ? 'badge hard' : 'badge';
+
+      document.getElementById('cardCounter').textContent = `Карточка ${currentCardIdx + 1} из ${cardDeck.length} • №${item.id}`;
+      document.getElementById('cardCounterBack').textContent = `Ответ • Вопрос №${item.id}`;
+
+      const b1 = document.getElementById('cardStatusBadge');
+      const b2 = document.getElementById('cardStatusBadgeBack');
+      b1.textContent = statusText;
+      b2.textContent = statusText;
+      b1.className = statusClass;
+      b2.className = statusClass;
+
+      const qFull = item.q + '\n\n' + item.o.map((o, k) => 'ABCDE'[k] + ') ' + o).join('\n');
+      const aFull = item.l + ') ' + item.a + '\n' + item.tr;
+      if (!swapSides) {
+        document.getElementById('cardFrontText').textContent = qFull;
+        document.getElementById('cardBackText').textContent = aFull;
+      } else {
+        document.getElementById('cardFrontText').textContent = aFull;
+        document.getElementById('cardBackText').textContent = qFull;
+      }
+    }
+
+    flashcardEl.addEventListener('click', () => {
+      isFlipped = !isFlipped;
+      flashcardEl.classList.toggle('flipped', isFlipped);
+    });
+
+    function nextCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx + 1) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    function prevCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx - 1 + cardDeck.length) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    document.getElementById('nextCard').addEventListener('click', nextCard);
+    document.getElementById('prevCard').addEventListener('click', prevCard);
+    document.getElementById('cardRange').addEventListener('change', applyCardFilter);
+
+    document.getElementById('shuffleCards').addEventListener('click', () => {
+      for (let i = cardDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('swapSides').addEventListener('click', () => {
+      swapSides = !swapSides;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('jumpBtn').addEventListener('click', () => {
+      const num = parseInt(document.getElementById('jumpInput').value, 10);
+      if (!num || num < 1 || num > 300) return;
+      document.getElementById('cardRange').value = 'all';
+      cardDeck = [...QUESTIONS];
+      const idx = cardDeck.findIndex(q => q.id === num);
+      if (idx !== -1) {
+        currentCardIdx = idx;
+        isFlipped = false;
+        flashcardEl.classList.remove('flipped');
+        renderCard();
+      }
+    });
+
+    document.getElementById('markKnown').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'known';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.getElementById('markHard').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'hard';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-cards').classList.contains('hidden')) return;
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        isFlipped = !isFlipped;
+        flashcardEl.classList.toggle('flipped', isFlipped);
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // QUIZ LOGIC
+    function startQuiz(customList = null) {
+      clearTimeout(autoNextTimer);
+      let pool = customList ? [...customList] : filterByRange(document.getElementById('quizRange').value);
+      if (!pool.length) {
+        alert('В выбранной категории нет вопросов. Выбраны все 300 вопросов.');
+        pool = [...QUESTIONS];
+      }
+      pool.sort(() => Math.random() - 0.5);
+      const countVal = document.getElementById('quizCount').value;
+      if (!customList && countVal !== 'all') {
+        pool = pool.slice(0, parseInt(countVal, 10));
+      }
+      quizDeck = pool;
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizWrong = 0;
+      quizMistakes = [];
+
+      document.getElementById('quizActiveArea').classList.remove('hidden');
+      document.getElementById('quizResultArea').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById('nextQuizBtn').classList.add('hidden');
+      document.getElementById('quizTranslation').classList.add('hidden');
+      const item = quizDeck[quizIdx];
+      document.getElementById('quizProgressText').textContent = `Вопрос ${quizIdx + 1} из ${quizDeck.length} (№${item.id})`;
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('quizProgressFill').style.width = `${(quizIdx / quizDeck.length) * 100}%`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+
+      const options = [...item.o].sort(() => Math.random() - 0.5);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+      options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, optText, item));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedBtn, chosenText, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isRight = chosenText === item.a;
+      const allBtns = document.querySelectorAll('#quizOptions .option-btn');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const text = b.children[1].textContent;
+        if (text === item.a) b.classList.add('correct');
+      });
+
+      if (isRight) {
+        quizCorrect++;
+        if (progress[item.id] !== 'known') {
+          progress[item.id] = 'known';
+          saveProgress();
+        }
+      } else {
+        quizWrong++;
+        selectedBtn.classList.add('wrong');
+        quizMistakes.push({ item, chosenText });
+        progress[item.id] = 'hard';
+        saveProgress();
+      }
+
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+      const tr = document.getElementById('quizTranslation');
+      tr.textContent = 'Перевод: ' + item.a + ' — ' + item.tr;
+      tr.classList.remove('hidden');
+
+      if (isRight && document.getElementById('autoNextToggle').checked) {
+        autoNextTimer = setTimeout(advanceQuiz, 1600);
+      }
+    }
+
+    function advanceQuiz() {
+      clearTimeout(autoNextTimer);
+      quizIdx++;
+      if (quizIdx < quizDeck.length) {
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizProgressFill').style.width = '100%';
+      document.getElementById('quizActiveArea').classList.add('hidden');
+      document.getElementById('quizResultArea').classList.remove('hidden');
+      const pct = Math.round((quizCorrect / quizDeck.length) * 100);
+      document.getElementById('quizSummaryText').textContent =
+        `Вы ответили правильно на ${quizCorrect} из ${quizDeck.length} вопросов (${pct}%). Ошибочные вопросы автоматически добавлены в «На повторение».`;
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      const mistakesBox = document.getElementById('mistakesContainer');
+      mistakesBox.innerHTML = '';
+
+      if (quizMistakes.length > 0) {
+        retryBtn.classList.remove('hidden');
+        mistakesBox.innerHTML = '<h3 style="margin-bottom: 8px;">Разбор ошибок:</h3>';
+        quizMistakes.forEach(m => {
+          const div = document.createElement('div');
+          div.className = 'mistake-item';
+          div.innerHTML = `
+            <div style="font-weight:700; margin-bottom:6px;">№${m.item.id}. ${m.item.q}</div>
+            <div style="color:var(--danger); font-size:0.9rem;">Ваш ответ: ${m.chosenText}</div>
+            <div style="color:var(--success); font-weight:700; font-size:0.92rem; margin-top:4px;">Правильный ответ: ${m.item.l}) ${m.item.a} — ${m.item.tr}</div>
+          `;
+          mistakesBox.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add('hidden');
+        mistakesBox.innerHTML = '<p style="color: var(--success); font-weight: 700;">Идеальный результат — ни одной ошибки!</p>';
+      }
+    }
+
+    document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('restartQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('nextQuizBtn').addEventListener('click', advanceQuiz);
+    document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+      startQuiz(quizMistakes.map(m => m.item));
+    });
+
+    // LIST LOGIC
+    function renderList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(item =>
+        String(item.id) === query ||
+        item.q.toLowerCase().includes(query) ||
+        item.a.toLowerCase().includes(query) ||
+        item.tr.toLowerCase().includes(query) ||
+        item.o.some(o => o.toLowerCase().includes(query))
+      );
+      document.getElementById('listCountInfo').textContent = `Показано: ${filtered.length} из 300`;
+      const container = document.getElementById('questionsListContainer');
+      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+          <div class="list-q"><span style="color:var(--muted)">№${item.id}.</span> ${item.q}\n${item.o.map((o, k) => 'ABCDE'[k] + ') ' + o).join('   ')}</div>
+          <div class="list-a ${hideAnswers ? 'blurred' : ''}" title="Нажмите, чтобы показать">${item.l}) ${item.a} — ${item.tr}</div>
+        `;
+        div.querySelector('.list-a').addEventListener('click', function() {
+          this.classList.remove('blurred');
+        });
+        frag.appendChild(div);
+      });
+      container.appendChild(frag);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    document.getElementById('toggleBlurBtn').addEventListener('click', (e) => {
+      hideAnswers = !hideAnswers;
+      e.target.textContent = hideAnswers ? '👁 Показать все ответы' : '👁 Скрыть ответы (самопроверка)';
+      renderList();
+    });
+
+    // Init
+    updateStats();
+    renderCard();
+    startQuiz();
+  </script>
+</body>
+</html>
