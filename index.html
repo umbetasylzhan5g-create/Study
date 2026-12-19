@@ -1041,7 +1041,10 @@
       const m = document.getElementById('bkModal'), t = document.getElementById('bkText'), msg = document.getElementById('bkMsg');
       document.getElementById('backupBtn').addEventListener('click', () => { t.value = JSON.stringify(progress); msg.textContent = ''; m.classList.remove('hidden'); });
       document.getElementById('bkClose').addEventListener('click', () => m.classList.add('hidden'));
-      document.getElementById('bkCopy').addEventListener('click', () => {
+     <p><a href="english-trainer (1).html">English тренажёр</a></p>
+<p><a href="ВИГП Тренажёр (1).html">ВИИП тренажёр</a></p>
+<p><a href="Римское право Тренажёр.html">Римское право тренажёр</a></p>
+        document.getElementById('bkCopy').addEventListener('click', () => {
         t.select();
         try { navigator.clipboard.writeText(t.value).then(() => msg.textContent = 'Скопировано'); } catch (e) { document.execCommand('copy'); msg.textContent = 'Скопировано'; }
       });
