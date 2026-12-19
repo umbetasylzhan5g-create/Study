@@ -1,0 +1,1058 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>История Казахстана Тренажёр</title>
+<style>
+    .bk-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+    .bk-modal.hidden{display:none}
+    .bk-box{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+    .bk-box textarea{width:100%;height:120px;margin:10px 0;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:12px monospace}
+    .bk-box .row{display:flex;gap:8px;flex-wrap:wrap}
+    </style><style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #161d2e;
+      --muted: #5f6c85;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --border: #dde3f0;
+      --shadow: 0 10px 30px rgba(22, 29, 46, 0.08);
+      --radius: 16px;
+    }
+    body.dark {
+      --bg: #0f1420;
+      --surface: #182032;
+      --surface-2: #212c44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --border: #2a3754;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 5px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .btn-success:hover {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .btn-warning:hover {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    /* Flashcards */
+    .flashcard-scene {
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.known {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge.hard {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .card-content {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 8px;
+      line-height: 1.45;
+    }
+    .card-back .card-content {
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .card-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-arrows, .mark-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid transparent;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+    .option-letter {
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 22px;
+    }
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      background: var(--surface-2);
+    }
+
+    /* All List */
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .list-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .list-a {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .list-a.blurred {
+      filter: blur(6px);
+      cursor: pointer;
+      user-select: none;
+    }
+    .list-a.blurred:hover {
+      filter: blur(0);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .card-content { font-size: 1.08rem; }
+      .card-back .card-content { font-size: 1.15rem; }
+      .card-nav { justify-content: center; }
+    }
+  </style>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>История Казахстана — Подготовка к тесту</h1>
+        <p>Тестовое задание • 300 вопросов, 3 уровня сложности</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Сменить тему">🌓 Тема</button>
+        <button class="icon-btn" id="saveBtn" title="Сохранить прогресс">💾 Сохранить</button>
+        <button class="icon-btn" id="backupBtn" title="Резервная копия">📋 Копия</button>
+        <button class="icon-btn" id="resetProgress" title="Сбросить прогресс">↺ Сброс</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-val" id="statTotal">300</div>
+        <div class="stat-lbl">Всего вопросов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--success)" id="statKnown">0</div>
+        <div class="stat-lbl">Изучено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--warning)" id="statHard">0</div>
+        <div class="stat-lbl">На повторение</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: var(--primary)" id="statPercent">0%</div>
+        <div class="stat-lbl">Прогресс</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="cards">🗂 Карточки</button>
+      <button class="tab-btn" data-tab="quiz">📝 Тест</button>
+      <button class="tab-btn" data-tab="list">📚 Все 300</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section id="tab-cards">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="cardRange">
+            <option value="all">Все вопросы (1–300)</option>
+            <option value="1-100">Лёгкие (1–100)</option>
+            <option value="101-200">Средние (101–200)</option>
+            <option value="201-300">Сложные (201–300)</option>
+            <option value="unlearned">Только неизученные</option>
+            <option value="hard">Только сложные (повторить)</option>
+          </select>
+          <button class="btn" id="shuffleCards">🔀 Перемешать</button>
+          <button class="btn" id="swapSides" title="Поменять вопрос и ответ местами">⇄ Вопрос/Ответ</button>
+        </div>
+        <div class="control-group">
+          <input type="number" id="jumpInput" min="1" max="300" placeholder="№" style="width: 72px;" />
+          <button class="btn" id="jumpBtn">Перейти</button>
+        </div>
+      </div>
+
+      <div class="flashcard-scene">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span id="cardCounter">Карточка 1 из 300 • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadge">Новая</span>
+            </div>
+            <div class="card-content" id="cardFrontText">Загрузка...</div>
+            <div class="card-hint">Нажмите на карточку или Пробел, чтобы перевернуть</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-top">
+              <span id="cardCounterBack">Ответ • Вопрос №1</span>
+              <span class="badge" id="cardStatusBadgeBack">Новая</span>
+            </div>
+            <div class="card-content" id="cardBackText">Загрузка...</div>
+            <div class="card-hint">Отметьте результат ниже или перейдите дальше (← / →)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-nav">
+        <div class="nav-arrows">
+          <button class="btn" id="prevCard">← Назад</button>
+          <button class="btn" id="nextCard">Вперёд →</button>
+        </div>
+        <div class="mark-actions">
+          <button class="btn btn-warning" id="markHard">↻ Повторить</button>
+          <button class="btn btn-success" id="markKnown">✓ Знаю</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="quizRange">
+            <option value="all">Все уровни (1–300)</option>
+            <option value="1-100">Лёгкие (1–100)</option>
+            <option value="101-200">Средние (101–200)</option>
+            <option value="201-300">Сложные (201–300)</option>
+            <option value="hard">Ошибки и сложные</option>
+          </select>
+          <select id="quizCount">
+            <option value="15">15 вопросов</option>
+            <option value="30" selected>30 вопросов</option>
+            <option value="50">50 вопросов</option>
+            <option value="100">100 вопросов</option>
+            <option value="all">Все из блока</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="startQuizBtn">Начать новый тест</button>
+      </div>
+
+      <div id="quizActiveArea" class="quiz-box">
+        <div class="quiz-meta">
+          <span id="quizProgressText">Вопрос 1 из 30</span>
+          <span id="quizScoreText">Верно: 0 | Ошибок: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-question" id="quizQuestionText">Загрузка вопроса...</div>
+        <div class="options-list" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <label style="font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="autoNextToggle" checked /> Автопереход при верном ответе
+          </label>
+          <button class="btn btn-primary hidden" id="nextQuizBtn">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <div id="quizResultArea" class="quiz-box hidden">
+        <h2 style="margin-bottom: 8px;">Тест завершён!</h2>
+        <p id="quizSummaryText" style="font-size: 1.05rem; margin-bottom: 16px;"></p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button class="btn btn-primary" id="restartQuizBtn">Пройти ещё раз</button>
+          <button class="btn btn-warning hidden" id="retryMistakesBtn">Повторить только ошибки</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALL QUESTIONS -->
+    <section id="tab-list" class="hidden">
+      <div class="controls-row">
+        <input type="text" id="searchInput" placeholder="Поиск по слову, термину или номеру..." style="flex: 1; min-width: 220px;" />
+        <button class="btn" id="toggleBlurBtn">👁 Скрыть ответы (самопроверка)</button>
+      </div>
+      <div id="listCountInfo" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">Показано: 300</div>
+      <div id="questionsListContainer"></div>
+    </section>
+  </div>
+
+  <div class="bk-modal hidden" id="bkModal"><div class="bk-box">
+    <b>💾 Резервная копия прогресса</b>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Скопируйте код и сохраните в заметках. Чтобы восстановить — вставьте код сюда и нажмите «Восстановить».</p>
+    <textarea id="bkText"></textarea>
+    <div class="row"><button class="icon-btn" id="bkCopy">Копировать</button><button class="icon-btn" id="bkRestore">Восстановить</button><button class="icon-btn" id="bkClose">Закрыть</button></div>
+    <div id="bkMsg" style="font-size:.85rem;margin-top:8px;color:var(--muted)"></div></div></div>
+  
+
+<script>
+    const STORE_PREFIX = 'kz_progress_v1';
+    const _mem = {};
+    function _idb(mode, fn) {
+      return new Promise((res) => {
+        try {
+          const r = indexedDB.open('trainer_store_kz', 1);
+          r.onupgradeneeded = () => r.result.createObjectStore('kv');
+          r.onerror = () => res(null);
+          r.onsuccess = () => {
+            try {
+              const tx = r.result.transaction('kv', mode);
+              const req = fn(tx.objectStore('kv'));
+              tx.oncomplete = () => res(req && req.result !== undefined ? req.result : null);
+              tx.onerror = () => res(null);
+            } catch (e) { res(null); }
+          };
+        } catch (e) { res(null); }
+      });
+    }
+    const store = {
+      get(k) {
+        try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+        try { const w = JSON.parse(window.name || '{}'); if (w[k] !== undefined) return w[k]; } catch (e) {}
+        return _mem[k] === undefined ? null : _mem[k];
+      },
+      set(k, v) {
+        _mem[k] = v;
+        try { window['local'+'Storage'].setItem(k, v); } catch (e) {}
+        try { const w = JSON.parse(window.name || '{}'); w[k] = v; window.name = JSON.stringify(w); } catch (e) { try { window.name = JSON.stringify({[k]: v}); } catch (e2) {} }
+        _idb('readwrite', st => st.put(v, k));
+        if (k === STORE_PREFIX && window.__cloud) { try { window.__cloud.set({ json: v }).catch(() => {}); } catch (e) {} }
+      }
+    };
+    const QUESTIONS = [{"id": 1, "q": "Из каких периодов состоит каменный век?", "a": "Палеолит, мезолит, неолит", "opts": ["Палеолит, мезолит, неолит", "Эзолит, палезит, протон", "Кайнозой, проэрозой", "Эрозавр", "Протозавр"]}, {"id": 2, "q": "Где были найдены останки андроновской культуры?", "a": "Ачинск", "opts": ["Ачинск", "Словодянск", "Петровск", "Николевск", "Тобольск"]}, {"id": 3, "q": "В каком году государство гуннов было разделено на две части?", "a": "55 г. до н. э.", "opts": ["55 г. до н. э.", "60 г. до н. э.", "50 г. до н. э.", "45 г. до н. э.", "40 г. до н. э."]}, {"id": 4, "q": "Этническое происхождение гуннов?", "a": "тюрки", "opts": ["тюрки", "монголы", "иранцы", "китайцы", "славяне"]}, {"id": 5, "q": "Как назывался верховный правитель гуннов?", "a": "Шаньюй", "opts": ["Шаньюй", "Каган", "Тархан", "Елтебер", "Хан"]}, {"id": 6, "q": "Имя сакской царицы, которая выиграла войну с персами?", "a": "Томирис", "opts": ["Томирис", "Роксана", "Семирамида", "Зарина", "Таис"]}, {"id": 7, "q": "Отважный воин, который привел персидские войска в пустыню, пожертвовав своей жизнью?", "a": "Ширак", "opts": ["Ширак", "Анахарсис", "Саргапис", "Анабазис", "Мардорий"]}, {"id": 8, "q": "В каком кургане был найден «Золотой человек»?", "a": "Иссык", "opts": ["Иссык", "Берел", "Бурындай", "Бесшатыр", "Чиликты"]}, {"id": 9, "q": "Титул правителя Усуней?", "a": "Гуньмо", "opts": ["Гуньмо", "Каган", "Шахиншах", "Султан", "Король"]}, {"id": 10, "q": "Основатель гуннского государства?", "a": "Модэ", "opts": ["Модэ", "Лагин", "Хулугу", "Учжулю", "Хуаньди"]}, {"id": 11, "q": "Как называлась столица уйсуней?", "a": "Чигучен", "opts": ["Чигучен", "Мынбулак", "Тараз", "Суяб", "Испиджаб"]}, {"id": 12, "q": "Назовите выдающегося философа Древней Греции, выходца из саков?", "a": "Анахарсис", "opts": ["Анахарсис", "Шырак", "Спаргапис", "Анабазис", "Фалес"]}, {"id": 13, "q": "Андроновская и Бегазы-Дандыбаевская – это культуры какой эпохи?", "a": "бронзы", "opts": ["бронзы", "железа", "неолита", "мезолита", "энеолита"]}, {"id": 14, "q": "Три основные группы саков, которые упоминаются у персов:", "a": "хаомоварга, парадарайя, тиграхауда", "opts": ["хаомоварга, парадарайя, тиграхауда", "албан, хаомаварга, тиграхауда", "эфталиты, хаомаварга, тиграхауда", "аргиппеи, хаомоварга, парадарайя", "албан, парадарайя, тиграхауда"]}, {"id": 15, "q": "Правитель, который привел гуннов в Казахстан?", "a": "Чжи-чжи", "opts": ["Чжи-чжи", "Шаньюй Модэ", "Бумын", "Мукан", "Сакал"]}, {"id": 16, "q": "Полководец, который возглавлял походы гуннов в странах Европы?", "a": "Атилла", "opts": ["Атилла", "Шаньюй Модэ", "Бумын", "Чжи-чжи", "Сакал каган"]}, {"id": 17, "q": "В какую эпоху появились лук, стрелы и бумеранг?", "a": "в мезолите", "opts": ["в мезолите", "в палеолите", "в неолите", "в бронзовом веке", "в железном веке"]}, {"id": 18, "q": "Персидский царь, который проиграл и был убит в войне против саков?", "a": "Кир", "opts": ["Кир", "Камбис", "Гаумата", "Ксеркс", "Дарий"]}, {"id": 19, "q": "Титул правителя кыпчаков?", "a": "Хан", "opts": ["Хан", "Король", "Князь", "Шад", "Жабгу"]}, {"id": 20, "q": "Основатель государства Караханидов:", "a": "Сатук Богра хан", "opts": ["Сатук Богра хан", "Муса", "Сулейман-Илек", "Хасан Богра хан", "Али Арслан хан"]}, {"id": 21, "q": "Государство, впервые объявившее ислам государственной религией на территории Казахстана?", "a": "Караханиды", "opts": ["Караханиды", "Карлуки", "Тюргеши", "Каракитаи", "Хорезм"]}, {"id": 22, "q": "Место рождения Абу Насыр аль-Фараби?", "a": "город Отрар", "opts": ["город Отрар", "город Сыганак", "город Тараз", "город Баласагун", "город Ясы"]}, {"id": 23, "q": "Правитель города Отрар, уничтоживший монгольский караван в 1218 г.?", "a": "Каиырхан", "opts": ["Каиырхан", "Хасанбек", "Мухаммед", "Ахмет", "Кучлук"]}, {"id": 24, "q": "Где находится мавзолей Джучи?", "a": "в Центральном Казахстане", "opts": ["в Центральном Казахстане", "в Восточном Туркестане", "в Западном Казахстане", "в Джунгарии", "в Монголии"]}, {"id": 25, "q": "Настоящее имя Чингисхана?", "a": "Темучин", "opts": ["Темучин", "Тенгиз", "Танир", "Тениз", "Мухит"]}, {"id": 26, "q": "В каком государстве жили Ю.Баласагун и М. Кашгари?", "a": "государство Караханидов", "opts": ["государство Караханидов", "Огузское государство", "Кимакское государство", "Кипчакское государство", "Государство Кангюев"]}, {"id": 27, "q": "Хронологические рамки Тюркского каганата?", "a": "552-603гг.", "opts": ["552-603гг.", "704-756гг.", "603-704гг.", "756-940гг.", "1128-1213гг."]}, {"id": 28, "q": "Когда и где впервые встречается этноним «Тюрки»?", "a": "542г., в китайской рукописи", "opts": ["542г., в китайской рукописи", "VI в., согдийские книги", "603г., русские летописи", "II в., персидские летники", "375 г., арабские данные"]}, {"id": 29, "q": "Кого в Западно-тюркском каганате называли «кара будун»?", "a": "простых людей", "opts": ["простых людей", "войнов", "аристократов", "торговцев", "ремесленников"]}, {"id": 30, "q": "Годы существования Тюргешского каганата?", "a": "704-756 гг.", "opts": ["704-756 гг.", "703-705 гг.", "704-706 гг.", "706-756 гг.", "707-708 гг."]}, {"id": 31, "q": "Племя, свергнувшее Тюргешский каганат в 756 году и захватившее в нем власть?", "a": "Карлуки", "opts": ["Карлуки", "Кимаки", "Найманы", "Кипчаки", "Огузы"]}, {"id": 32, "q": "О каком казахском хане говорил Ибн Рузбехан, что «Он может собрать до 400 тысяч войска, а его люди – казахи, они переселяются в Дешт - и Кыпчак»?", "a": "Бурундук", "opts": ["Бурундук", "Касым", "Хакназар", "Мамаш", "Тахир"]}, {"id": 33, "q": "Кто был наследником Казахского ханства после Бурундук хана?", "a": "Касым", "opts": ["Касым", "Хакназар", "Тахир", "Буйдаш", "Мамаш"]}, {"id": 34, "q": "Кто взошел на престол Казахского ханства после смерти Шыгай-хана в 1582 году?", "a": "Тауекел", "opts": ["Тауекел", "Абылай", "Тауке", "Хакназар", "Есим"]}, {"id": 35, "q": "После смерти Караханского правителя Сатук Богра-хана , власть перешла в руки его сына:", "a": "Мусы", "opts": ["Мусы", "Шакмалыка", "Алихана", "Бильге Кул Кадыра", "Али Арслана"]}, {"id": 36, "q": "Из какой социальной группы избирали ханов?", "a": "из султанов", "opts": ["из султанов", "из богатых", "из кожа", "из биев", "из батыров"]}, {"id": 37, "q": "Хан Моголистана, отдавший области Шу и Козыбасы, образующие западную границу его государства, и который приветствовал Керея и Жанибека?", "a": "Есен Буга хан", "opts": ["Есен Буга хан", "Ильяс-Ходжа хан", "Кызыр-Ходжа хан", "Тогылык-Темир хан", "Жуныс хан"]}, {"id": 38, "q": "С именами каких ханов связано образование Казахского ханства?", "a": "Керей и Жанибек", "opts": ["Керей и Жанибек", "Мухаммад Шайбани", "Керей и Ахмед хан", "Махмут хан", "Жанибек и Абулхаир"]}, {"id": 39, "q": "Кто из казахских ханов получил прозвище \"Салкам\"?", "a": "Жангир", "opts": ["Жангир", "Абилкайир", "Жантуре", "Барак", "Абылдай"]}, {"id": 40, "q": "Кто стал правителем в Казахском ханстве после Хакназара?", "a": "Шыгай хан", "opts": ["Шыгай хан", "Кенесары хан", "Мурындык хан", "Али султан", "Саид Кул-султан"]}, {"id": 41, "q": "В каком городе находится мавзолей Айша-Биби?", "a": "Тараз", "opts": ["Тараз", "Кулан", "Сыганак", "Отрар", "Жанакент"]}, {"id": 42, "q": "Какое прозвище было дано Сулу кагану в Тюргешском каганате за его храбрость и отвагу?", "a": "бодливый", "opts": ["бодливый", "жесткий", "хитрый", "умный", "непобедимый"]}, {"id": 43, "q": "Кто автор ценного произведения средневековой мусульманской историографии «Тарих-и-Рашиди», повествующей о ранней истории Казахского ханства?", "a": "Мухаммад Хайдар Дулати", "opts": ["Мухаммад Хайдар Дулати", "Неизвестный автор", "Мухаммад Салих", "Ибн Рузбихан", "Мухамед Шайбани хан"]}, {"id": 44, "q": "На какую территорию переселились Жанибек и Керей, когда отделились от Узбекского улуса Абулхаира?", "a": "вдоль реки Шу", "opts": ["вдоль реки Шу", "между Уралом и Тоболом", "на правый берег озера Балхаш", "на северный берег озера Иссык.", "вдоль реки Иртыш"]}, {"id": 45, "q": "Как называется свод законов, систематизированный и дополненный во время правления Тауке хана?", "a": "Жети Жаргы", "opts": ["Жети Жаргы", "Акикат", "Шариат", "Светлый путь", "Яссы"]}, {"id": 46, "q": "Согласно Уставу о сибирских казахах, сколько аулов входило в состав волости?", "a": "10-12 аулов", "opts": ["10-12 аулов", "5-7 аулов", "9-10 аулов", "18-20 аулов", "21-23 аулов"]}, {"id": 47, "q": "Один из джунгарских правителей, проявивший особую жесткость на казахской земле:", "a": "Цеван-Рабдан", "opts": ["Цеван-Рабдан", "Галдан-Серен", "Лама-Доржи", "Башок", "Даваци"]}, {"id": 48, "q": "Кто был ханом Среднего жуза после Абылай хана?", "a": "Уали", "opts": ["Уали", "Абильпайыз", "Бокей", "Абильмамбет", "Барак"]}, {"id": 49, "q": "Столица Казахского ханства при Тауке?", "a": "Туркестан", "opts": ["Туркестан", "Сыганак", "Сарайчик", "Отрар", "Тараз"]}, {"id": 50, "q": "Кто был организатором издания газеты «Қазақ»?", "a": "А. Байтурсынов", "opts": ["А. Байтурсынов", "Ж. Акбаев", "М. Шокай", "М. Бекметов", "С. Садуакасов"]}, {"id": 51, "q": "Когда и в каком городе проходил первый всеказахский съезд?", "a": "в Оренбурге с 21 по 26 июля 1917 года", "opts": ["в Оренбурге с 21 по 26 июля 1917 года", "в Омске с 13 по 18 января 1914 года", "в Перовск с 8 по 13 апреля 1916 года", "в Ташкенте с 17 по 22 февраля 1915 года", "в Акмоле с 21 по 26 июля 1913 года"]}, {"id": 52, "q": "Кто был лидером партии «Алаш»?", "a": "А. Бокейханов", "opts": ["А. Бокейханов", "М. Дулатов", "М. Тынышпаев", "А. Байтурсынов", "М. Шокай"]}, {"id": 53, "q": "Кто автор сборника стихов \" Оян қазақ \"?", "a": "М. Дулатов", "opts": ["М. Дулатов", "М. Тынышпаев", "А. Бокейханов", "А. Байтурсынов", "М. Жумабаев"]}, {"id": 54, "q": "Произведение Ш. Кудайбердинова, связанное с этногенезом казахского народа?", "a": "«Родословная тюрков, киргизов, казахов и ханов»", "opts": ["«Родословная тюрков, киргизов, казахов и ханов»", "«Пропаганда»", "«Калкаман-Мамыр»", "«Есть только три вида жизни»", "«Условия мусульманства»"]}, {"id": 55, "q": "Назовите батыра, участвовавшего в восстании Е. Пугачева, одного из лидеров восстания в Младшем жузе, который происходил из рода Байбакты?", "a": "Сырым Датулы", "opts": ["Сырым Датулы", "Махамбет Утемисулы", "Сарт Едилович", "Исатай Тайманов", "Есет Котибаров"]}, {"id": 56, "q": "При каком хане Букеевская Орда процветала?", "a": "Жангир", "opts": ["Жангир", "Барак", "Бокей", "Абильхайыр", "Едыге"]}, {"id": 57, "q": "Подполковник, командовавший карательной царской армией, сформированной для разгрома крестьянского восстания во главе с Исатай Таймановым?", "a": "Геке", "opts": ["Геке", "Кулагин", "Черняев", "Зеленов", "Бутаков"]}, {"id": 58, "q": "Кто автор сборника \"Маса\", изданного в Оренбурге в 1911 г.?", "a": "А. Байтурсынов", "opts": ["А. Байтурсынов", "Абай", "С. Торайгуров", "М. Дулатов", "С. Донентаев"]}, {"id": 59, "q": "Кто был лидером движения Алаш в 1917 году?", "a": "А. Бокейханов", "opts": ["А. Бокейханов", "М. Тынышбаев", "A.Байтурсынов", "М. Жумабаев", "М. Шокай"]}, {"id": 60, "q": "Один из лидеров восстания 1916 года в Семиреченской области?", "a": "Бекболат Ашекеев", "opts": ["Бекболат Ашекеев", "Аккоз Косанов", "Амангельды Иманов", "Алиби Жангельдин", "Абдигапар хан"]}, {"id": 61, "q": "Один из лидеров восстания 1916 года в Тургайской области?", "a": "Амангельды Иманов", "opts": ["Амангельды Иманов", "Бекболат Ашекеев", "Аккоз Косанов", "Алиби Жангельдин", "Турар Рыскулов"]}, {"id": 62, "q": "Основной источник информации партии Алаш?", "a": "«Казах»", "opts": ["«Казах»", "«Айкап»", "«Сарыарка»", "«Правда»", "«Бирлик»"]}, {"id": 63, "q": "Кто был главой Меркенского восстания 1916 г.?", "a": "Аккоз Косанов", "opts": ["Аккоз Косанов", "Амангелди Иманов", "Сыпатай Алибекович", "Бекболат Ашекеев", "Токаш Бокин"]}, {"id": 64, "q": "Какова основная цель Устава о сибирских киргизах?", "a": "Введение новой административной структуры с упразднением ханской власти в среднем жузе", "opts": ["Введение новой административной структуры с упразднением ханской власти в среднем жузе", "Подавление крестьянского восстания", "Усиление власти ханства", "Влияние на Великий жуз", "Повышение уровня жизни населения"]}, {"id": 65, "q": "Кто является автором Устава о Оренбургских киргизах?", "a": "П. К. Эссен", "opts": ["П. К. Эссен", "М. М. Сперанский", "Г. Батенков", "Игельстром", "Радищев"]}, {"id": 66, "q": "Место, где произошла битва «Место гибели калмыков» в 1726 года:", "a": "В местности Кара сиыр", "opts": ["В местности Кара сиыр", "Долина р. Талас", "Местность Орбулак", "В местности Аныракай", "В окрестности Сырдарьи"]}, {"id": 67, "q": "Сколько земель потерял казахский народ в результате Столыпинской аграрной реформы?", "a": "5 млн десятин", "opts": ["5 млн десятин", "15 млн десятин", "25 млн десятин", "10 млн десятин", "20 млн десятин"]}, {"id": 68, "q": "Какая основная черта политики «военного коммунизма»?", "a": "введен продовольственный налог", "opts": ["введен продовольственный налог", "введена коммунальная служба дорожного движения", "крупная, средняя и мелкая промышленность были переведены в частную собственность", "введена обязанность всеобщего образования", "частная торговля не была запрещена"]}, {"id": 69, "q": "В каком городе Казахстана впервые установилась Советская власть?", "a": "в Перовске", "opts": ["в Перовске", "в Верном", "в Торгае", "в Акмолинске", "в Аулие-Ате"]}, {"id": 70, "q": "Когда была введена ТЭС?", "a": "1921г.", "opts": ["1921г.", "1916г.", "1917г.", "1915г.", "1918 г."]}, {"id": 71, "q": "Кто руководил Казахстаном в период с 1964 по 1986 гг.?", "a": "Д. А. Кунаев", "opts": ["Д. А. Кунаев", "Н. С. Хрущев", "В. Г. Колбин", "Н. Назарбаев", "Л. Брежнев"]}, {"id": 72, "q": "Кто является первым президентом Академии наук Казахской ССР?", "a": "К. И. Сатпаев", "opts": ["К. И. Сатпаев", "М. Ауэзов", "Д. Кунаев", "О. Жандосов", "А. Б. Ералысов"]}, {"id": 73, "q": "Последствия  коллективизации в Казахстане?", "a": "голод среди казахского народа", "opts": ["голод среди казахского народа", "увеличилось поголовье скота", "Казахстан стал страной, занимающейся сельским хозяйством", "увеличились посевные площади", "сельское хозяйство поднялось"]}, {"id": 74, "q": "В битве за какой город, впервые отличился герой Советского Союза Б. Момышулы?", "a": "Москва", "opts": ["Москва", "Брестская крепость", "Ленинград", "Сталинград", "Курск"]}, {"id": 75, "q": "Укажите летчика, которого 2 раза удостоверили званием Героя Советского Союза?", "a": "Т. Бигельдинов", "opts": ["Т. Бигельдинов", "А. Нуркенов", "Т. Токтаров", "Н. Абдиров", "Р. Кошкарбаев"]}, {"id": 76, "q": "Кто является автором трилогии «Кочевники»?", "a": "И. Есенберлин", "opts": ["И. Есенберлин", "М. Ауэзов", "С. Муканов", "Г. Мусрепов", "Г. Мустафин"]}, {"id": 77, "q": "Кто является автором идеи «Малый Октябрь», реализованной в Казахстане?", "a": "Ф. Голощекин", "opts": ["Ф. Голощекин", "В. Радус-Зенкович", "С. Садвакасович", "В. Мирзоян", "О. Исаев"]}, {"id": 78, "q": "Как называется первый звуковой фильм снятый в 1938 году в Казахстане?", "a": "«Амангельды»", "opts": ["«Амангельды»", "«Член власти»", "«Сарыарка»", "«Жизненный путь»", "«Турксиб»"]}, {"id": 79, "q": "Что связано с политикой М. С. Горбачева?", "a": "Перестройка", "opts": ["Перестройка", "«Застой»", "XX съезд КПСС", "Карибский кризис", "Оттепель"]}, {"id": 80, "q": "Что было главной целью партии «Алаш»?", "a": "Создание автономного национального государства", "opts": ["Создание автономного национального государства", "Восхваление Советского правительства", "Отмена двойного правительства", "Установление монархии", "Поддержка Временного правительства"]}, {"id": 81, "q": "Как называется железная дорога, соединившая Сибирь и Среднюю Азию?", "a": "Турксиб", "opts": ["Турксиб", "КВЖД", "Среднеазиатская железная дорога", "Дальневосточная железная дорога", "Сибирская железная дорога"]}, {"id": 82, "q": "Кто автор книги «Аз и Я», изданной в Алматы в 1975 г.?", "a": "О. Сулейменов", "opts": ["О. Сулейменов", "Н. Кухаменов", "А. Бек", "К. Кадырбеков", "И. Есенберлин"]}, {"id": 83, "q": "Казахский воин, поднявший флаг на Рейхстаг:", "a": "Р. Кошкарбаев.", "opts": ["Р. Кошкарбаев.", "М. Габдуллин.", "С. Момышлы.", "К. Кайсенова.", "А. Шарипов."]}, {"id": 84, "q": "Первая столица Казахской АССР?", "a": "Оренбург", "opts": ["Оренбург", "Омск", "Кызылорда", "Алматы", "Семей"]}, {"id": 85, "q": "Город, ставший столицей Казахской АССР в 1925 году после города Оренбурга?", "a": "Акмешит", "opts": ["Акмешит", "Тараз", "Туркестан", "Верный", "Ташкент"]}, {"id": 86, "q": "Какой дивизией командовал генерал-майор И. В. Панфилов?", "a": "316-я стрелковая дивизия", "opts": ["316-я стрелковая дивизия", "7-я гвардейская дивизия", "238-я стрелковая дивизия", "30-я гвардейская дивизия", "1-я гвардейская дивизия"]}, {"id": 87, "q": "Когда была принята декларация о суверенитете Казахстана?", "a": "25 октября 1990 г.", "opts": ["25 октября 1990 г.", "16 декабря 1991г.", "30 августа 1995 г.", "16 октября 1998г.", "1 декабря 1993 г."]}, {"id": 88, "q": "Как называется верхняя палата парламента Республики Казахстан?", "a": "Сенат", "opts": ["Сенат", "Акимат", "Маслихат", "Мажилис", "Народное собрание"]}, {"id": 89, "q": "Статус казахского языка согласно статье 1. Закона о языке?", "a": "Государственный язык", "opts": ["Государственный язык", "Официальный язык", "Международный язык", "Обязательный язык", "Межнациональный язык"]}, {"id": 90, "q": "Какое министерство было создано Указом Президента от 7 мая 1997 года?", "a": "Обороны", "opts": ["Обороны", "Здравоохранения", "Внутренних дел", "Иностранных дел", "Правосудия"]}, {"id": 91, "q": "Как называется движение гуннов в Европу?", "a": "Великое переселение народов", "opts": ["Великое переселение народов", "Великий шёлковый путь", "Этническая консолидация", "Агрессия", "Возрождение"]}, {"id": 92, "q": "Крупный торговый путь в Средние века", "a": "Великий шёлковый путь", "opts": ["Великий шёлковый путь", "Черноморский путь", "Степной путь", "Каспийский путь", "Арабский путь"]}, {"id": 93, "q": "Основатель Золотой Орды", "a": "Батыи", "opts": ["Батыи", "Берке", "Узбек", "Тохтамыш", "Токтай"]}, {"id": 94, "q": "Область образования Казахского ханства", "a": "Шу–Талас", "opts": ["Шу–Талас", "Сырдарья", "Жетысу", "Арка", "Западный Казахстан"]}, {"id": 95, "q": "Основной закон Казахстана", "a": "Конституция", "opts": ["Конституция", "Устав", "Положение", "Кодекс", "Сборник"]}, {"id": 96, "q": "Организация, созданная в 1991 году", "a": "СНГ", "opts": ["СНГ", "ЕС", "НАТО", "АСЕАН", "АТЭС"]}, {"id": 97, "q": "Первое название Астаны", "a": "Акмола", "opts": ["Акмола", "Тараз", "Алматы", "Оренбург", "Семей"]}, {"id": 98, "q": "Космодром а Казахстане", "a": "Байконур", "opts": ["Байконур", "Семей", "Каражал", "Арал", "Жаркент"]}, {"id": 99, "q": "Программа обучения молодёжи", "a": "«Болашак»", "opts": ["«Болашак»", "«Жасыл ел»", "«Казахстан–2030»", "«Новый путь»", "«Искра»"]}, {"id": 100, "q": "Статус казахского языка", "a": "Государственный язык", "opts": ["Государственный язык", "Официальный язык", "Дополнительный", "Региональный", "Исторический"]}, {"id": 101, "q": "Против кого сформировали военно-политический союз канглы и гунны :", "a": "уйсуней", "opts": ["уйсуней", "авар", "китайцев", "эфталитов", "персов"]}, {"id": 102, "q": "Где были написаны записи, свидетельствующие о том, что у саков была письменность:", "a": "в серебряной чаше", "opts": ["в серебряной чаше", "на пергаменте", "на папирусе", "глиняных табличках", "грамоты бреста"]}, {"id": 103, "q": "С кем воевали хунну 30 лет при правлении Моде и его сына Лаошане:", "a": "юэчжи", "opts": ["юэчжи", "дунху", "саками", "уйсунями", "эфталитами"]}, {"id": 104, "q": "В 490 г. до н. э. при битве на Марафоне с кем саки вступили в союз и против кого сражались:", "a": "вступил в союз с греками и воевал против персов;", "opts": ["вступил в союз с греками и воевал против персов;", "вступил в союз с гуннами и воевал против китайцев;", "вступил в союз с китайцами и воевал против персов;", "объединился с персами и боролся против греков;", "объединился с Китаем и воевал против гуннов."]}, {"id": 105, "q": "Стиль в искусстве возникший в ҮІІ в. до н.э.", "a": "«Зверинный стиль»", "opts": ["«Зверинный стиль»", "«Персидский стиль»", "«Китайский стиль»", "«Согдийский стиль»", "«Древнегреческий стиль»"]}, {"id": 106, "q": "Первые жилища древних людей:", "a": "пещеры", "opts": ["пещеры", "лачуги", "чумы", "стоила", "землянки"]}, {"id": 107, "q": "Представитель казахской интеллигенции который сделал вывод от том, что «Гунны являются предками тюрков»", "a": "М. Жумабаев", "opts": ["М. Жумабаев", "М. Козыбаев", "А. Маргулан", "Ш. Уалиханов", "С. Асфендияров"]}, {"id": 108, "q": "Как называют «Китайского человека»?", "a": "синантроп", "opts": ["синантроп", "австралопитек", "кроманьонец", "неандерталец", "питекантроп"]}, {"id": 109, "q": "Регион, где распространена андроновская культура:", "a": "от Урала до гор Тянь-Шаня", "opts": ["от Урала до гор Тянь-Шаня", "от Урала до Волги", "от Урала до Каспия", "Южный Казахстан", "Северный Казахстан"]}, {"id": 110, "q": "Где записано о смерти Кира:", "a": "в трудах Геродота", "opts": ["в трудах Геродота", "в записях Страбона", "в китайских данных", "в записи Бехистуна", "в трудах Птолемея"]}, {"id": 111, "q": "Назовите основное местоположение уйсуней :", "a": "Илийская степь", "opts": ["Илийская степь", "юг Аральского моря", "левый берег реки Иртыш", "побережье Сырдарьи", "северная часть Иртыша"]}, {"id": 112, "q": "В каком регионе Казахстана гунны построили города?", "a": "Талас", "opts": ["Талас", "Сырдарья", "Иле", "Арыс", "Шу"]}, {"id": 113, "q": "Территория где проживали племена кангюев?", "a": "среднее течение Сырдарьи", "opts": ["среднее течение Сырдарьи", "Семиречье", "Территория от Балхаша до Иссык-Куля", "Среднее течение Иртыша", "Сарыарка"]}, {"id": 114, "q": "Как называется  столица государства кангюев, которая упоминается в китайских письменных источниках?", "a": "Битянь", "opts": ["Битянь", "Чигучен", "Суяб", "Турфан", "Отырар"]}, {"id": 115, "q": "Как называется культура, связанная с племенами кангюев?", "a": "Жетыасар", "opts": ["Жетыасар", "Тасмола", "Андронов", "Бегазы-Дандыбай", "Берел"]}, {"id": 116, "q": "Автор труда «Происхождение человека и его естественный отбор».", "a": "Ч. Дарвин", "opts": ["Ч. Дарвин", "П. И. Борисовский", "П. П. Ефименко", "Ф. Энгельс", "К. Маркс"]}, {"id": 117, "q": "Для какой культуры характерны «Курганы с усами»?", "a": "Тасмолинской", "opts": ["Тасмолинской", "Бегазы-Дандыбаевской", "Жетиасарской", "Пазырыкской", "Берельской"]}, {"id": 118, "q": "Расцвет Золотой Орды", "a": "Узбек и Жанибек", "opts": ["Узбек и Жанибек", "Берке и Менгу Темир", "Ерзен и Мубарак", "Тохты хан и Узбек хан", "Бату и Берке"]}, {"id": 119, "q": "Событие 1219г. послужившее поводом для вторжения монгольских войск на территорию Казахстана и Средней Азии:", "a": "Гибель и разорение монгольского торгового каравана в Отраре в 1218г.", "opts": ["Гибель и разорение монгольского торгового каравана в Отраре в 1218г.", "Стремление Чингисхана расширить территорию Монгольского государства", "Восстание на завоеванных землях монголов", "Отказ жителей Мавереннахра добровольно принять монгольскую власть", "Отказ вассалов Чингисхана от участия в военных действиях против местного населения"]}, {"id": 120, "q": "Город, который не сдавался армии Чингисхана в течение 15 дней:", "a": "Ашнас", "opts": ["Ашнас", "Сыганак", "Хорезм", "Узгенч", "Бухара"]}, {"id": 121, "q": "Исторический труд Кадыргали Жалаира:", "a": "«Сборник летописей»", "opts": ["«Сборник летописей»", "«Родословная тюрков»", "«Шынгызнама»", "«Турецкий словарь»", "«История»"]}, {"id": 122, "q": "Предками какого хана являются основали Казахского ханства Керей и Жанибек?", "a": "Урус хана", "opts": ["Урус хана", "Хубилай хана", "Угедей хана", "Чагатай хана", "Толе хана"]}, {"id": 123, "q": "Сколько племен входит в конфедерацию найманов?", "a": "8 племен", "opts": ["8 племен", "12 племен", "6 племен", "9 племен", "11 племен"]}, {"id": 124, "q": "Как назывался в XIII в. крупнейший торговый город на Шелковом пути– Испиджаб?", "a": "Сайрам", "opts": ["Сайрам", "Екиогыз", "Туркестан", "Актобе", "Шаш"]}, {"id": 125, "q": "Какой город Сырдарьи стал столицей государства Абулхаира в 1446 году?", "a": "Сыганак", "opts": ["Сыганак", "Аккорган", "Созак", "Аркук", "Узгент"]}, {"id": 126, "q": "Племя, сыгравшее главную роль в государстве Великих Моголов:", "a": "Дулат", "opts": ["Дулат", "Конырат", "Аргын", "Алшын", "Тама"]}, {"id": 127, "q": "Автор труда «Родословная тюрок»?", "a": "Алимгазы Бахадур", "opts": ["Алимгазы Бахадур", "Бабур", "К. Жалаири", "Рашид ад дин", "Ибн Рузбихан"]}, {"id": 128, "q": "Столица Западно-Тюркского каганата которая находилась в Семиречье:", "a": "Суяб", "opts": ["Суяб", "Кашкар", "Узгенд", "Кулан", "Баласагун"]}, {"id": 129, "q": "При каком хане усилился Тюргешский каганат в 715-738гг.?", "a": "Сулу", "opts": ["Сулу", "Джегуй", "Кулгара", "Мукан", "Учлик"]}, {"id": 130, "q": "Должность правителя огузского государства:", "a": "Жабгу", "opts": ["Жабгу", "Инал", "Хатун", "Каган", "Хан"]}, {"id": 131, "q": "Какой город был столицей огузского государства в Х в.?", "a": "Янгикент", "opts": ["Янгикент", "Отырар", "Сыганак", "Сауран", "Джент"]}, {"id": 132, "q": "Какой город является столицей Золотой Орды?", "a": "Сарай", "opts": ["Сарай", "Баласагун", "Отырар", "Сыганак", "Туркестан"]}, {"id": 133, "q": "Этнополитическим ядром Западнотюркского каганата стали десять племен – «он ок будун»: 5 племен дулу, 5 племен нушиби. Западную и восточную часть какой реки они населяли?", "a": "Шу", "opts": ["Шу", "Сырдария", "Волга", "Талас", "Иле"]}, {"id": 134, "q": "К какому государству относился Юго-Восточный Казахстан в период с середины XIV по начало XV века?", "a": "Моголистан", "opts": ["Моголистан", "Белая Орда", "Китай", "Кочевые узбеки", "Золотая Орда"]}, {"id": 135, "q": "В труде Мухаммеда Хайдара «Он распространил свою власть над Дешт-и- Кыпчаком. Подданых у него более миллиона человек. Про кого сказано, что после Джучи-хана в этом юрте не было хана более могущественного чем он?»", "a": "Касым хан", "opts": ["Касым хан", "Керей хан", "Хакназар хан", "Жанибек хан", "бывший хан"]}, {"id": 136, "q": "Территория Казахского ханства, находящаяся под особым давлением моголских ханов Восточного Туркестана в XVI веке, Джунгарского государства в XVII веке", "a": "Семиречье", "opts": ["Семиречье", "Побережье Аральского моря", "Центральный Казахстан", "Район озера Балхаш", "Побережье Волги"]}, {"id": 137, "q": "Казахский хан, взошедший на престол в 1523-1524 гг., выделяемый своей жесткостью.", "a": "Тахир", "opts": ["Тахир", "Тогым", "Мамаш", "Буйдаш", "Ахмет"]}, {"id": 138, "q": "Хан, который «востановил» Казахское ханство в 50-е годы ХҮІ в.", "a": "Хакназар", "opts": ["Хакназар", "Тахир", "Тауекел", "Тауке", "Шыгай"]}, {"id": 139, "q": "После какого события Бумын стал правителем Тюркского каганата?", "a": "после победы над жужанами", "opts": ["после победы над жужанами", "после победы над Уйгурским каганатом", "после победы над қырғызсейскими киргизами", "после победы над арабами", "после победы над эфталитами"]}, {"id": 140, "q": "Значение слова «Теле».", "a": "тюрк", "opts": ["тюрк", "карлук", "уйгур", "огуз", "кимак"]}, {"id": 141, "q": "Летняя ставка Западно-Тюркского каганата.", "a": "Мынбулак", "opts": ["Мынбулак", "Сыганак", "Суяб", "Кунгит", "Испиджаб"]}, {"id": 142, "q": "Основатель Тюргешского каганата.", "a": "Учлик", "opts": ["Учлик", "Кутшар", "Кулишор", "Жыпыр", "Сулу"]}, {"id": 143, "q": "Самое крупное и сильное племя, которое когда-либо было в составе кимаков.", "a": "кипчаки", "opts": ["кипчаки", "карлуки", "огузы", "найманы", "кереи"]}, {"id": 144, "q": "Хан, избранный главнокомандующим казахскими отрядами в борьбе с джунгарами по решению казахских жузов, собравшихся на горе Ордабасы:", "a": "Абылхайыр", "opts": ["Абылхайыр", "Тауке", "Абылай", "Таеукел", "Семеке"]}, {"id": 145, "q": "Автор первого фундаментального, научно-теоретического труда на казахском языке по изучению казахской литературы.", "a": "А. Байтурсынов", "opts": ["А. Байтурсынов", "М. Ауэзов", "С. Муканов", "Машхур Жусуп Копеев", "Ш. Кудайбердыев"]}, {"id": 146, "q": "Первый инженер-железнодорожник выходец из казахского народа, депутат 2-й Государственной Думы", "a": "М. Тынышпаев", "opts": ["М. Тынышпаев", "М. Жумабаев", "Е. Бекмаханов", "М. Дулатов", "Т. Рыскулов"]}, {"id": 147, "q": "Где произошли основные сражения в Тургайском восстании 1916 года?", "a": "в местностях Куик копа, Догал-Урпек", "opts": ["в местностях Куик копа, Догал-Урпек", "Каркара, близ Лепсы", "Караульный холм, недалеко от Аккума", "в районе озера Туздык и р.Сарысу", "Капал, недалеко от Узынагаша"]}, {"id": 148, "q": "Издатель журнала «Айкап» и его редактор?", "a": "М. Сералин", "opts": ["М. Сералин", "А. Байтурсынов", "А. Бокейханов", "К. Тогысов", "С. Сейфуллин"]}, {"id": 149, "q": "Кто был избран ханом в ходе восстания 1916 года в Торгае:", "a": "А.Жанбосынов", "opts": ["А.Жанбосынов", "Б.Мозаеев", "А.Жангельдин", "А.Иманов", "Т.Бокин"]}, {"id": 150, "q": "Полковник, командовавший царской армией, захватившей Шымкент Мерке, Аулие-ата.", "a": "Черняев", "opts": ["Черняев", "Веревкин", "Мейер", "Перовский", "Сатанов"]}, {"id": 151, "q": "В каком бою Кенесары Касымулы потерпел поражение?", "a": "в местности Майтобе", "opts": ["в местности Майтобе", "возле Токмака", "на берегу Иссыккуля", "в Семиречье", "у реки Или"]}, {"id": 152, "q": "Кто руководил восстанием казахских крестьян в Тургайской, Уральской областях в 60 г. ХІХ в.?", "a": "Сеил Туркибайулы и Беркин Оспанулы", "opts": ["Сеил Туркибайулы и Беркин Оспанулы", "Есет Котибарулы", "Досан Тажиулы и Иса Тленбайулы", "Исатай Тайманулы и Махамбет Утемисулы", "Сырым Датулы"]}, {"id": 153, "q": "Кто возглавил Мангистауское восстание 1870 года?", "a": "Досан Тажиулы и Иса Тленбайулы", "opts": ["Досан Тажиулы и Иса Тленбайулы", "Беркин Оспанулы и Сеил Туркебайулы", "Есет Котибарулы", "Хангельды Арысланулы и Мунайтпасулы", "Сырым Датулы"]}, {"id": 154, "q": "В чем причина поражения казахов в казахско-джунгарской битве при Аягозе в 1718 году?", "a": "Абылхаир и Каип султаны несогласованно вели боевые действия.", "opts": ["Абылхаир и Каип султаны несогласованно вели боевые действия.", "Казахи плохо воевали", "Военное искусство джунгар было очень высоким", "Численность казахов в бою была очень мала", "Непогода"]}, {"id": 155, "q": "Реформатор казахского языка начала ХХ века.", "a": "А. Байтурсынов", "opts": ["А. Байтурсынов", "М. Дулатов", "Ш. Кудайбердиев", "А. Букейханов", "Б. Майлин"]}, {"id": 156, "q": "Автор «Устава о сибирских киргизах»", "a": "М. М. Сперанский", "opts": ["М. М. Сперанский", "Г. С. Батенков", "Игельстром", "Татищев", "Радищев"]}, {"id": 157, "q": "Комиссар Временного комитета по Торгайской области.", "a": "Бокейханов", "opts": ["Бокейханов", "А. Байтурсынов", "К. Тогусов", "Т. Бокин", "Т. Рыскулов"]}, {"id": 158, "q": "Под каким названием в историю вошла петиция, подписанная 16 000 человек, собравшаяся на Кояндинской ярмарке", "a": "Каркаралинская петиция", "opts": ["Каркаралинская петиция", "Турсгайская петиция", "Узынагашская петиция", "Аулиеатинская петиция", "Казалинская петиция"]}, {"id": 159, "q": "Какому событию было посвящено кюй Курмангазы «Кишкентай»?", "a": "восстанию Исатая Тайманулы", "opts": ["восстанию Исатая Тайманулы", "восстанию Сырым Датулы", "к колониальной политике России", "к обычаям и традициям народа", "к Джунгарскому вторжению"]}, {"id": 160, "q": "Представитель казахской интеллигенции, который провел большую часть своей жизни за границей, борясь за освобождение народов Туркестанского региона?", "a": "М. Шокай", "opts": ["М. Шокай", "А.Байтурсынов", "А.Бокейханов", "М.Дулатов", "Ж.Досмухамедов"]}, {"id": 161, "q": "Предполагаемая цель алашской интеллигенции, поддержавшей приход к власти Временного правительства в 1917 году", "a": "получить возможность создать национальную автономию", "opts": ["получить возможность создать национальную автономию", "вход в состав России", "союз с Османской империей", "создание объединенной автономии с башкирами", "провозгласить свою неделимость с Россией"]}, {"id": 162, "q": "С какой целью хан  Младшего жуза в 1730г. отправил послов в Петербург?", "a": "присоединение в состав России", "opts": ["присоединение в состав России", "создание военного союза", "развитие земледелия", "создание торговых связей", "продолжить политику расселения"]}, {"id": 163, "q": "По реформе1867-1868гг.  какие области Казахстана вошли в состав Туркестанского генерал-губернаторства?", "a": "Сырдарья и Жетысу", "opts": ["Сырдарья и Жетысу", "Урал и Торгай", "Акмола и Семей", "Усть-Каменогорск и Семей", "Фергана и Ташкент."]}, {"id": 164, "q": "Назовите нижестоящее судебное звено, созданное в Казахстане в соответствии с «Положением» 1886 года:", "a": "суд биев", "opts": ["суд биев", "императорский суд", "чрезвычайные суды", "суд присяжных", "«Народные суды»"]}, {"id": 165, "q": "В какои период женщина одевала кимешек на голову?", "a": "после рождения ребенка", "opts": ["после рождения ребенка", "на свадьбе", "после замужества", "только в праздничные дни", "темные дни"]}, {"id": 166, "q": "Какой казахский ученый представил свои проекты во время проведения реформ1867-1868 гг.?", "a": "Ш. Валиханов", "opts": ["Ш. Валиханов", "И. Алтынсарин", "М. Каратаев", "М. Бабажанов", "А. Кунанбаев"]}, {"id": 167, "q": "Центр Туркестанского генерал-губернаторства", "a": "Ташкент", "opts": ["Ташкент", "Акмешит", "Аулие-ата", "Верный", "Туркестан"]}, {"id": 168, "q": "Что такое индустриализация?", "a": "оснащение машинной техникой всех отраслей народного хозяйства должно осуществляться с развитием инфраструктуры и появлением индустриального населения", "opts": ["оснащение машинной техникой всех отраслей народного хозяйства должно осуществляться с развитием инфраструктуры и появлением индустриального населения", "процесс развития легкой промышленности", "развитие пищевой промышленности", "партия демократических реформ", "оснащение сельского хозяйства машинной техникой"]}, {"id": 169, "q": "Какая область Казахстана была объявлена в годы Великой Отечественной войны в состоянии войны ?", "a": "Урал", "opts": ["Урал", "Актобе", "Мангистау", "Кызылорда", "Костанай"]}, {"id": 170, "q": "Кто из казахов, первым получил звание народного артиста СССР", "a": "К. Байсеитова", "opts": ["К. Байсеитова", "А.Жубанов", "Б.Ф.Асафьев", "А.Кашаубаев", "А.В. Затаевич"]}, {"id": 171, "q": "Назовите певца, участвовавшего в концертных бригадах, посещавших фронты в годы Великой Отечественной войны:", "a": "Р. Багланова", "opts": ["Р. Багланова", "Б. Тулегенова", "Г. Исмаилова", "Е. Серкебаев", "Е. Мукашева"]}, {"id": 172, "q": "Какой силой обладал Казревком в 1919-1920 годах?", "a": "Военно-гражданской", "opts": ["Военно-гражданской", "Финансовой", "Судебной", "Налоговой", "Никакой"]}, {"id": 173, "q": "Кто находился в  лагере Алжир?", "a": "жены врагов народа", "opts": ["жены врагов народа", "опасные преступники", "беженцы", "политические заключенные", "подростки"]}, {"id": 174, "q": "Регион, где найден Шиликтинский «Золотой человек»", "a": "Восточный Казахстан", "opts": ["Восточный Казахстан", "Жетысу", "Южный Казахстан", "Сырдарья", "Западный Казахстан"]}, {"id": 175, "q": "Регион расположения города Отрар", "a": "По Сырдарье", "opts": ["По Сырдарье", "По Или", "По Иртышу", "По Уралу", "По Шу"]}, {"id": 176, "q": "Название кимаков в персидских источниках", "a": "«Имэк»", "opts": ["«Имэк»", "«Хумар»", "«Кыпчак»", "«Хазар»", "«Сармат»"]}, {"id": 177, "q": "Основное племя Могулистана", "a": "Дулат", "opts": ["Дулат", "Алшын", "Аргын", "Найман", "Керей"]}, {"id": 178, "q": "Российская крепость, построенная на казахской степи", "a": "Оренбург", "opts": ["Оренбург", "Ташкент", "Жаркент", "Шымкент", "Туркестан"]}, {"id": 179, "q": "Крупнейший международный дорожный проект в Казахстане", "a": "«Западная Европа - Западный Китай»", "opts": ["«Западная Европа - Западный Китай»", "«Шёлковый путь - Север»", "«Байкальский путь»", "«Евразийский путь»", "«Арктика - Азия»"]}, {"id": 180, "q": "Одна из основателей казахского оперного искусства", "a": "Куляш Байсеитова", "opts": ["Куляш Байсеитова", "Дина Нурпеисова", "А. Кастеев", "С. Сейфуллин", "Ы. Алтынсарин"]}, {"id": 181, "q": "Девушка герой казахского народа", "a": "Маншук", "opts": ["Маншук", "Дина", "Ажар", "Сара", "Камар"]}, {"id": 182, "q": "1970-1980-е годы ХХ века какая отрасль производства в Казахстане была на первом месте по экспортеу?", "a": "сырье", "opts": ["сырье", "еда", "транспорт", "машиностроение", "мясо -молочные продукты"]}, {"id": 183, "q": "Назовите наиболее опасные явления в политике освоения целинных земель.", "a": "Языковая и демографическая ситуация претерпела изменения", "opts": ["Языковая и демографическая ситуация претерпела изменения", "Казахстан стал зерновой зоной", "Новые населенне пункты увеличились", "Казахстан стал многонациональной республикой", "Повлиял на развитие других отраслей экономики"]}, {"id": 184, "q": "Высшее учебное заведение, открывшееся в Алматы в 1931 году?", "a": "Педагогический институт", "opts": ["Педагогический институт", "Медицинский институт", "Сельскохозяйственный институт", "Зоотехнический ветеринарный институт", "Горный институт"]}, {"id": 185, "q": "Город, где расположен Монумент Независимости", "a": "Алматы", "opts": ["Алматы", "Астана", "Шымкент", "Караганда", "Усть-Каменогорск"]}, {"id": 186, "q": "В битве за какой город К.Сыпатаев показал свою храбрость?", "a": "Сталинград", "opts": ["Сталинград", "Курск", "Ленинград", "Москва", "Берлин"]}, {"id": 187, "q": "Труд какого писателя стал известен во всем мире и был переведен на 30 языков?", "a": "М. Ауэзов «Путь Абая»", "opts": ["М. Ауэзов «Путь Абая»", "И. Есенберлин «Кочевники»", "С. Сейфуллин «Тернистый путь»", "Г. Мусрепов «Улпан»", "О. Сулейменов «Аз и Я»"]}, {"id": 188, "q": "Как называется нижняя палата парламента Республики Казахстан?", "a": "Мажилис", "opts": ["Мажилис", "Сенат", "Ассамблея народов Казахстана", "Учредительное собрание", "Маслихат"]}, {"id": 189, "q": "Кто осуществляет исполнительную власть в соответствии с Конституцией Республики Казахстан?", "a": "Правительство", "opts": ["Правительство", "Верховный суд", "Народ", "Мажилис", "Коституционный суд"]}, {"id": 190, "q": "Кто предложил создать Евразийский союз?", "a": "Н. Назарбаев", "opts": ["Н. Назарбаев", "Б.Ельцин", "А. Акаев", "М. Саакашвили", "Э. Шеварнадзе"]}, {"id": 191, "q": "Кто является главным источником государственной власти по Конституции Республики Казахстан?", "a": "народ", "opts": ["народ", "президент", "парламент", "мажилис", "сенат"]}, {"id": 192, "q": "На сколько лет избирается президент Республики Казахстан?", "a": "7 лет", "opts": ["7 лет", "6 лет", "5 лет", "8 лет", "10 лет"]}, {"id": 193, "q": "Когда Казахская ССР была переименована в Республику Казахстан", "a": "10 декабря 1991 г.", "opts": ["10 декабря 1991 г.", "7 ноября 1990 г.", "16 декабря 1991 г.", "1 декабря 1990 г.", "4 декабря 1990 г."]}, {"id": 194, "q": "В каком городе прошел первый курултай казахов мира?", "a": "в Алматы", "opts": ["в Алматы", "в Астане", "в Костанае", "в Талдыкоргане", "в Семее"]}, {"id": 195, "q": "По какому вопросу народ Казахстана участвовал в голосовании на республиканском референдуме 6 октября 2024 года", "a": "Строительство атомной электростанции в Казахстане", "opts": ["Строительство атомной электростанции в Казахстане", "Переизбрание Президента Республики Казахстан", "Переименование города Астаны", "Принятие новой Конституции Республики Казахстан", "Определение внешнеполитического курса Республики Казахстан"]}, {"id": 196, "q": "Страна, арендующая космодром Байконур", "a": "Россия", "opts": ["Россия", "Китай", "США", "Индия", "Франция"]}, {"id": 197, "q": "Государство, которое первым вручило доверительную грамоту в истории дипломатии независимого Казахстана?", "a": "Турция", "opts": ["Турция", "Германия", "Кыргызстан", "Узбекистан", "Азербайджан"]}, {"id": 198, "q": "В 2000году в Казахстане отметили:", "a": "1500-летие Туркестана", "opts": ["1500-летие Туркестана", "17-летие Конституции РК", "550-летие Казахского ханства", "190-летие Ш. Валиханова", "16-летие Ассамблеи народа Казахстана"]}, {"id": 199, "q": "Из скольки этапов состоит приватизация государственной собственности РК, начавшаяся с 1991 года?", "a": "из трех этапов", "opts": ["из трех этапов", "из одного этапа", "из двух этапов", "из четыре этапов", "из пяти этапов"]}, {"id": 200, "q": "9 июня 2019 года Токаев Касым-Жомарт Кемелевич", "a": "избран Президентом Республики Казахстан", "opts": ["избран Президентом Республики Казахстан", "переизбран президентом Республики Казахстан", "был председателем Ассамблеи народа Казахстана", "был председателем Совета Безопасности Республики Казахстан", "был председателем Сената Парламента Республики Казахстан"]}, {"id": 201, "q": "В нижнем палеолите человек что бы разбить камень, использовал другой камень и ударял  их друг друга. Как называлась такая техника?", "a": "Техника оббивки или галечная культура", "opts": ["Техника оббивки или галечная культура", "Коренная каменная культура", "Большая каменная культура", "Техника ретуши", "Малая каменная культура"]}, {"id": 202, "q": "Что изучает наука Археология?", "a": "Изучает прошлое человечества по вещественным источникам", "opts": ["Изучает прошлое человечества по вещественным источникам", "Изучает языки народов", "Изучает прошлое общество по письменным данным", "Изучает обычаи народов", "Религиозные верования народов"]}, {"id": 203, "q": "К какой эпохе относится стоянка Танирказгана?", "a": "Древний палеолит", "opts": ["Древний палеолит", "Поздний палеолит", "Средний палеолит", "Бронза", "Железо"]}, {"id": 204, "q": "Как называется короткий меч саков?", "a": "акинак", "opts": ["акинак", "чекан", "секира", "палаш", "булав"]}, {"id": 205, "q": "Одно из самых древних названий реки Сырдарья?", "a": "Яксарт", "opts": ["Яксарт", "Зераушан", "Теужан", "Мургаб", "Кашкадария"]}, {"id": 206, "q": "Где раньше проживали уйсуни?", "a": "в Западной Монголии", "opts": ["в Западной Монголии", "на Алтае", "в Тарбагатае", "в Мавераннахре", "в Парфии"]}, {"id": 207, "q": "Какие племена населяли поселения Тугускен, Уйгарак, построенные в ҮІІІ-Үвв. до н. э.", "a": "Массагеты", "opts": ["Массагеты", "Аланы", "Аримаспы", "Сарматы", "Аргиппеи"]}, {"id": 208, "q": "Какой мир отражается в мировоззрении саков?", "a": "Подземлей-над землей-небесный мир", "opts": ["Подземлей-над землей-небесный мир", "Ад-чистота-рай", "Поверхность Земли-небесный мир", "Светло-темно", "Несколько познавательных миров"]}, {"id": 209, "q": "С каким государством уйсуне заключили дипломатические-родственные отношения", "a": "Китай", "opts": ["Китай", "Мидия", "Рим", "Византия", "Парфия"]}, {"id": 210, "q": "В какую эпоху возникло искусство", "a": "В позднем палеолите", "opts": ["В позднем палеолите", "В среднем палеолите", "В раннем палеолите", "В мезолите", "В неолите"]}, {"id": 211, "q": "В каком регионе Казахстана было обнаружено поселение Бегазы", "a": "Центральный Казахстан", "opts": ["Центральный Казахстан", "Южный Казахстан", "Сырдария", "Семиречье", "Север"]}, {"id": 212, "q": "Керамическая посуда была необычной, тонкой, продолговатой формы, с тонким горлышком, с конусообразным дном снаружи сосуда с узором, уложенным гребенчатой формой, с использованием геометрических элементов, расположенных в Тургайской низменности, не встречающейся в других местах на территории Казахстана", "a": "Маханджарская культура", "opts": ["Маханджарская культура", "Культура песчаных озер", "Олдувайская культура", "Культура Шардара", "Костная культура"]}, {"id": 213, "q": "В какой части Казахстана впервые обнаружены стоянки периода палеолита?", "a": "С территории хребта Каратау", "opts": ["С территории хребта Каратау", "Из бассейна реки Иртыш", "Из Центрального Казахстана", "Из бассейна реки Сырдарья", "Приаралья"]}, {"id": 214, "q": "На каком этапе сформировалось производящее хозяйство?", "a": "Неолит", "opts": ["Неолит", "Мезолит", "Палеолит", "бронза", "Энеолит"]}, {"id": 215, "q": "Как называли саков древнегреческие авторы?", "a": "Азиатские скифы", "opts": ["Азиатские скифы", "Номады", "Туры", "Саки", "Воинственные мужчины"]}, {"id": 216, "q": "Земли которые принадлежали Джучи страшному сыну Чингизхана", "a": "от реки Иртыш до земель Западной Европы", "opts": ["от реки Иртыш до земель Западной Европы", "район Жетысу и Амударья, Восточный Туркестан", "земли Алтая, Тарбагатая, Западной Монголии", "сама Монголия", "Жетысу и Восточный Туркестан"]}, {"id": 217, "q": "Согласно монгольским легендам, Темучин родился в семье Есугей батыра из племени кият-боржыги. Из какого рода была его мать?", "a": "Конырат", "opts": ["Конырат", "Барлас", "Керей", "Мангыт", "Жалаиыр"]}, {"id": 218, "q": "В чьих источниках говорится о том, что в Огузском государстве было 24 племени, что они были разделены на бузуков и учуков?", "a": "М.Кашгари", "opts": ["М.Кашгари", "Ж.Баласагунни", "М.Х.Дулати", "К.Жалаири", "Абилгазы Бахадур"]}, {"id": 219, "q": "В каком веке кимаки мигрировали с севера Алтая до побережья Иртыша?", "a": "в середине VII века", "opts": ["в середине VII века", "в начале VII века", "во в.п. ҮІІІв.", "в начале IX в.", "в конце Х в."]}, {"id": 220, "q": "До каких территории дошли пастбища племен теле на юге в V в.?", "a": "Верховья Амударьи", "opts": ["Верховья Амударьи", "Среднее течение Сырдарьи", "Вдоль реки Шу", "Вдоль Иссыккуля", "Нижнее течение реки Или"]}, {"id": 221, "q": "Главной целью тюрков в завоевании Средней Азии было завоевание сильного государства, простирающегося от Каспийского моря до Северной Индии и Восточного Туркестана. Чьи это были территории?", "a": "эфталитов", "opts": ["эфталитов", "согдийцев", "хазаров", "киданей", "иранцев"]}, {"id": 222, "q": "Образцы фольклора кипчакского языка сохранились в:", "a": "«Кодекс куманикус»", "opts": ["«Кодекс куманикус»", "«Кутадгу билик»", "Диван-и хикмет»", "«Дивани лугат ат-тюрк»", "«Хусрау и Ширин»"]}, {"id": 223, "q": "Регион, в котором образовалось государство Каракитай:", "a": "Семиречье", "opts": ["Семиречье", "В долине Сырдарьи", "Монголия", "Восточный Туркестан", "Мангистау"]}, {"id": 224, "q": "Глубоко содержательный научный труд, имевший место в общественном сознании тюркоязычных народов до XI века", "a": "Жусуп Баласагун «Кутадгу билик»", "opts": ["Жусуп Баласагун «Кутадгу билик»", "«Хусрау и Ширин» Кутбы.", "«Дивани лугат ат-Тюрк» М. Кашгари", "«Диван-и хикмет» Ходжи Ахмета Яссауи", "«Кодекс куманикус»"]}, {"id": 225, "q": "Династия, пришедшая к власти в Восточном Дешт-Кипчаке в 1428 году", "a": "Династия Шайбанидов", "opts": ["Династия Шайбанидов", "Династия   Орда Ежена", "Династия Тимура", "Династия Сасы Бука", "Династия Аштарханидов"]}, {"id": 226, "q": "Внешний фактор, ускоривший распад Золотой Орды:", "a": "нашествия Тимура", "opts": ["нашествия Тимура", "нашествия князей Руси", "непрерывные атаки правителей Великих Моголов", "угроза ойратов", "угроза из Китая"]}, {"id": 227, "q": "С кем тюрки объединились против эфталитов в 561-563гг.?", "a": "с Ираном", "opts": ["с Ираном", "с Урарту", "с Византией", "с Китаем", "с Римом"]}, {"id": 228, "q": "Кто выполнял судебные функции в Западно-тюркском каганате?", "a": "Буйруки, тарханы", "opts": ["Буйруки, тарханы", "Бии и вельможи", "Каган и эльтебери", "Шад", "Джабгу"]}, {"id": 229, "q": "Какой город Тюркешского каганата был крупным торговым центром?", "a": "Тараз", "opts": ["Тараз", "Отырар", "Туркестан", "Суяб", "Яссы"]}, {"id": 230, "q": "Три крупных племени, вошедших в объединение карлуков в середине VIII в.:", "a": "булак, чигиль и ташлык", "opts": ["булак, чигиль и ташлык", "бузык, училик, игдыр", "карлук, огуз, тюркеш", "елбор, тохсаба, печенег", "Сахо, Дубо, Тонго"]}, {"id": 231, "q": "По словам арабского географа Ибн Хаукала «...потребовалось 30 дней, чтобы пересечь их земли с запада на восток». Чьи это были земли?", "a": "Карлуки", "opts": ["Карлуки", "Тюркеши", "Кипчаки", "Огузов", "Кимаки"]}, {"id": 232, "q": "Из каких частей состоял средневековый город", "a": "Цитадель, шахристан и рабад", "opts": ["Цитадель, шахристан и рабад", "Цитадель и замок", "Замок и торговый город", "Цитадель и торговый город", "Цитадель, рабад, крепость"]}, {"id": 233, "q": "Часть города, где жили мелкие торговцы, ремесленники и бедная группа населения", "a": "Рабад", "opts": ["Рабад", "Шахристан", "Замок", "Торговый город", "Цитадель"]}, {"id": 234, "q": "Зарождающееся государство в середине X века в Восточном Туркестане и Семиречье.", "a": "Государство Караханидов", "opts": ["Государство Караханидов", "Огузское государство", "Государство Кимаков", "Кипчакское государство", "Карлукское государство"]}, {"id": 235, "q": "Как назывался крупнейший торговый город на Шелковом пути XIII в. – Испиджаб?", "a": "Сайрам", "opts": ["Сайрам", "Егиогыз", "Туркестан", "Актобе", "Шаш"]}, {"id": 236, "q": "В какую часть Казахстана первым вторгся Чингисхан?", "a": "Семиречье", "opts": ["Семиречье", "Северо-Восточный Казахстан", "Западный Казахстан", "Центральный Казахстан", "Мангистау"]}, {"id": 237, "q": "После смерти Бумына на трон взошел его младший брат:", "a": "Кара Еске", "opts": ["Кара Еске", "Мукан", "Истеми", "Адо", "Таспар"]}, {"id": 238, "q": "В результате затяжной борьбы казахских ханов против династии Шайбанидов, Мухаммад Шайбани-хан был вынужден покинуть Восточный Дешт-Кыпчак в 1500 году, сопровождая кочевых узбеков под своим командованием направился?", "a": "в Маверанахр", "opts": ["в Маверанахр", "на Алтай", "Кашгар", "в Восточный Туркестан", "в Южную Сибирь"]}, {"id": 239, "q": "При каком кагане Тюркский каганат имел политическое господство в Средней Азии?", "a": "Мукан Кагане", "opts": ["Мукан Кагане", "Бумын Кагане", "Истеми Кагане", "Турксанфа Кагане", "Жегуй Кагане"]}, {"id": 240, "q": "При каком правителе произошло окончательное деление Караханского государства на два самостоятельных каганата - Восточный и Западный каганаты?", "a": "Ибрагим ибн Насир", "opts": ["Ибрагим ибн Насир", "Муса Каган", "Арслан хан", "Соломон", "Кадыр хан"]}, {"id": 241, "q": "Во второй четверти XVI в. Казахское ханство вступило в союз с киргизами, борьбу с Моголами и ойратами, а также вступило в сложные отношения с ногайцами, башкирами и татарами. Кто руководил этой борьбой?", "a": "Хакназар хан", "opts": ["Хакназар хан", "Мамаш хан", "Керей хан", "Жанибек хан", "Касым хан"]}, {"id": 242, "q": "Западно-тюркский каганат правили аристократы из какого племени тюрков?", "a": "из племени Ашина", "opts": ["из племени Ашина", "из племени Теле", "из племени Ягма", "из племени Халаж", "из племени Шыгыл"]}, {"id": 243, "q": "В какие места провели завоевательные походы Жегуй и Тонг-жабгу каганаты для расширения территории Западно-Тюркского каганата?", "a": "Токарстан и Афганистан", "opts": ["Токарстан и Афганистан", "Хорезм и Бухара", "Шаш и Исфиджаб", "Мауэреннахр и Индия", "Новакент и Баласагун"]}, {"id": 244, "q": "Какую цель преследовал хан малого жуза Абулхаир в заключении договора с Россией?", "a": "остановить наступление волжских калмыков и башкир", "opts": ["остановить наступление волжских калмыков и башкир", "для увеличения налога", "найти опору в проведении внешней политики", "для собственных целей", "для выхода в Европу через Россию"]}, {"id": 245, "q": "Последний хан Малого жуза:", "a": "Шергазы", "opts": ["Шергазы", "Есим", "Арынгазы", "Ералы", "Аишуак"]}, {"id": 246, "q": "В 1868 г. под чьим руководством было создано «Временное положение о правах поселенцев Семиречья»?", "a": "Колпаковский", "opts": ["Колпаковский", "Эссен", "Столыпин", "Сперанский", "Кириллов"]}, {"id": 247, "q": "Укажите города с наибольшей численностью населения по переписи населения Казахстана 1897 года:", "a": "Урал, Верный", "opts": ["Урал, Верный", "Перовск, Кокшетау.", "Каркаралинск, Зайсан", "Иргиз, Воробей.", "Атбасар, Кокпекты"]}, {"id": 248, "q": "Какой город во второй половине XIX в. считался одним из научно-исследовательских центров Казахстана?", "a": "Семей", "opts": ["Семей", "Верный", "Акмола", "Урал", "Оренбург"]}, {"id": 249, "q": "1910-1917 гг. город, где жил А. Байтурсынулы?", "a": "Оренбург", "opts": ["Оренбург", "Верный", "Петропавловск", "Ташкент", "Урал"]}, {"id": 250, "q": "Кто был избран во вторую Госдуму от Уральской области?", "a": "Биримжаров", "opts": ["Биримжаров", "Виноградов", "Токрмин", "Бекетаев", "Косшыгулов"]}, {"id": 251, "q": "По «Правилу сибирских киргизах» 1822 г. в состав какого генерал-губернатора вошла область сибирских казахов?", "a": "генерал-губернатору Западной Сибири", "opts": ["генерал-губернатору Западной Сибири", "к Оренбургскому генерал-губернаторству", "к Туркестанскому генерал-губернаторству", "к Полевому генерал-губернатору", "к Омскому генерал-губернаторству"]}, {"id": 252, "q": "19-21 октября 1860 г. где сражались коканы и русские войска?", "a": "Узынагаш", "opts": ["Узынагаш", "Токма", "Бишкек", "Династия", "Шымкент"]}, {"id": 253, "q": "Кто во 2-й половине ХІХ в. рассматривал крупные преступления в казахской степи?", "a": "Военный суд", "opts": ["Военный суд", "Суд биев", "Окружной суд", "Сельский суд", "Суд присяжных"]}, {"id": 254, "q": "Где открылась первая гражданская семилетняя школа для казахских детей?", "a": "в Оренбурге", "opts": ["в Оренбурге", "во Внутренней Орде", "в Семее", "в Омске", "в Верном"]}, {"id": 255, "q": "Какие меры предприняло царское правительство, чтобы вытеснить повстанцев во главе с Кенесары с территории Среднего и Малого жуза?", "a": "строил форты вдоль Иргиза и Тургая.", "opts": ["строил форты вдоль Иргиза и Тургая.", "возводил замки по всему Иртышу.", "построил форты вдоль Эмбы и Уилла", "построил форты вдоль Аральского моря", "обратился за помощью к Китаю."]}, {"id": 256, "q": "Кто организовал петицию из Аулиеатинского уезда", "a": "Азимхан Кенесарин", "opts": ["Азимхан Кенесарин", "Сералы Лапин", "Бакытжан Каратаев", "Жакип Акбаев", "Иса Абуов"]}, {"id": 257, "q": "В 1750-1770 гг. из каких мер проявляется колонизационная политика России в Малом жузе?", "a": "от запрета выпаса скота в близлежащих местах вдоль Урала", "opts": ["от запрета выпаса скота в близлежащих местах вдоль Урала", "от создания Сибирского русско-казачьего войска", "от запрета выпаса скота по Иртышу", "от строительства военных рубежей вдоль Иртыша", "от строительства военных рубежей в Семиречье"]}, {"id": 258, "q": "Кто в Малом жузе был утвержден ханом в Малом жузе после свержения Нуралы хана в 1785 году?", "a": "Ералы", "opts": ["Ералы", "Айшуак", "Барак", "Уали", "Адилгазы"]}, {"id": 259, "q": "Какие вопросы рассматривались на повестке дня первого всеказахского съезда", "a": "система управления государством, создание партии", "opts": ["система управления государством, создание партии", "земельный вопрос, торговля, выход из состава России", "государственное образование, создание армии, система управления государством", "система управления государством, дорожные отношения", "здравоохранение, торговля, дорожные отношения"]}, {"id": 260, "q": "Какое высшее учебное заведение окончил А. Бокейханов", "a": "Институт лесного хозяйства", "opts": ["Институт лесного хозяйства", "Врачебная академия", "Учительская семинария", "Институт железнодорожного транспорта", "Ветеринарный институт"]}, {"id": 261, "q": "События, когда казахская интеллигенция вышла на историческую сцену как самостоятельная политическая сила", "a": "Первая русская революция", "opts": ["Первая русская революция", "Февральская революция", "Октябрьская революция", "I Мировая война", "Национально-освободительное восстание 1916 года"]}, {"id": 262, "q": "Сколько административных систем было введено в Казахстане по «Правилу» 1822 года?", "a": "трехслойный", "opts": ["трехслойный", "двухслойный", "четырёхслойный", "пятислойный", "шестислойный"]}, {"id": 263, "q": "Какого казахского правителя известный русский ученый А. И. Левшин, изучающий историю казахского народа, называл «Ликургом казахских орд»?", "a": "Тауке хан", "opts": ["Тауке хан", "Абылай хан", "Абылмансур", "Жангир хан", "Болат хан"]}, {"id": 264, "q": "Какой султан Младшего жуза возглавил группу против царской политики?", "a": "Каратайский султан", "opts": ["Каратайский султан", "Кенесары султан", "Жанторе султан", "Шергазы султан", "Айшуак султан"]}, {"id": 265, "q": "Назовите ярмарку, открывшуюся в Каркаралинском уезде в казахской степи в 1848 году", "a": "Кояндинская", "opts": ["Кояндинская", "Каркаралинская", "Бухтарминская", "Астраханская", "Карагандрнская"]}, {"id": 266, "q": "Наследник Джунгарского престола, который проиграл битву с китайцами и попросил помощи у хана Среднего жуза Абылая ?", "a": "Амирсана", "opts": ["Амирсана", "Давачи", "Калдан-Серен", "Севан-Рабтан", "Канси"]}, {"id": 267, "q": "На какой должности работал Каныш Имантаевич Сатпаев в  1941-1952 годах?", "a": "директор Института геологических наук в составе казахского отделения Академии Наук СССР", "opts": ["директор Института геологических наук в составе казахского отделения Академии Наук СССР", "был президентом Академии наук Казахской ССР", "начальник отдела геологоразведки Карсактайского медного комбината", "глава Социалистической партии", "директор Казахского театра"]}, {"id": 268, "q": "Кто был первым председателем Киргизской (Казахской) АССР?", "a": "С. Мендешев", "opts": ["С. Мендешев", "Т. Рыскулов", "В. Радус-Зенкович", "А. Жангельдин", "Ф. Голощекин"]}, {"id": 269, "q": "Первая казахская опера:", "a": "«Кыз жибек»", "opts": ["«Кыз жибек»", "«Абай»", "«Жалбыр»", "«Биржан и Сара»", "« Ер Таргын»"]}, {"id": 270, "q": "Особенности  индустриализации в Казахстане ?", "a": "ориентация исключительно на развитие сырья", "opts": ["ориентация исключительно на развитие сырья", "направленность на развитие тяжелой промышленности", "направленность на развитие текстильного производства", "направлено на развитие производства продуктов питания", "направлено на развитие легкой промышленности"]}, {"id": 271, "q": "Кто во время индустриализации выступил против политика Ф. И. Голощекина «Малый Октябрь» и выдвинул свою идею?", "a": "С. Садвакасов", "opts": ["С. Садвакасов", "Н. Нурмаков", "М. Мырзагалиев", "А. Жангельдин", "К. Сатпаев"]}, {"id": 272, "q": "Основные районы освоения целинных земель Казахстана?", "a": "Костанай, Акмолинск, Павлодар", "opts": ["Костанай, Акмолинск, Павлодар", "Кокшетау, Жезказган, Кызылорда", "Усть-Каменогорск, Семей, Талдыкорган", "Урал, Торгай, Актобе", "Жамбыл, Алматы, Туркестан"]}, {"id": 273, "q": "В 1988 году постановлением ЦК КП Казахстана творческое наследие каких казахских славных сыновей, наказанных в 30-40-е годы было оправдано?", "a": "А. Байтурсынов, М. Жумабаев", "opts": ["А. Байтурсынов, М. Жумабаев", "Ш. Кудайбердиев, Б. Майлин", "М. Дулатов, И. Жансугуров", "Ж. Аймаутов, Г. Мусрепов", "А. Бокейханов, С. Садуакасов"]}, {"id": 274, "q": "Области, не вошедшие в состав КазАКСР в 1920г.:", "a": "Акмолинск, Семей", "opts": ["Акмолинск, Семей", "Сырдарья, Тургай", "Сырдарья, Жетысу", "Тургай, Урал", "Бокеевская Орда"]}, {"id": 275, "q": "1950 г. металлургический комбинат, оснащавший чугуном не только Казахстан, но и Сибирь, Среднюю Азию и Урал:", "a": "Караганда", "opts": ["Караганда", "Актобе", "Балхаш", "Егибастуз", "Жезгазган"]}, {"id": 276, "q": "В каком городе Казахстана к концу 1950-х годов произошел открытый протест против социальной политики правительства?", "a": "Темиртау", "opts": ["Темиртау", "Целиноград", "Урал", "Костанай", "Шымкент"]}, {"id": 277, "q": "Композитор, написавший музыку к опере «Биржан – Сара»:", "a": "М. Толебаев", "opts": ["М. Толебаев", "А. Жубанов", "Л. Хамиди", "Е. Рахмадиев", "Г. Жубанова"]}, {"id": 278, "q": "В чем историческое значение ХХ –го съезда КПСС?", "a": "поднял вопрос о культе личности Сталина и ликвидации его последствий", "opts": ["поднял вопрос о культе личности Сталина и ликвидации его последствий", "держать курс на освоение целины", "повышение уровня жизни населения", "приоритет социокультурных проблем", "утверждение семилетнего плана развития экономики"]}, {"id": 279, "q": "Показал К. Сатбаева «националистом»:", "a": "за предисловие написанное к «Едиге батыру»", "opts": ["за предисловие написанное к «Едиге батыру»", "за то, что написал о М. Ж. Копееве", "за пропаганду Жусупа Бабатаевича", "за публикацию стихов поэта Шортанбая", "за предисловие к «Кобыланды батыру»"]}, {"id": 280, "q": "Был назначен в 1954 году на место Ж. Шаяхметова:", "a": "П. Пономаренко", "opts": ["П. Пономаренко", "Д. А. Кунаев", "И. Юсупов", "Н. И. Беляев", "Н. С. Хрущев"]}, {"id": 281, "q": "Известный ученый-этнограф, автор произведения «1000 песен казахского народа»:", "a": "А. Затаевич", "opts": ["А. Затаевич", "Е. Брусиловский", "Т. Амренов.", "К. Азербаев.", "И. Байзаков."]}, {"id": 282, "q": "Какие районы входили в состав Казахской Автономной Советской Социалистической Республики при национально-государственной демаркации в 1924 году?", "a": "Сырдарья и Жетысу.", "opts": ["Сырдарья и Жетысу.", "Костанай, Уральск, Актобе, Атырау, Семей.", "Большая часть Акмолинского, Атбасарского, Оренбургского, Торгайского и Петропавловского регионов.", "Кара-киргизский, Таджикский, Акмолинский, Кокшетауский.", "Семей, Павлодар, Усть-Каменогорск, Кыргызстан."]}, {"id": 283, "q": "Наука, изучающая места захоронений людей", "a": "Археология", "opts": ["Археология", "Этнография", "Языкознание", "Историография", "Антропология"]}, {"id": 284, "q": "Арабский историк, оставивший сведения о кипчаках", "a": "Аль-Идриси", "opts": ["Аль-Идриси", "Ибн Баттута", "Табари", "Ибн Фадлан", "Аль-Бируни"]}, {"id": 285, "q": "Орда найманов", "a": "Балыкты", "opts": ["Балыкты", "Каракорум", "Турген", "Баласагун", "Сайрам"]}, {"id": 286, "q": "Основатель государства Могулистан", "a": "Тоглук-Темир", "opts": ["Тоглук-Темир", "Амир Темир", "Эсен-Буга", "Жанибек хан", "Керей хан"]}, {"id": 287, "q": "Центр Алаш-Орды", "a": "Семей", "opts": ["Семей", "Оренбург", "Уральск", "Ташкент", "Кызылорда"]}, {"id": 288, "q": "Выдающийся казахский художник", "a": "Абылхан Кастеев", "opts": ["Абылхан Кастеев", "Абай", "Магжан", "Ж. Жабаев", "С. Муканов"]}, {"id": 289, "q": "Цель реформы «Новый Казахстан»", "a": "Создание справедливого общества", "opts": ["Создание справедливого общества", "Военная агрессия", "Закрытое государство", "Монархия", "Выход из союзов"]}, {"id": 290, "q": "Программа поддержки инноваций", "a": "«Цифровой Казахстан»", "opts": ["«Цифровой Казахстан»", "«Зелёная экономика»", "«Туркестан–2030»", "«Город–2050»", "«Молодёжь–2020»"]}, {"id": 291, "q": "Условие устойчивости государства", "a": "Верховенство закона", "opts": ["Верховенство закона", "Экономическая стабильность", "Военная экспансия", "Закрытое общество", "Развитие торговых связей"]}, {"id": 292, "q": "Тоқаев поручил в 2025 году реформировать инвестиционную политику. Какой основной компонент этой реформы?", "a": "Введение индексов привлечения инвестиций по регионам", "opts": ["Введение индексов привлечения инвестиций по регионам", "Концентрация инвестиций только в одном городе", "Полное прекращение иностранных инвестиций", "Направление инвестиций только в республиканский бюджет", "Изъятие цифрового сектора из экономики"]}, {"id": 293, "q": "Сколько книг издал президент Республики Казахстан К. Токаев по вопросам международных отношений", "a": "10 книг", "opts": ["10 книг", "5 книг", "3 книги", "15 книг", "20 книг"]}, {"id": 294, "q": "Как называется Послание Президента Республики Казахстан К. Токаева народу Казахстана от 1 сентября 2022 года:", "a": "«Справедливое государство. Единая нация. Благословенное общество»", "opts": ["«Справедливое государство. Единая нация. Благословенное общество»", "«Справедливый Казахстан: Закон и порядок, экономический рост, общественный оптимизм»", "«Экономические ориентиры справедливого Казахстана»", "«Новый Казахстан: путь обновления и модернизации»", "«Единство народа и системные реформы-прочная основа процветания страны»"]}, {"id": 295, "q": "В какие мировые организации вступил Казахстан в 1992 году?", "a": "ЮНЕСКО", "opts": ["ЮНЕСКО", "Организация Североатлантического договора", "Всемирная организация здравоохранения", "Организация экономического сотрудничества", "СНГ"]}, {"id": 296, "q": "Государственный деятель, родившийся 17 мая 1953 года в городе Алматы?", "a": "К. Токаев", "opts": ["К. Токаев", "Н. Назарбаев", "И. Тасмаганбетов", "Д. Ахметов", "А. Кекильбаев"]}, {"id": 297, "q": "Факт, подтверждающий сотрудничество Европейского Союза и Казахстана со 2 февраля 1993 года:", "a": "в 1994 г. в Алматы открылось представительство Европейской комиссии (ЕК)", "opts": ["в 1994 г. в Алматы открылось представительство Европейской комиссии (ЕК)", "в 1995г. открылось представительство Европейской комиссии (ЕК)", "1996г. в Брюсселе состоялось соглашение о сотрудничестве и партнерстве", "в 1997 г. в Алматы открылось представительство Европейской комиссии (ЕК)", "в декабре 1995г. в Брюсселе открылось представительство РК при ЕС"]}, {"id": 298, "q": "Какое звание было присвоено городу Астане по решению ЮНЕСКО в 1998 году?", "a": "«Город мира»", "opts": ["«Город мира»", "«Зеленый город»", "«Новый город»", "«Город XXI века»", "«Город будущего»"]}, {"id": 299, "q": "Наиболее определяющая ценность в контексте экономических задач нового масштаба ?", "a": "человеческий капитал", "opts": ["человеческий капитал", "государство", "органы", "больница", "парламент"]}, {"id": 300, "q": "Какие общественно – политические движения были в Казахстане?", "a": "«Азат», «Желтоксан»", "opts": ["«Азат», «Желтоксан»", "«Адилет», «Алаш»", "«Азамат», «Родина»", "«Союз Молодежи»", "«Лад», «Невада-Семей»"]}];
+
+    // State
+    let progress = (function(){ try { return JSON.parse(store.get('kz_progress_v1') || '{}') || {}; } catch (e) { return {}; } })(); // id -> 'known' | 'hard'
+    let cardDeck = [...QUESTIONS];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+    let swapSides = false;
+
+    // Quiz state
+    let quizDeck = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizWrong = 0;
+    let quizMistakes = [];
+    let quizAnswered = false;
+    let autoNextTimer = null;
+
+    // List state
+    let hideAnswers = false;
+
+    function saveProgress() {
+      store.set('kz_progress_v1', JSON.stringify(progress));
+      updateStats();
+    }
+
+    function updateStats() {
+      const values = Object.values(progress);
+      const known = values.filter(v => v === 'known').length;
+      const hard = values.filter(v => v === 'hard').length;
+      const pct = Math.round((known / QUESTIONS.length) * 100);
+      document.getElementById('statKnown').textContent = known;
+      document.getElementById('statHard').textContent = hard;
+      document.getElementById('statPercent').textContent = pct + '%';
+    }
+
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (store.get('kz_theme') === 'dark') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      store.set('kz_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (confirm('Сбросить весь прогресс изучения (Изучено / Повторить)?')) {
+        progress = {};
+        saveProgress();
+        renderCard();
+      }
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['cards', 'quiz', 'list'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+        if (target === 'list') renderList();
+      });
+    });
+
+    // Filter helper
+    function filterByRange(rangeVal) {
+      if (rangeVal === 'all') return [...QUESTIONS];
+      if (rangeVal === 'unlearned') return QUESTIONS.filter(q => progress[q.id] !== 'known');
+      if (rangeVal === 'hard') return QUESTIONS.filter(q => progress[q.id] === 'hard');
+      const [start, end] = rangeVal.split('-').map(Number);
+      return QUESTIONS.filter(q => q.id >= start && q.id <= end);
+    }
+
+    // FLASHCARDS LOGIC
+    const flashcardEl = document.getElementById('flashcard');
+
+    function applyCardFilter() {
+      const val = document.getElementById('cardRange').value;
+      const filtered = filterByRange(val);
+      cardDeck = filtered.length ? filtered : [...QUESTIONS];
+      if (filtered.length === 0 && (val === 'unlearned' || val === 'hard')) {
+        alert('В этой категории пока нет карточек! Показаны все вопросы.');
+        document.getElementById('cardRange').value = 'all';
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = cardDeck[currentCardIdx];
+      if (!item) return;
+      const status = progress[item.id];
+      const statusText = status === 'known' ? 'Изучено' : status === 'hard' ? 'Повторить' : 'Новая';
+      const statusClass = status === 'known' ? 'badge known' : status === 'hard' ? 'badge hard' : 'badge';
+
+      document.getElementById('cardCounter').textContent = `Карточка ${currentCardIdx + 1} из ${cardDeck.length} • №${item.id}`;
+      document.getElementById('cardCounterBack').textContent = `Ответ • Вопрос №${item.id}`;
+
+      const b1 = document.getElementById('cardStatusBadge');
+      const b2 = document.getElementById('cardStatusBadgeBack');
+      b1.textContent = statusText;
+      b2.textContent = statusText;
+      b1.className = statusClass;
+      b2.className = statusClass;
+
+      if (!swapSides) {
+        document.getElementById('cardFrontText').textContent = item.q;
+        document.getElementById('cardBackText').textContent = item.a;
+      } else {
+        document.getElementById('cardFrontText').textContent = item.a;
+        document.getElementById('cardBackText').textContent = item.q;
+      }
+    }
+
+    flashcardEl.addEventListener('click', () => {
+      isFlipped = !isFlipped;
+      flashcardEl.classList.toggle('flipped', isFlipped);
+    });
+
+    function nextCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx + 1) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    function prevCard() {
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      currentCardIdx = (currentCardIdx - 1 + cardDeck.length) % cardDeck.length;
+      setTimeout(renderCard, 120);
+    }
+
+    document.getElementById('nextCard').addEventListener('click', nextCard);
+    document.getElementById('prevCard').addEventListener('click', prevCard);
+    document.getElementById('cardRange').addEventListener('change', applyCardFilter);
+
+    document.getElementById('shuffleCards').addEventListener('click', () => {
+      for (let i = cardDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+      }
+      currentCardIdx = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('swapSides').addEventListener('click', () => {
+      swapSides = !swapSides;
+      isFlipped = false;
+      flashcardEl.classList.remove('flipped');
+      renderCard();
+    });
+
+    document.getElementById('jumpBtn').addEventListener('click', () => {
+      const num = parseInt(document.getElementById('jumpInput').value, 10);
+      if (!num || num < 1 || num > 300) return;
+      document.getElementById('cardRange').value = 'all';
+      cardDeck = [...QUESTIONS];
+      const idx = cardDeck.findIndex(q => q.id === num);
+      if (idx !== -1) {
+        currentCardIdx = idx;
+        isFlipped = false;
+        flashcardEl.classList.remove('flipped');
+        renderCard();
+      }
+    });
+
+    document.getElementById('markKnown').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'known';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.getElementById('markHard').addEventListener('click', () => {
+      const item = cardDeck[currentCardIdx];
+      progress[item.id] = 'hard';
+      saveProgress();
+      renderCard();
+      nextCard();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-cards').classList.contains('hidden')) return;
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        isFlipped = !isFlipped;
+        flashcardEl.classList.toggle('flipped', isFlipped);
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // QUIZ LOGIC
+    function isConceptQuestion(qText) {
+      return qText.startsWith('Какое понятие');
+    }
+
+    function generateDistractors(targetItem) {
+      return targetItem.opts.filter(o => o !== targetItem.a);
+    }
+
+    function startQuiz(customList = null) {
+      clearTimeout(autoNextTimer);
+      let pool = customList ? [...customList] : filterByRange(document.getElementById('quizRange').value);
+      if (!pool.length) {
+        alert('В выбранной категории нет вопросов. Выбраны все 300 вопросов.');
+        pool = [...QUESTIONS];
+      }
+      pool.sort(() => Math.random() - 0.5);
+      const countVal = document.getElementById('quizCount').value;
+      if (!customList && countVal !== 'all') {
+        pool = pool.slice(0, parseInt(countVal, 10));
+      }
+      quizDeck = pool;
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizWrong = 0;
+      quizMistakes = [];
+
+      document.getElementById('quizActiveArea').classList.remove('hidden');
+      document.getElementById('quizResultArea').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById('nextQuizBtn').classList.add('hidden');
+      const item = quizDeck[quizIdx];
+      document.getElementById('quizProgressText').textContent = `Вопрос ${quizIdx + 1} из ${quizDeck.length} (№${item.id})`;
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('quizProgressFill').style.width = `${(quizIdx / quizDeck.length) * 100}%`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+
+      const distractors = generateDistractors(item);
+      const options = [item.a, ...distractors].sort(() => Math.random() - 0.5);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+      options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, optText, item));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedBtn, chosenText, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isRight = chosenText === item.a;
+      const allBtns = document.querySelectorAll('#quizOptions .option-btn');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const text = b.children[1].textContent;
+        if (text === item.a) b.classList.add('correct');
+      });
+
+      if (isRight) {
+        quizCorrect++;
+        if (progress[item.id] !== 'known') {
+          progress[item.id] = 'known';
+          saveProgress();
+        }
+      } else {
+        quizWrong++;
+        selectedBtn.classList.add('wrong');
+        quizMistakes.push({ item, chosenText });
+        progress[item.id] = 'hard';
+        saveProgress();
+      }
+
+      document.getElementById('quizScoreText').textContent = `Верно: ${quizCorrect} | Ошибок: ${quizWrong}`;
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+
+      if (isRight && document.getElementById('autoNextToggle').checked) {
+        autoNextTimer = setTimeout(advanceQuiz, 750);
+      }
+    }
+
+    function advanceQuiz() {
+      clearTimeout(autoNextTimer);
+      quizIdx++;
+      if (quizIdx < quizDeck.length) {
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizProgressFill').style.width = '100%';
+      document.getElementById('quizActiveArea').classList.add('hidden');
+      document.getElementById('quizResultArea').classList.remove('hidden');
+      const pct = Math.round((quizCorrect / quizDeck.length) * 100);
+      document.getElementById('quizSummaryText').textContent =
+        `Вы ответили правильно на ${quizCorrect} из ${quizDeck.length} вопросов (${pct}%). Ошибочные вопросы автоматически добавлены в «На повторение».`;
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      const mistakesBox = document.getElementById('mistakesContainer');
+      mistakesBox.innerHTML = '';
+
+      if (quizMistakes.length > 0) {
+        retryBtn.classList.remove('hidden');
+        mistakesBox.innerHTML = '<h3 style="margin-bottom: 8px;">Разбор ошибок:</h3>';
+        quizMistakes.forEach(m => {
+          const div = document.createElement('div');
+          div.className = 'mistake-item';
+          div.innerHTML = `
+            <div style="font-weight:700; margin-bottom:6px;">№${m.item.id}. ${m.item.q}</div>
+            <div style="color:var(--danger); font-size:0.9rem;">Ваш ответ: ${m.chosenText}</div>
+            <div style="color:var(--success); font-weight:700; font-size:0.92rem; margin-top:4px;">Правильный ответ: ${m.item.a}</div>
+          `;
+          mistakesBox.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add('hidden');
+        mistakesBox.innerHTML = '<p style="color: var(--success); font-weight: 700;">Идеальный результат — ни одной ошибки!</p>';
+      }
+    }
+
+    document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('restartQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('nextQuizBtn').addEventListener('click', advanceQuiz);
+    document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+      startQuiz(quizMistakes.map(m => m.item));
+    });
+
+    // LIST LOGIC
+    function renderList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(item =>
+        String(item.id) === query ||
+        item.q.toLowerCase().includes(query) ||
+        item.a.toLowerCase().includes(query)
+      );
+      document.getElementById('listCountInfo').textContent = `Показано: ${filtered.length} из 300`;
+      const container = document.getElementById('questionsListContainer');
+      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+          <div class="list-q"><span style="color:var(--muted)">№${item.id}.</span> ${item.q}</div>
+          <div class="list-a ${hideAnswers ? 'blurred' : ''}" title="Нажмите, чтобы показать">${item.a}</div>
+        `;
+        div.querySelector('.list-a').addEventListener('click', function() {
+          this.classList.remove('blurred');
+        });
+        frag.appendChild(div);
+      });
+      container.appendChild(frag);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    document.getElementById('toggleBlurBtn').addEventListener('click', (e) => {
+      hideAnswers = !hideAnswers;
+      e.target.textContent = hideAnswers ? '👁 Показать все ответы' : '👁 Скрыть ответы (самопроверка)';
+      renderList();
+    });
+
+    // Init
+    updateStats();
+    renderCard();
+    startQuiz();
+    // Restore from IndexedDB if other storage was empty / merge
+    _idb('readonly', st => st.get(STORE_PREFIX)).then(v => {
+      if (!v) { if (Object.keys(progress).length) store.set(STORE_PREFIX, JSON.stringify(progress)); return; }
+      try {
+        const saved = JSON.parse(v);
+        const merged = Object.assign({}, saved, progress);
+        if (JSON.stringify(merged) !== JSON.stringify(progress)) { progress = merged; saveProgress(); renderCard(); }
+      } catch (e) {}
+    });
+    // Account sync (Claude artifact db)
+    (async function () {
+      try {
+        if (!window.claude || !window.claude.use) return;
+        const db = await window.claude.use('db'), user = await window.claude.use('user');
+        if (!db || !user) return;
+        const uid = await user.id(); if (!uid) return;
+        const ref = db.collection('data/users/' + uid).doc('progress_' + STORE_PREFIX);
+        const snap = await ref.get();
+        let saved = {};
+        if (snap.exists) { try { saved = JSON.parse(snap.data().json || '{}') || {}; } catch (e) {} }
+        window.__cloud = ref;
+        const merged = Object.assign({}, saved, progress);
+        progress = merged; saveProgress(); renderCard();
+      } catch (e) {}
+    })();
+    // Save button
+    document.getElementById('saveBtn').addEventListener('click', (e) => {
+      const b = e.currentTarget, old = '💾 Сохранить';
+      store.set(STORE_PREFIX, JSON.stringify(progress));
+      b.textContent = window.__cloud ? '✅ Сохранено в аккаунте' : '✅ Сохранено на устройстве';
+      setTimeout(() => { b.textContent = old; }, 1500);
+    });
+    // Backup modal
+    (function () {
+      const m = document.getElementById('bkModal'), t = document.getElementById('bkText'), msg = document.getElementById('bkMsg');
+      document.getElementById('backupBtn').addEventListener('click', () => { t.value = JSON.stringify(progress); msg.textContent = ''; m.classList.remove('hidden'); });
+      document.getElementById('bkClose').addEventListener('click', () => m.classList.add('hidden'));
+      document.getElementById('bkCopy').addEventListener('click', () => {
+        t.select();
+        try { navigator.clipboard.writeText(t.value).then(() => msg.textContent = 'Скопировано'); } catch (e) { document.execCommand('copy'); msg.textContent = 'Скопировано'; }
+      });
+      document.getElementById('bkRestore').addEventListener('click', () => {
+        try {
+          const o = JSON.parse(t.value);
+          if (!o || typeof o !== 'object' || Array.isArray(o)) throw 0;
+          progress = o; saveProgress(); renderCard(); msg.textContent = 'Прогресс восстановлен';
+        } catch (e) { msg.textContent = 'Неверный код'; }
+      });
+    })();
+  </script>
+
+</body></html>
